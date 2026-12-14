@@ -96,7 +96,7 @@
         ]
       }
     ],
-    "image": "/ev-icmdr-2026.png",
+    "image": "/events/poster-1.jpg",
     "agenda": [
       {
         "day": "Saturday 22 May 2027 (Bangkok Time, UTC+7)",
@@ -307,7 +307,7 @@
         ]
       }
     ],
-    "image": "/ev-icmdr-2026.png"
+    "image": "/events/poster-2.jpg"
   },
   {
     "slug": "icgietsd-2027",
@@ -457,7 +457,7 @@
         ]
       }
     ],
-    "image": "/ev-icmdr-2026.png"
+    "image": "/events/poster-3.jpg"
   },
   {
     "slug": "icmr-2025",
@@ -492,7 +492,7 @@
         ]
       }
     ],
-    "image": "/ev-icmdr-2026.png"
+    "image": "/events/poster-4.jpg"
   },
   {
     "slug": "icset-2025",
@@ -525,7 +525,7 @@
         ]
       }
     ],
-    "image": "/ev-icmdr-2026.png"
+    "image": "/events/poster-5.jpg"
   },
   {
     "slug": "fullstack-workshop-2026",
@@ -559,6 +559,6 @@
         ]
       }
     ],
-    "image": "/ev-icmdr-2026.png"
+    "image": "/events/poster-6.jpg"
   }
 ]
