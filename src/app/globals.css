@@ -139,7 +139,8 @@ h4 {
   }
   .card-lift:hover {
     transform: translateY(-4px);
-    @apply shadow-xl border-gold/35;
+    @apply shadow-xl;
+    border-color: rgba(184, 138, 46, 0.35);
   }
 
   /* Card cover images zoom softly on hover */
