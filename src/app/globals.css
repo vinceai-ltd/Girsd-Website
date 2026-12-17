@@ -7,6 +7,20 @@
   --gold: #b88a2e;
   --bg: #f7f7f4;
   --ink: #1e1e1e;
+  --color-primary: #0B1F3A;
+  --color-primary-light: #16345C;
+  --color-primary-dark: #071527;
+  --color-accent: #B88A2E;
+  --color-accent-light: #D2A64A;
+  --color-accent-dark: #8F6B22;
+  --color-bg: #F7F7F4;
+  --color-surface: #FFFFFF;
+  --color-text: #1E1E1E;
+  --color-text-muted: #5F6368;
+  --color-border: #E5E7EB;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-error: #B91C1C;
 }
 
 html {
