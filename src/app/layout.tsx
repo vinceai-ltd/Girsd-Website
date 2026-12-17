@@ -8,6 +8,7 @@ import CookieConsent from "@/components/CookieConsent";
 import RecaptchaLoader from "@/components/RecaptchaLoader";
 import TurnstileLoader from "@/components/TurnstileLoader";
 import FeedbackWidget from "@/components/FeedbackWidget";
+import SmartConcierge from "@/components/SmartConcierge";
 import { AuthProvider } from "@/lib/auth";
 import { SITE } from "@/lib/site";
 
@@ -137,6 +138,7 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
           <FeedbackWidget />
+          <SmartConcierge />
           <CookieConsent />
         </AuthProvider>
       </body>
