@@ -27,7 +27,6 @@ export const DIVISIONS: Record<DivisionId, DivisionConfig> = {
     nav: [
       { href: "/", label: "Conferences Home" },
       { href: "/events", label: "All Events" },
-      { href: "/verify-certificate", label: "Verify Certificate" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -40,7 +39,6 @@ export const DIVISIONS: Record<DivisionId, DivisionConfig> = {
     ctaHref: "/courses",
     nav: [
       { href: "/", label: "Academy Home" },
-      { href: "/verify-certificate", label: "Verify Certificate" },
       { href: "/contact?enquiry=advisor", label: "Speak to Advisor" },
     ],
   },
@@ -66,7 +64,6 @@ export const DIVISIONS: Record<DivisionId, DivisionConfig> = {
     ctaHref: "/membership",
     nav: [
       { href: "/", label: "Membership Home" },
-      { href: "/verify-membership", label: "Verify Membership" },
       { href: "/contact", label: "Contact" },
     ],
   },

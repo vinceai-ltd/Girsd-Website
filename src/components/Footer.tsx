@@ -17,7 +17,6 @@ const programmes = [
   { href: "/courses", label: "Online Courses" },
   { href: "/awards", label: "Awards" },
   { href: "/membership", label: "Membership" },
-  { href: "/verify", label: "Verify a Certificate" },
 ];
 const legal = [
   { href: "/legal/terms", label: "Terms" },
