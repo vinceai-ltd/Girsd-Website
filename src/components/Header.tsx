@@ -200,7 +200,7 @@ export default function Header() {
         {open && (
           <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white lg:hidden">
             <ul className="mx-auto max-w-7xl px-4 py-2">
-              {NAV.map((item) =>
+              {navItems.map((item) =>
                 item.children ? (
                   <li key={item.href}>
                     <div className="flex items-center justify-between">

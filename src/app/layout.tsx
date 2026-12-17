@@ -39,13 +39,13 @@ export const metadata: Metadata = {
     description:
       "International research conferences, skills workshops, online courses, awards and professional membership. Empowering researchers and professionals worldwide.",
     url: SITE.domain,
-    images: [{ url: "/og-banner.jpg", width: 1200, height: 630, alt: "GIRSD - Global Innovation for Research and Skills Development: Conferences, Courses, Awards & Membership" }],
+    images: [{ url: "/og-banner.png", width: 1200, height: 630, alt: "GIRSD - Global Innovation for Research and Skills Development: Conferences, Courses, Awards & Membership" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "GIRSD — Global Innovation for Research and Skills Development",
     description: "Research conferences, practical workshops, certified courses, awards and professional membership. Join our international community today.",
-    images: ["/og-banner.jpg"],
+    images: ["/og-banner.png"],
     creator: "@globalrsd",
   },
   alternates: { canonical: "/" },
