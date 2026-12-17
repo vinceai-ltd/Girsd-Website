@@ -91,8 +91,8 @@ export default function Header() {
       {/* Main navigation */}
       <div className="bg-white border-b border-line">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
-          <Link href="/" className="flex items-center gap-3" aria-label={division ? division.name : "GIRSD home"}>
-            <Image src={SITE.logoHeader} alt="GIRSD — Global Innovation for Research and Skills Development" width={220} height={80} priority unoptimized className="h-16 w-auto max-w-[220px] object-contain sm:h-20" />
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={division ? division.name : "GIRSD home"}>
+            <Image src={SITE.logoHeader} alt="GIRSD — Global Innovation for Research and Skills Development" width={280} height={96} priority unoptimized className="h-20 w-auto max-w-[280px] shrink-0 object-contain sm:h-24" />
             {division && (
               <span className="hidden border-l border-slate-200 pl-3 sm:inline-block">
                 <span className="block font-display text-sm font-bold text-navy">{division.name}</span>
