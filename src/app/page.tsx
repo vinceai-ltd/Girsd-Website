@@ -99,6 +99,15 @@ export default async function HomePage() {
               partnerships: "For Universities & Graduates",
             };
             const audience = audienceLabels[s.id] ?? "GIRSD Division";
+            const subdomainMap: Record<string, string> = {
+              conferences: "conferences",
+              courses: "academy",
+              awards: "awards",
+              membership: "membership",
+              workshops: "workshops",
+              partnerships: "partners",
+            };
+            const subdomainUrl = `https://${subdomainMap[s.id] ?? s.id}.globalrsd.co.uk`;
             return (
               <Reveal key={s.id ?? s.title} delay={i * 60}>
                 <div
@@ -139,14 +148,14 @@ export default async function HomePage() {
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-3">
                       <Link
-                        href={s.primaryCta?.href ?? s.href}
+                        href={subdomainUrl}
                         className={isAlt ? "btn-gold" : "btn-primary"}
                       >
                         {s.primaryCta?.label ?? s.cta ?? "Explore service"}
                       </Link>
                       {s.secondaryCta && (
                         <Link
-                          href={s.secondaryCta.href}
+                          href={subdomainUrl}
                           className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${
                             isAlt
                               ? "border-white/25 text-white hover:bg-white/10"
