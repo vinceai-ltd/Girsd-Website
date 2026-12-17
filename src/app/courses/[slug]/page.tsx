@@ -18,7 +18,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const content = await getSiteContent("courses");
   const currentCourses = Array.isArray(content) ? content as Course[] : courses;
-  const course = currentCourses.find((item) => item.slug === slug);
+  const course =
+    currentCourses.find((item) => item.slug === slug) ??
+    courses.find((item) => item.slug === slug);
   if (!course) return {};
   return {
     title: `${course.title} | GlobalRSD Executive Education`,
@@ -35,7 +37,9 @@ export default async function CourseDetailPage({
   const { slug } = await params;
   const content = await getSiteContent("courses");
   const currentCourses = Array.isArray(content) ? content as Course[] : courses;
-  const course = currentCourses.find((item) => item.slug === slug);
+  const course =
+    currentCourses.find((item) => item.slug === slug) ??
+    courses.find((item) => item.slug === slug);
   if (!course) notFound();
 
   const advisorSubject = encodeURIComponent(`Advisory Enquiry: ${course.title}`);

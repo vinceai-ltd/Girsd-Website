@@ -15,7 +15,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const content = await getSiteContent("news");
   const currentPosts = Array.isArray(content) ? content as Post[] : posts;
-  const post = currentPosts.find((item) => item.slug === slug);
+  const post =
+    currentPosts.find((item) => item.slug === slug) ??
+    posts.find((item) => item.slug === slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -32,7 +34,9 @@ export default async function NewsPostPage({
   const { slug } = await params;
   const content = await getSiteContent("news");
   const currentPosts = Array.isArray(content) ? content as Post[] : posts;
-  const post = currentPosts.find((item) => item.slug === slug);
+  const post =
+    currentPosts.find((item) => item.slug === slug) ??
+    posts.find((item) => item.slug === slug);
   if (!post) notFound();
 
   return (
