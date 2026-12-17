@@ -18,7 +18,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const content = await getSiteContent("events");
   const currentEvents = Array.isArray(content) ? content as Event[] : events;
-  const event = currentEvents.find((item) => item.slug === slug);
+  const event =
+    currentEvents.find((item) => item.slug === slug) ??
+    events.find((item) => item.slug === slug);
   if (!event) return {};
   return {
     title: `${event.acronym} — ${event.title}`,
@@ -35,7 +37,9 @@ export default async function EventDetailPage({
   const { slug } = await params;
   const content = await getSiteContent("events");
   const currentEvents = Array.isArray(content) ? content as Event[] : events;
-  const event = currentEvents.find((item) => item.slug === slug);
+  const event =
+    currentEvents.find((item) => item.slug === slug) ??
+    events.find((item) => item.slug === slug);
   if (!event) notFound();
 
   const dateRange =
