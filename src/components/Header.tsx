@@ -26,9 +26,7 @@ const NAV: NavItem[] = [
       { href: "https://partners.globalrsd.co.uk/internship", label: "Accredited Internships" },
     ],
   },
-  { href: "https://conferences.globalrsd.co.uk", label: "Events" },
-  { href: "https://awards.globalrsd.co.uk", label: "Awards" },
-  { href: "https://membership.globalrsd.co.uk", label: "Membership" },
+  { href: "/news", label: "News" },
   { href: "/contact", label: "Contact" },
 ];
 
