@@ -100,10 +100,11 @@ export const DIVISIONS: Record<DivisionId, DivisionConfig> = {
 
 export function getDivisionFromHost(host: string): DivisionConfig | null {
   const cleanHost = host.split(":")[0].toLowerCase();
-  const sub = cleanHost.endsWith(".globalrsd.co.uk")
+  const rawSub = cleanHost.endsWith(".globalrsd.co.uk")
     ? cleanHost.replace(".globalrsd.co.uk", "")
     : cleanHost.endsWith(".localhost")
       ? cleanHost.replace(".localhost", "")
       : "";
+  const sub = rawSub.startsWith("www.") ? rawSub.slice(4) : rawSub;
   return (DIVISIONS as Record<string, DivisionConfig | undefined>)[sub] ?? null;
 }

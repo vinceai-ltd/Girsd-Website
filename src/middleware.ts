@@ -22,12 +22,13 @@ export function middleware(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Match subdomain on globalrsd.co.uk or *.localhost
-  const subdomain = host.endsWith(".globalrsd.co.uk")
+  // Match subdomain on globalrsd.co.uk or *.localhost (including www.<sub.>.*)
+  const rawSub = host.endsWith(".globalrsd.co.uk")
     ? host.replace(".globalrsd.co.uk", "")
     : host.endsWith(".localhost")
       ? host.replace(".localhost", "")
       : "";
+  const subdomain = rawSub.startsWith("www.") ? rawSub.slice(4) : rawSub;
 
   const targetBase = SUBDOMAIN_ROUTES[subdomain];
   if (targetBase) {
