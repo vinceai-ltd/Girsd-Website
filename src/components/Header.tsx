@@ -114,7 +114,7 @@ export default function Header() {
                 if (item.children) {
                   return (
                     <li
-                      key={item.href}
+                      key={`${item.href}-${item.label}`}
                       className="relative"
                       onMouseEnter={() => setOpenDropdown(item.href)}
                       onMouseLeave={() => setOpenDropdown(null)}
@@ -164,7 +164,7 @@ export default function Header() {
                 }
 
                 return (
-                  <li key={item.href}>
+                  <li key={`${item.href}-${item.label}`}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
@@ -202,7 +202,7 @@ export default function Header() {
             <ul className="mx-auto max-w-7xl px-4 py-2">
               {navItems.map((item) =>
                 item.children ? (
-                  <li key={item.href}>
+                  <li key={`${item.href}-${item.label}`}>
                     <div className="flex items-center justify-between">
                       <Link
                         href={item.href}
@@ -240,7 +240,7 @@ export default function Header() {
                     )}
                   </li>
                 ) : (
-                  <li key={item.href}>
+                  <li key={`${item.href}-${item.label}`}>
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}

@@ -41,7 +41,7 @@ export const SITE = {
       name: "CPD Approved Provider",
       body: "The CPD Group — Provider #788000",
       number: "788000",
-      verifyUrl: "https://thecpdregister.com/providers/cpd-group-providers--788000",
+      verifyUrl: "",
     },
     ico: { name: "ICO Registered", body: "Information Commissioner's Office (UK GDPR)", number: "", verifyUrl: "" },
     ukrlp: { name: "UKRLP Registered", body: "UK Register of Learning Providers", number: "", verifyUrl: "" },
