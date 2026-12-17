@@ -80,30 +80,88 @@ export default async function HomePage() {
       {/* SERVICES */}
       <section className="mx-auto max-w-7xl px-4 py-24">
         <Reveal className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Our Programmes</p>
-          <h2 className="flourish mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">What We Do</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-dark">Our Six Core Services</p>
+          <h2 className="flourish mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">Dedicated Programmes, Distinct Journeys</h2>
           <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-slate-600">
-            Seven programmes, one purpose: connecting rigorous research with
-            practical capability for academics, students and industry.
+            Explore each of our six independent divisions—tailored for researchers,
+            executives, institutions, and emerging scholars.
           </p>
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 80}>
-              <Link href={s.href} className="card card-lift group flex h-full flex-col p-6">
-                <span className="inline-flex w-fit rounded-lg bg-navy p-3 text-gold transition group-hover:bg-gold group-hover:text-navy">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={s.icon} />
-                  </svg>
-                </span>
-                <h3 className="mt-4 font-display text-xl font-bold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.description}</p>
-                <span className="mt-auto pt-4 inline-block text-sm font-semibold text-gold-dark group-hover:underline">
-                  Learn more →
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="mt-14 space-y-8">
+          {services.map((s, i) => {
+            const isAlt = i % 2 === 1;
+            const audienceLabels: Record<string, string> = {
+              conferences: "For Researchers & Academics",
+              courses: "For Executives & Leaders",
+              awards: "For Achievers & Institutions",
+              membership: "For Global Scholars",
+              workshops: "For Practitioners & Authors",
+              partnerships: "For Universities & Graduates",
+            };
+            const audience = audienceLabels[s.id] ?? "GIRSD Division";
+            return (
+              <Reveal key={s.id ?? s.title} delay={i * 60}>
+                <div
+                  className={`rounded-2xl border p-8 transition-shadow hover:shadow-lg sm:p-10 ${
+                    isAlt
+                      ? "border-navy/15 bg-navy text-white"
+                      : "border-slate-200 bg-white text-slate-900"
+                  }`}
+                >
+                  <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="max-w-2xl">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span
+                          className={`inline-flex rounded-lg p-2.5 ${
+                            isAlt ? "bg-gold text-navy" : "bg-navy text-gold"
+                          }`}
+                        >
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d={s.icon} />
+                          </svg>
+                        </span>
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+                            isAlt
+                              ? "bg-white/10 text-gold-light"
+                              : "bg-slate-100 text-navy"
+                          }`}
+                        >
+                          0{i + 1} · {audience}
+                        </span>
+                      </div>
+                      <h3 className={`mt-4 font-display text-2xl font-bold sm:text-3xl ${isAlt ? "text-white" : "text-navy"}`}>
+                        {s.title}
+                      </h3>
+                      <p className={`mt-2.5 text-base leading-relaxed ${isAlt ? "text-slate-300" : "text-slate-600"}`}>
+                        {s.description}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-3">
+                      <Link
+                        href={s.primaryCta?.href ?? s.href}
+                        className={isAlt ? "btn-gold" : "btn-primary"}
+                      >
+                        {s.primaryCta?.label ?? s.cta ?? "Explore service"}
+                      </Link>
+                      {s.secondaryCta && (
+                        <Link
+                          href={s.secondaryCta.href}
+                          className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition ${
+                            isAlt
+                              ? "border-white/25 text-white hover:bg-white/10"
+                              : "border-slate-300 text-slate-700 hover:bg-slate-50"
+                          }`}
+                        >
+                          {s.secondaryCta.label}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

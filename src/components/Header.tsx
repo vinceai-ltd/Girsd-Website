@@ -3,9 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/auth";
 import { SITE } from "@/lib/site";
+import { getDivisionFromHost, type DivisionConfig } from "@/lib/divisions";
 
 type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 
@@ -14,15 +15,18 @@ const NAV: NavItem[] = [
   { href: "/about", label: "About Us" },
   {
     href: "/events",
-    label: "Events",
+    label: "Services",
     children: [
-      { href: "/events", label: "All Events" },
-      { href: "/events/conferences", label: "Conferences" },
-      { href: "/events/workshops", label: "Workshops" },
-      { href: "/courses", label: "Courses" },
+      { href: "/events/conferences", label: "Research Conferences" },
+      { href: "/courses", label: "Executive Education" },
+      { href: "/awards", label: "Global Awards" },
+      { href: "/membership", label: "Membership" },
+      { href: "/events/workshops", label: "Skills Workshops" },
+      { href: "/partner", label: "Education Partnerships" },
+      { href: "/internship", label: "Accredited Internships" },
     ],
   },
-  { href: "/internship", label: "Internship" },
+  { href: "/events", label: "Events" },
   { href: "/awards", label: "Awards" },
   { href: "/membership", label: "Membership" },
   { href: "/contact", label: "Contact" },
@@ -34,6 +38,15 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [division, setDivision] = useState<DivisionConfig | null>(null);
+
+  useEffect(() => {
+    setDivision(getDivisionFromHost(window.location.host));
+  }, []);
+
+  const navItems: NavItem[] = division
+    ? [...division.nav, { href: "https://globalrsd.co.uk", label: "GIRSD Hub ↗" }]
+    : NAV;
 
   return (
     <div className="h-[104px] lg:h-[124px]" aria-hidden="true">
@@ -42,10 +55,10 @@ export default function Header() {
       <div className="bg-navy-dark text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-sm">
           <Link
-            href="/events"
+            href={division ? division.ctaHref : "/events"}
             className="rounded bg-gold px-3 py-1 font-semibold text-navy transition hover:bg-gold-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            Book tickets or join
+            {division ? division.ctaLabel : "Book tickets or join"}
           </Link>
           <nav aria-label="Account" className="flex items-center gap-4">
             {ready && user ? (
@@ -81,13 +94,19 @@ export default function Header() {
       {/* Main navigation */}
       <div className="bg-white border-b border-line">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
-          <Link href="/" className="flex items-center gap-3" aria-label="GIRSD home">
+          <Link href="/" className="flex items-center gap-3" aria-label={division ? division.name : "GIRSD home"}>
             <Image src={SITE.logoHeader} alt="GIRSD — Global Innovation for Research and Skills Development" width={220} height={80} priority unoptimized className="h-16 w-auto max-w-[220px] object-contain sm:h-20" />
+            {division && (
+              <span className="hidden border-l border-slate-200 pl-3 sm:inline-block">
+                <span className="block font-display text-sm font-bold text-navy">{division.name}</span>
+                <span className="block text-xs text-slate-500">{division.tagline}</span>
+              </span>
+            )}
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
-              {NAV.map((item) => {
+              {navItems.map((item) => {
                 const childActive = item.children?.some((c) => pathname.startsWith(c.href)) ?? false;
                 const active =
                   (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) || childActive;

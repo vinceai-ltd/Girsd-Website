@@ -1,25 +1,42 @@
 import { NextRequest, NextResponse } from "next/server";
 
+const SUBDOMAIN_ROUTES: Record<string, string> = {
+  conferences: "/events/conferences",
+  academy: "/courses",
+  awards: "/awards",
+  membership: "/membership",
+  workshops: "/events/workshops",
+  partners: "/partner",
+};
+
 export function middleware(req: NextRequest) {
-  const host = req.headers.get("host") || "";
+  const host = (req.headers.get("host") || "").split(":")[0].toLowerCase();
   const pathname = req.nextUrl.pathname;
 
-  // Awards subdomain: only allow /awards/* paths
-  if (host === "awards.globalrsd.co.uk") {
-    if (pathname === "/awards" || pathname.startsWith("/awards/")) {
-      return NextResponse.next();
-    }
-    const awardsUrl = new URL("/awards", req.url);
-    return NextResponse.redirect(awardsUrl);
+  // Allow Next.js internals, API routes, and static assets on all subdomains
+  if (
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api") ||
+    pathname.includes(".")
+  ) {
+    return NextResponse.next();
   }
 
-  // Conferences subdomain: only allow /events/conferences/* paths
-  if (host === "conferences.globalrsd.co.uk") {
-    if (pathname === "/events/conferences" || pathname.startsWith("/events/conferences/")) {
+  // Match subdomain on globalrsd.co.uk or *.localhost
+  const subdomain = host.endsWith(".globalrsd.co.uk")
+    ? host.replace(".globalrsd.co.uk", "")
+    : host.endsWith(".localhost")
+      ? host.replace(".localhost", "")
+      : "";
+
+  const targetBase = SUBDOMAIN_ROUTES[subdomain];
+  if (targetBase) {
+    if (pathname === targetBase || pathname.startsWith(`${targetBase}/`)) {
       return NextResponse.next();
     }
-    const conferencesUrl = new URL("/events/conferences", req.url);
-    return NextResponse.redirect(conferencesUrl);
+    const url = req.nextUrl.clone();
+    url.pathname = pathname === "/" ? targetBase : `${targetBase}${pathname}`;
+    return NextResponse.rewrite(url);
   }
 
   // Main domain: no restrictions
