@@ -9,24 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Primary — Oxford Blue
+        // Primary — Oxford Navy
         navy: {
-          DEFAULT: "#0B1F3A",
-          light: "#16345C",
-          dark: "#071527",
+          DEFAULT: "var(--color-primary)",
+          light: "var(--color-primary-light)",
+          dark: "var(--color-primary-dark)",
         },
         // Secondary — Royal Gold (accents only)
         gold: {
-          DEFAULT: "#B88A2E",
-          light: "#D2A64A",
-          dark: "#8F6B22",
+          DEFAULT: "var(--color-accent)",
+          light: "var(--color-accent-light)",
+          dark: "var(--color-accent-dark)",
         },
-        // Neutrals
-        cream: "#F7F7F4",        // page background (Ivory White)
-        platinum: "#D8DADF",     // accent
-        ink: "#1E1E1E",          // body text
-        muted: "#5F6368",        // secondary text
-        line: "#E5E7EB",         // borders
+        // Neutrals & Semantic
+        cream: "var(--color-bg)",
+        surface: "var(--color-surface)",
+        platinum: "#D8DADF",
+        ink: "var(--color-text)",
+        muted: "var(--color-text-muted)",
+        line: "var(--color-border)",
+        success: "var(--color-success)",
+        warning: "var(--color-warning)",
+        error: "var(--color-error)",
       },
       fontFamily: {
         display: ["'Playfair Display'", "Georgia", "serif"],
