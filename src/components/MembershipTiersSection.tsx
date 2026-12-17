@@ -32,13 +32,13 @@ export default function MembershipTiersSection() {
       <section className="mx-auto max-w-7xl px-4 py-16" aria-labelledby="tiers-heading">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 id="tiers-heading" className="flourish font-display text-3xl font-bold">
-            Membership Options &amp; Verification Tiers
+            Unlock Member Pricing Across Every GIRSD Conference &amp; Executive Course
           </h2>
           <p className="mt-4 leading-relaxed text-slate-600">
             Every tier includes a digital membership certificate, accredited credentials, and member pricing across conferences and courses. Applications undergo mandatory eligibility verification.
           </p>
           <p className="mt-3 inline-block rounded-full bg-gold/15 px-4 py-1.5 text-xs font-semibold text-navy">
-            Member Value: 10% off conferences + 5% off executive courses—often paying for your annual membership in a single registration.
+            Save 10% on international conferences and 5% on CPD-accredited executive certificates—plus post-nominal credentials (MGIRSD / FGIRSD). One registration often covers your entire annual membership.
           </p>
         </Reveal>
 

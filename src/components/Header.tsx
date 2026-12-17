@@ -55,7 +55,7 @@ export default function Header() {
             href={division ? division.ctaHref : "/events"}
             className="rounded bg-gold px-3 py-1 font-semibold text-navy transition hover:bg-gold-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            {division ? division.ctaLabel : "Book tickets or join"}
+            {division ? division.ctaLabel : "Reserve Your Seat or Enrol Today"}
           </Link>
           <nav aria-label="Account" className="flex items-center gap-4">
             {ready && user ? (
