@@ -26,10 +26,14 @@ export default function Reveal({
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     );
     io.observe(el);
-    return () => io.disconnect();
+    const fallback = setTimeout(() => el.classList.add("is-visible"), 800);
+    return () => {
+      clearTimeout(fallback);
+      io.disconnect();
+    };
   }, []);
 
   return (
