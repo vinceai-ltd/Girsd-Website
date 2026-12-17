@@ -32,12 +32,12 @@ export function middleware(req: NextRequest) {
 
   const targetBase = SUBDOMAIN_ROUTES[subdomain];
   if (targetBase) {
-    if (pathname === targetBase || pathname.startsWith(`${targetBase}/`)) {
-      return NextResponse.next();
+    if (pathname === "/") {
+      const url = req.nextUrl.clone();
+      url.pathname = targetBase;
+      return NextResponse.rewrite(url);
     }
-    const url = req.nextUrl.clone();
-    url.pathname = pathname === "/" ? targetBase : `${targetBase}${pathname}`;
-    return NextResponse.rewrite(url);
+    return NextResponse.next();
   }
 
   // Main domain: no restrictions
