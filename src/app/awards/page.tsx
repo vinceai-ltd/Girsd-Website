@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   title: "Global Awards",
   description:
     "The GIRSD Global Awards recognise outstanding individuals and institutions across academia and industry. Nominate online at no cost.",
-  alternates: { canonical: "/awards" },
+  alternates: { canonical: "https://awards.globalrsd.co.uk/" },
+  openGraph: { url: "https://awards.globalrsd.co.uk/" },
 };
 
 export default async function AwardsPage() {

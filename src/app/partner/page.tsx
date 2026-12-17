@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: "Partner With Us",
   description:
     "Become a GIRSD partner or authorised agent — promote our conferences, courses and membership in your region with commission and marketing support.",
-  alternates: { canonical: "/partner" },
+  alternates: { canonical: "https://partners.globalrsd.co.uk/" },
+  openGraph: { url: "https://partners.globalrsd.co.uk/" },
 };
 
 const models = [

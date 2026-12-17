@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   title: "Membership",
   description:
     "Join GIRSD from £29 per year. Choose a Student, Academic (MGIRSD) or Industry Fellow (FGIRSD) membership with chartered-body benchmark benefits, event discounts and committee opportunities.",
-  alternates: { canonical: "/membership" },
+  alternates: { canonical: "https://membership.globalrsd.co.uk/" },
+  openGraph: { url: "https://membership.globalrsd.co.uk/" },
 };
 
 const committeeOptions = committees.map((committee) => committee.name);

@@ -5,7 +5,8 @@ import EventDirectory from "@/components/EventDirectory";
 export const metadata: Metadata = {
   title: "Workshops",
   description: "Practical GIRSD workshops led by experienced practitioners, with focused learning, certificates and follow-up support.",
-  alternates: { canonical: "/events/workshops" },
+  alternates: { canonical: "https://workshops.globalrsd.co.uk/" },
+  openGraph: { url: "https://workshops.globalrsd.co.uk/" },
 };
 export const dynamic = "force-dynamic";
 

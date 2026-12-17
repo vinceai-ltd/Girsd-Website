@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   title: "Executive Certificates & CPD-Accredited Programmes",
   description:
     "CPD-accredited executive certificates in Strategic Business Analysis (CIBA), AI Governance (CAIG), Cybersecurity Risk (CCRM), Strategic Leadership (CSL), and ESG Sustainability (CESG). Provider No. 788000.",
-  alternates: { canonical: "/courses" },
+  alternates: { canonical: "https://academy.globalrsd.co.uk/" },
+  openGraph: { url: "https://academy.globalrsd.co.uk/" },
 };
 
 export default async function CoursesPage() {

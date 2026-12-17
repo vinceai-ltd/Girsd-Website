@@ -5,7 +5,8 @@ import EventDirectory from "@/components/EventDirectory";
 export const metadata: Metadata = {
   title: "Conferences",
   description: "Peer-reviewed GIRSD research conferences with international speakers, publication pathways and research presentations.",
-  alternates: { canonical: "/events/conferences" },
+  alternates: { canonical: "https://conferences.globalrsd.co.uk/" },
+  openGraph: { url: "https://conferences.globalrsd.co.uk/" },
 };
 export const dynamic = "force-dynamic";
 
