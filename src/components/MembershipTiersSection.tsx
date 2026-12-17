@@ -37,6 +37,9 @@ export default function MembershipTiersSection() {
           <p className="mt-4 leading-relaxed text-slate-600">
             Every tier includes a digital membership certificate, accredited credentials, and member pricing across conferences and courses. Applications undergo mandatory eligibility verification.
           </p>
+          <p className="mt-3 inline-block rounded-full bg-gold/15 px-4 py-1.5 text-xs font-semibold text-navy">
+            Member Value: 10% off conferences + 5% off executive courses—often paying for your annual membership in a single registration.
+          </p>
         </Reveal>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-3">
