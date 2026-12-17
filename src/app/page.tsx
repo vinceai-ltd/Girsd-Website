@@ -64,7 +64,7 @@ export default async function HomePage() {
                 <CountUp end={s.num} suffix={s.suffix} />
               </p>
               <div className="mx-auto my-2.5 h-0.5 w-8 rounded-full bg-gold/70" />
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{s.label}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">{s.label}</p>
             </div>
           ))}
         </div>
@@ -179,7 +179,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Global Conferences & Summits</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">Global Conferences & Summits</p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Upcoming Events</h2>
               <p className="mt-2 text-slate-300">Choose your next opportunity to present, learn and connect.</p>
             </div>
@@ -217,7 +217,7 @@ export default async function HomePage() {
                   <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600">{c.summary}</p>
                   <div className="mt-auto flex items-end justify-between border-t border-slate-100 pt-4">
                     <div>
-                      <p className="text-xs text-slate-500">{c.duration}</p>
+                      <p className="text-xs text-slate-600">{c.duration}</p>
                       <p className="mt-0.5 font-display text-xl font-bold text-navy">£{c.price}</p>
                     </div>
                     <span className="text-sm font-semibold text-gold-dark group-hover:underline">View syllabus →</span>
@@ -235,7 +235,7 @@ export default async function HomePage() {
       {/* PRIMARY CTA */}
       <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-navy-light/50 via-navy to-navy-dark py-24 text-center text-white">
         <Reveal className="relative z-10 mx-auto max-w-3xl px-4">
-          <span className="inline-block rounded-full border border-gold/40 bg-gold/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-gold">
+          <span className="inline-block rounded-full border border-gold/40 bg-gold/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
             Global Membership
           </span>
           <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
