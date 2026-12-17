@@ -49,7 +49,7 @@ export default async function AboutPage() {
             <img src={IMAGES.aboutCampus} alt="Graduates celebrating at an academic ceremony" loading="lazy" width={800} height={400} className="w-full h-full object-cover" />
           </div>
           <p className="mt-6 leading-relaxed">
-            At the Global Institute of Research and Skills Development, we
+            At the Global Innovation for Research and Skills Development, we
             bring the global academic community together. Based in London,
             United Kingdom, and backed by nearly a decade of experience in
             academia, we specialise in organising high-quality scientific
@@ -120,10 +120,10 @@ export default async function AboutPage() {
           <Reveal>
             <div className="card overflow-hidden md:flex items-center">
               <div className="md:w-1/3 bg-slate-100 flex items-center justify-center p-6 shrink-0">
-                <img 
-                  src={about.founder.image || "/about-feature.jpg"} 
-                  alt={about.founder.name || "Founder"} 
-                  className="w-48 h-48 md:w-full md:h-64 rounded-xl object-cover shadow-sm" 
+                <img
+                  src={about.founder.image || "/about-feature.jpg"}
+                  alt={about.founder.name || "Founder"}
+                  className="w-48 h-48 md:w-full md:h-64 rounded-xl object-cover shadow-sm"
                   loading="lazy"
                   width={300}
                   height={300}
@@ -142,36 +142,36 @@ export default async function AboutPage() {
 
       {/* Committees — hidden for now (kept for future use) */}
       {false && (
-      <section className="bg-navy py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4">
-          <Reveal className="text-center">
-            <h2 className="font-display text-3xl font-bold text-white">Our Committees</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-slate-300">
-              GIRSD's programmes are governed by independent committees of senior
-              academics and industry leaders.
-            </p>
-          </Reveal>
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
-            {committees.map((committee, i) => (
-              <Reveal key={committee.name} delay={i * 100}>
-                <div className="h-full rounded-lg border border-white/10 bg-white/5 p-6">
-                  <h3 className="font-display text-xl font-bold text-gold">{committee.name}</h3>
-                  <p className="mt-2 text-sm text-slate-300">{committee.description}</p>
-                  <ul className="mt-5 space-y-4">
-                    {committee.members.map((m) => (
-                      <li key={m.name} className="border-t border-white/10 pt-4">
-                        <p className="font-semibold text-white">{m.name}</p>
-                        <p className="text-xs uppercase tracking-wide text-gold-light">{m.role} · {m.affiliation}</p>
-                        <p className="mt-1.5 text-sm text-slate-300">{m.bio}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
+        <section className="bg-navy py-16 text-white">
+          <div className="mx-auto max-w-7xl px-4">
+            <Reveal className="text-center">
+              <h2 className="font-display text-3xl font-bold text-white">Our Committees</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-slate-300">
+                GIRSD's programmes are governed by independent committees of senior
+                academics and industry leaders.
+              </p>
+            </Reveal>
+            <div className="mt-12 grid gap-8 lg:grid-cols-3">
+              {committees.map((committee, i) => (
+                <Reveal key={committee.name} delay={i * 100}>
+                  <div className="h-full rounded-lg border border-white/10 bg-white/5 p-6">
+                    <h3 className="font-display text-xl font-bold text-gold">{committee.name}</h3>
+                    <p className="mt-2 text-sm text-slate-300">{committee.description}</p>
+                    <ul className="mt-5 space-y-4">
+                      {committee.members.map((m) => (
+                        <li key={m.name} className="border-t border-white/10 pt-4">
+                          <p className="font-semibold text-white">{m.name}</p>
+                          <p className="text-xs uppercase tracking-wide text-gold-light">{m.role} · {m.affiliation}</p>
+                          <p className="mt-1.5 text-sm text-slate-300">{m.bio}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       )}
 
