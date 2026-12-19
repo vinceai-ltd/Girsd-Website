@@ -65,6 +65,9 @@ async function main() {
         type: "course",
         course: "ciba-certificate-in-business-analysis",
         returnTo: "/courses/ciba-certificate-in-business-analysis",
+        policyAccepted: true,
+        policyVersion: "2026-12-19",
+        digitalContentWaiver: true,
       }),
     });
     const body = await res.json();

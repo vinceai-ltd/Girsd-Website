@@ -191,6 +191,19 @@ export async function POST(req: NextRequest) {
   if (!origin) {
     return NextResponse.json({ error: "Checkout must be started from the official website." }, { status: 403 });
   }
+  if (body.policyAccepted !== true) {
+    return NextResponse.json(
+      { error: "Please accept the Terms & Conditions and Refund & Cancellation Policy before checkout." },
+      { status: 400 }
+    );
+  }
+  if (type === "course" && body.digitalContentWaiver !== true) {
+    return NextResponse.json(
+      { error: "Please confirm the digital content access consent before checkout." },
+      { status: 400 }
+    );
+  }
+  const policyAcceptedAt = new Date().toISOString();
   const requestedReturnTo =
     typeof body.returnTo === "string" && body.returnTo.startsWith("/") && !body.returnTo.startsWith("//")
       ? body.returnTo
@@ -202,6 +215,7 @@ export async function POST(req: NextRequest) {
     const stripe = new Stripe(secretKey);
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      payment_method_types: ["card"],
       allow_promotion_codes: true,
       customer_email: user.email ?? undefined,
       line_items: [
@@ -223,6 +237,9 @@ export async function POST(req: NextRequest) {
         title,
         application_id: applicationId,
         attendee_count: type === "ticket" ? String(ticketAttendees.length) : "",
+        policy_version: typeof body.policyVersion === "string" ? body.policyVersion.slice(0, 32) : "2026-12-19",
+        policy_accepted_at: policyAcceptedAt,
+        digital_waiver_accepted: body.digitalContentWaiver === true ? "true" : "false",
       },
       success_url: `${origin}/checkout/confirmation?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: returnTo,

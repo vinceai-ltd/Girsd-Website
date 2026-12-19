@@ -1,0 +1,16 @@
+{
+  "verifiedAt": "2026-12-19T06:30:38.563Z",
+  "sandboxAccountId": "acct_1UoCqULVe1nMSXnv",
+  "cibaSessionsCreated": 3,
+  "cibaAmountTotalPence": 35000,
+  "cibaCurrency": "gbp",
+  "cibaPolicyVersion": "2026-12-19",
+  "cibaDigitalWaiverAccepted": "true",
+  "unpaidSessionCheckPaid": false,
+  "expiredSessionStatus": "expired",
+  "declinedCardCode": "card_declined",
+  "testPaymentIntentStatus": "succeeded",
+  "testRefundStatus": "succeeded",
+  "idempotentOrdersCount": 1,
+  "mailpitReceiptStatus": 200
+}

@@ -81,6 +81,7 @@ function CheckoutInner() {
   const [qty, setQty] = useState(1);
   const [attendees, setAttendees] = useState<AttendeeDetails[]>([{ ...emptyAttendee }]);
   const [paying, setPaying] = useState(false);
+  const [acceptedPolicy, setAcceptedPolicy] = useState(false);
   const [error, setError] = useState("");
   const [contentReady, setContentReady] = useState(false);
   const [currentEvents, setCurrentEvents] = useState<Event[]>(defaultEvents);
@@ -186,6 +187,10 @@ function CheckoutInner() {
 
   async function onPay() {
     setError("");
+    if (!acceptedPolicy) {
+      setError("Please confirm that you accept the Terms & Conditions and Refund & Cancellation Policy before continuing.");
+      return;
+    }
     if (
       isTicket &&
       attendees.slice(0, quantity).some((attendee) =>
@@ -219,6 +224,9 @@ function CheckoutInner() {
           quantity,
           attendees: isTicket ? attendees.slice(0, quantity) : undefined,
           returnTo: `/checkout?${params.toString()}`,
+          policyAccepted: acceptedPolicy,
+          policyVersion: "2026-12-19",
+          digitalContentWaiver: item?.kind === "course",
         }),
       });
       const body = await res.json().catch(() => null);
@@ -355,6 +363,26 @@ function CheckoutInner() {
               will be attached to this account and appear on your dashboard.
             </p>
           </div>
+          <label className="flex items-start gap-3 rounded-lg border border-line bg-white p-4 text-xs leading-relaxed text-slate-600 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={acceptedPolicy}
+              onChange={(e) => setAcceptedPolicy(e.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-navy focus:ring-gold"
+            />
+            <span>
+              I agree to the{" "}
+              <Link href="/legal/terms" className="font-semibold text-navy underline">Terms &amp; Conditions</Link>{" "}
+              and{" "}
+              <Link href="/legal/refunds" className="font-semibold text-navy underline">Refund &amp; Cancellation Policy</Link>{" "}
+              (v2026-12-19).
+              {item.kind === "course" && (
+                <>
+                  {" "}I request immediate access to digital course content and acknowledge that my 14-day statutory right to cancel ends once streaming or downloading begins.
+                </>
+              )}
+            </span>
+          </label>
           <button
             type="button"
             onClick={onPay}

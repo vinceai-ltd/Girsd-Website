@@ -1,0 +1,15 @@
+{
+  "verifiedAt": "2026-12-19T06:49:25.074Z",
+  "sandboxAccountId": "acct_1UoCqULVe1nMSXnv",
+  "checkoutSessionId": "cs_test_b0Hu1l7XZgZMAFOiHq9IMVBmN3NtSxCjwcOKbGBe5vAST0sJg5b7kMRioF",
+  "paymentIntentId": "pi_3UoHSFLVe1nMSXnv0oQ21aHx",
+  "paymentStatus": "paid",
+  "amountTotalPence": 35000,
+  "currency": "gbp",
+  "policyVersion": "2026-12-19",
+  "policyAcceptedAt": "2026-12-19T06:48:46.846Z",
+  "digitalWaiverAccepted": "true",
+  "supabaseOrderId": "5742cc4d-d4d4-4e6f-9636-6861cfc8d8bb",
+  "supabaseOrderSlug": "ciba-certificate-in-business-analysis",
+  "dashboardVerified": true
+}
