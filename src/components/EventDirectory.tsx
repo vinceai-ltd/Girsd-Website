@@ -92,6 +92,8 @@ function EventCard({
   const lifecycle = getEventLifecycleStatus(event);
   const statusLabel = lifecycle === "Completed" ? "Event Completed" : lifecycle;
 
+  const src = event.image ?? eventImage(event.category);
+
   const card = (
     <Link
       href={`/events/${event.slug}`}
@@ -99,11 +101,12 @@ function EventCard({
     >
       <div className="img-zoom relative h-52">
         <Image
-          src={event.image ?? eventImage(event.category)}
+          src={src}
           alt={event.title}
           fill
           priority={index < 2}
           quality={75}
+          unoptimized={src.startsWith("http")}
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover"
         />

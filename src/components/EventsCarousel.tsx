@@ -72,6 +72,7 @@ export default function EventsCarousel({ events }: { events: Event[] }) {
                   alt={e.title}
                   width={600}
                   height={350}
+                  unoptimized={Boolean((e.image ?? eventImage(e.category)).startsWith("http"))}
                   className="h-full w-full object-cover"
                 />
                 <span className="absolute left-3 top-3 rounded bg-navy/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gold-light backdrop-blur-sm">
