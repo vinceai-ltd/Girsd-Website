@@ -32,6 +32,12 @@ const config: Config = {
         warning: "var(--color-warning)",
         error: "var(--color-error)",
       },
+      maxWidth: {
+        "4xl": "min(92vw, 1200px)",
+        "5xl": "min(92vw, 1360px)",
+        "6xl": "min(94vw, 1480px)",
+        "7xl": "min(95vw, 1680px)",
+      },
       fontFamily: {
         display: ["'Playfair Display'", "Georgia", "serif"],
         body: ["Inter", "system-ui", "sans-serif"],

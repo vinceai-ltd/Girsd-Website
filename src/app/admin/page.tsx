@@ -29,10 +29,12 @@ type MediaItem = {
   mtime: number;
 };
 
-type EventEditorTicket = { id: string; name: string; price: number; includes: string[] };
+type EventEditorTicket = { id: string; name: string; price: number; format?: string; includes: string[] };
 type EventEditorAgendaItem = { time: string; title: string; speaker?: string };
 type EventEditorAgendaDay = { day: string; items: EventEditorAgendaItem[] };
 type EventEditorSpeaker = { name: string; title: string; affiliation: string; bio: string };
+type EventEditorWhyItem = { title: string; body: string };
+type EventEditorFaqItem = { question: string; answer: string };
 
 function dateTimeLocalValue(value: unknown): string {
   if (typeof value !== "string") return "";
@@ -85,7 +87,20 @@ type AdminEditItem = {
   author?: string;
   excerpt?: string;
   body?: string[];
-  syllabus?: Array<{ module: string; subtitle?: string; topics: string[] }>;
+  syllabus?: Array<{ module: string; subtitle?: string; topics: string[]; caseStudy?: string }>;
+  keyTakeaways?: string[];
+  skills?: string[];
+  whoIsThisFor?: string[];
+  assessmentBreakdown?: {
+    passRequirement?: string;
+    theoryMcq?: string;
+    practicalCapstone?: string;
+    description?: string;
+  };
+  certification?: string;
+  code?: string;
+  subtitle?: string;
+  effort?: string;
   registrationDeadlines?: {
     earlyBirdEnds?: string;
     normalEnds?: string;
@@ -95,6 +110,14 @@ type AdminEditItem = {
   };
   outcomes?: string[];
   format?: string;
+  status?: string;
+  whyTakePart?: EventEditorWhyItem[];
+  whoShouldAttend?: string[];
+  callForPapers?: { intro?: string; formats?: string[] };
+  submissionGuidelines?: { reviewProcess?: string; howToSubmit?: string; submissionEmail?: string };
+  publicationInfo?: string;
+  travelInfo?: string;
+  faqs?: EventEditorFaqItem[];
   instructor?: string;
   accredited?: boolean;
   cpdHours?: number;
@@ -1283,6 +1306,39 @@ export default function AdminPage() {
                       </div>
                     </div>
 
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="text-xs font-semibold text-slate-300">Attendance Format / Method</label>
+                        <select
+                          className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                          value={editItem.format || ""}
+                          onChange={(e) => setEditItem({ ...editItem, format: e.target.value || undefined })}
+                        >
+                          <option value="">Auto-detect from city/tickets</option>
+                          <option value="In-person & Virtual">In-person &amp; Virtual (Hybrid)</option>
+                          <option value="In-person">In-person</option>
+                          <option value="Virtual">Virtual</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-slate-300">Registration Status</label>
+                        <select
+                          className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                          value={editItem.status || ""}
+                          onChange={(e) => setEditItem({ ...editItem, status: e.target.value || undefined })}
+                        >
+                          <option value="">Auto-detect from dates/tickets</option>
+                          <option value="Registration Open">Registration Open</option>
+                          <option value="Upcoming">Upcoming</option>
+                          <option value="Registration Closed">Registration Closed</option>
+                          <option value="Sold Out">Sold Out</option>
+                          <option value="Completed">Completed</option>
+                          <option value="Postponed">Postponed</option>
+                          <option value="Cancelled">Cancelled</option>
+                        </select>
+                      </div>
+                    </div>
+
                     <div>
                       <label className="text-xs font-semibold text-slate-300">Card Summary</label>
                       <textarea
@@ -1342,7 +1398,7 @@ export default function AdminPage() {
                       </div>
                       {(Array.isArray(editItem.tickets) ? editItem.tickets : []).map((ticket: EventEditorTicket, ticketIndex: number) => (
                         <div key={`${ticket.id}-${ticketIndex}`} className="space-y-3 rounded-md border border-white/10 p-3">
-                          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_130px_auto]">
+                          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_130px_130px_auto]">
                             <label className="text-xs font-semibold text-slate-300">
                               Tier ID
                               <input
@@ -1370,6 +1426,24 @@ export default function AdminPage() {
                                   ),
                                 })}
                               />
+                            </label>
+                            <label className="text-xs font-semibold text-slate-300">
+                              Method
+                              <select
+                                className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                                value={ticket.format || ""}
+                                onChange={(e) => setEditItem({
+                                  ...editItem,
+                                  tickets: editItem.tickets?.map((row: EventEditorTicket, index: number) =>
+                                    index === ticketIndex ? { ...row, format: e.target.value || undefined } : row
+                                  ),
+                                })}
+                              >
+                                <option value="">Auto</option>
+                                <option value="In-person">In-person</option>
+                                <option value="Virtual">Virtual</option>
+                                <option value="Hybrid">Hybrid</option>
+                              </select>
                             </label>
                             <label className="text-xs font-semibold text-slate-300">
                               Price (£)
@@ -1702,6 +1776,212 @@ export default function AdminPage() {
                         </div>
                       ))}
                     </section>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Why Take Part?</h4>
+                          <p className="text-xs text-slate-400">Customise the participation benefits (leave empty for standard conference defaults).</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            whyTakePart: [...(Array.isArray(editItem.whyTakePart) ? editItem.whyTakePart : []), { title: "", body: "" }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-2 text-xs font-semibold text-gold"
+                        >
+                          + Add benefit
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.whyTakePart) ? editItem.whyTakePart : []).map((item: EventEditorWhyItem, idx: number) => (
+                        <div key={`why-${idx}`} className="grid gap-3 rounded-md border border-white/10 p-3 sm:grid-cols-[1fr_2fr_auto]">
+                          <input
+                            placeholder="Heading"
+                            className="input bg-slate-950 border-white/20 text-white"
+                            value={item.title || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              whyTakePart: editItem.whyTakePart?.map((row, i) => i === idx ? { ...row, title: e.target.value } : row),
+                            })}
+                          />
+                          <input
+                            placeholder="Description"
+                            className="input bg-slate-950 border-white/20 text-white"
+                            value={item.body || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              whyTakePart: editItem.whyTakePart?.map((row, i) => i === idx ? { ...row, body: e.target.value } : row),
+                            })}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setEditItem({
+                              ...editItem,
+                              whyTakePart: editItem.whyTakePart?.filter((_, i) => i !== idx),
+                            })}
+                            className="rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-300"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
+                    </section>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <h4 className="font-display font-bold text-white">Additional Event Page Sections</h4>
+                      <div className="space-y-3">
+                        <label className="block text-xs font-semibold text-slate-300">
+                          Who Should Attend? (one audience group per line — hidden if empty)
+                          <textarea
+                            rows={2}
+                            className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={Array.isArray(editItem.whoShouldAttend) ? editItem.whoShouldAttend.join("\n") : ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              whoShouldAttend: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                            })}
+                          />
+                        </label>
+                        <label className="block text-xs font-semibold text-slate-300">
+                          Call for Papers — Introduction
+                          <textarea
+                            rows={2}
+                            className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={editItem.callForPapers?.intro || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              callForPapers: { ...editItem.callForPapers, intro: e.target.value },
+                            })}
+                          />
+                        </label>
+                        <label className="block text-xs font-semibold text-slate-300">
+                          Call for Papers — Submission Formats (one per line)
+                          <textarea
+                            rows={2}
+                            className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={Array.isArray(editItem.callForPapers?.formats) ? editItem.callForPapers.formats.join("\n") : ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              callForPapers: {
+                                ...editItem.callForPapers,
+                                formats: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                              },
+                            })}
+                          />
+                        </label>
+                        <label className="block text-xs font-semibold text-slate-300">
+                          Submission Guidelines — Format &amp; Peer Review
+                          <textarea
+                            rows={2}
+                            className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={editItem.submissionGuidelines?.reviewProcess || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              submissionGuidelines: { ...editItem.submissionGuidelines, reviewProcess: e.target.value },
+                            })}
+                          />
+                        </label>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <label className="block text-xs font-semibold text-slate-300">
+                            Submission Guidelines — How to Submit
+                            <input
+                              className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                              value={editItem.submissionGuidelines?.howToSubmit || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                submissionGuidelines: { ...editItem.submissionGuidelines, howToSubmit: e.target.value },
+                              })}
+                            />
+                          </label>
+                          <label className="block text-xs font-semibold text-slate-300">
+                            Submission Email
+                            <input
+                              type="email"
+                              placeholder="research@globalrsd.co.uk"
+                              className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                              value={editItem.submissionGuidelines?.submissionEmail || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                submissionGuidelines: { ...editItem.submissionGuidelines, submissionEmail: e.target.value },
+                              })}
+                            />
+                          </label>
+                        </div>
+                        <label className="block text-xs font-semibold text-slate-300">
+                          Publication Information (hidden if empty)
+                          <textarea
+                            rows={2}
+                            className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={editItem.publicationInfo || ""}
+                            onChange={(e) => setEditItem({ ...editItem, publicationInfo: e.target.value })}
+                          />
+                        </label>
+                        <label className="block text-xs font-semibold text-slate-300">
+                          Venue &amp; Travel Notes
+                          <textarea
+                            rows={2}
+                            className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={editItem.travelInfo || ""}
+                            onChange={(e) => setEditItem({ ...editItem, travelInfo: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                    </section>
+
+                    <section className="space-y-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Frequently Asked Questions</h4>
+                          <p className="text-xs text-slate-400">Add event-specific FAQs (hidden on the public page if empty).</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            faqs: [...(Array.isArray(editItem.faqs) ? editItem.faqs : []), { question: "", answer: "" }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-2 text-xs font-semibold text-gold"
+                        >
+                          + Add FAQ
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.faqs) ? editItem.faqs : []).map((faq: EventEditorFaqItem, idx: number) => (
+                        <div key={`faq-${idx}`} className="space-y-2 rounded-md border border-white/10 p-3">
+                          <div className="flex gap-2">
+                            <input
+                              placeholder="Question"
+                              className="input flex-1 bg-slate-950 border-white/20 text-white"
+                              value={faq.question || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                faqs: editItem.faqs?.map((row, i) => i === idx ? { ...row, question: e.target.value } : row),
+                              })}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setEditItem({
+                                ...editItem,
+                                faqs: editItem.faqs?.filter((_, i) => i !== idx),
+                              })}
+                              className="rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-300"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                          <textarea
+                            rows={2}
+                            placeholder="Answer"
+                            className="input w-full bg-slate-950 border-white/20 text-white text-sm"
+                            value={faq.answer || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              faqs: editItem.faqs?.map((row, i) => i === idx ? { ...row, answer: e.target.value } : row),
+                            })}
+                          />
+                        </div>
+                      ))}
+                    </section>
                   </div>
 
                   <div className="mt-6 flex justify-end gap-3 border-t border-white/10 pt-4">
@@ -1781,7 +2061,9 @@ export default function AdminPage() {
                       summary: "Course overview summary.",
                       description: "Detailed curriculum description.",
                       syllabus: [{ module: "Module 1", topics: ["Introduction"] }],
-                      certification: "GIRSD Certificate of Completion accredited by UK CPD Standards Office.",
+                      keyTakeaways: ["Apply core concepts to real-world organisational challenges."],
+                      skills: ["Strategic Analysis", "Applied Frameworks"],
+                      certification: "GIRSD Executive Certificate issued by Q Tech Private Ltd (trading as GIRSD, Registered Provider #788000).",
                     };
                     const next = [newCourse, ...coursesData];
                     setCoursesData(next);
@@ -1887,17 +2169,41 @@ export default function AdminPage() {
 
                     <div className="grid gap-4 sm:grid-cols-3">
                       <div>
+                        <label className="text-xs font-semibold text-slate-300">Course Code</label>
+                        <input
+                          type="text"
+                          placeholder="e.g. CIBA"
+                          className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                          value={editItem.code || ""}
+                          onChange={(e) => setEditItem({ ...editItem, code: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-slate-300">Category</label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Executive Certificates"
+                          className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                          value={editItem.category || ""}
+                          onChange={(e) => setEditItem({ ...editItem, category: e.target.value })}
+                        />
+                      </div>
+                      <div>
                         <label className="text-xs font-semibold text-slate-300">Level</label>
                         <select
                           className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
-                          value={editItem.level || "Foundation"}
+                          value={editItem.level || "Executive"}
                           onChange={(e) => setEditItem({ ...editItem, level: e.target.value })}
                         >
+                          <option value="Executive">Executive</option>
                           <option value="Foundation">Foundation</option>
                           <option value="Intermediate">Intermediate</option>
                           <option value="Advanced">Advanced</option>
                         </select>
                       </div>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-4">
                       <div>
                         <label className="text-xs font-semibold text-slate-300">Price (£)</label>
                         <input
@@ -1912,8 +2218,28 @@ export default function AdminPage() {
                         <input
                           type="text"
                           className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
-                          value={editItem.duration || "6 weeks"}
+                          value={editItem.duration || ""}
                           onChange={(e) => setEditItem({ ...editItem, duration: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-slate-300">Study Pace</label>
+                        <input
+                          type="text"
+                          placeholder="e.g. 3–5 hrs/week"
+                          className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                          value={editItem.effort || ""}
+                          onChange={(e) => setEditItem({ ...editItem, effort: e.target.value })}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-slate-300">Delivery Method</label>
+                        <input
+                          type="text"
+                          placeholder="100% Online · Self-Paced"
+                          className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                          value={editItem.format || ""}
+                          onChange={(e) => setEditItem({ ...editItem, format: e.target.value })}
                         />
                       </div>
                     </div>
@@ -1925,6 +2251,16 @@ export default function AdminPage() {
                         className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
                         value={editItem.title || ""}
                         onChange={(e) => setEditItem({ ...editItem, title: e.target.value })}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-semibold text-slate-300">Subtitle</label>
+                      <input
+                        type="text"
+                        className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
+                        value={editItem.subtitle || ""}
+                        onChange={(e) => setEditItem({ ...editItem, subtitle: e.target.value })}
                       />
                     </div>
 
@@ -1947,6 +2283,191 @@ export default function AdminPage() {
                         onChange={(e) => setEditItem({ ...editItem, description: e.target.value })}
                       />
                     </div>
+
+                    <div>
+                      <label className="text-xs font-semibold text-slate-300">What You&apos;ll Learn / Key Takeaways (one per line)</label>
+                      <textarea
+                        rows={3}
+                        className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                        value={Array.isArray(editItem.keyTakeaways) ? editItem.keyTakeaways.join("\n") : ""}
+                        onChange={(e) => setEditItem({
+                          ...editItem,
+                          keyTakeaways: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                        })}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-semibold text-slate-300">Skills You&apos;ll Gain (comma-separated)</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. AI Risk Assessment, Governance Frameworks, Stakeholder Mapping"
+                        className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                        value={Array.isArray(editItem.skills) ? editItem.skills.join(", ") : ""}
+                        onChange={(e) => setEditItem({
+                          ...editItem,
+                          skills: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
+                        })}
+                      />
+                    </div>
+
+                    <div>
+                      <label className="text-xs font-semibold text-slate-300">Who Is This Programme For? (one per line)</label>
+                      <textarea
+                        rows={2}
+                        className="input mt-1 w-full bg-slate-950 border-white/20 text-white text-sm"
+                        value={Array.isArray(editItem.whoIsThisFor) ? editItem.whoIsThisFor.join("\n") : ""}
+                        onChange={(e) => setEditItem({
+                          ...editItem,
+                          whoIsThisFor: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                        })}
+                      />
+                    </div>
+
+                    {/* Syllabus Modules */}
+                    <section className="space-y-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div>
+                          <h4 className="font-display font-bold text-white">Syllabus Modules</h4>
+                          <p className="text-xs text-slate-400">Add, edit, or remove modules and topics.</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            syllabus: [...(Array.isArray(editItem.syllabus) ? editItem.syllabus : []), {
+                              module: `Module ${(editItem.syllabus?.length ?? 0) + 1}`,
+                              subtitle: "",
+                              topics: [],
+                              caseStudy: "",
+                            }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-1.5 text-xs font-semibold text-gold"
+                        >
+                          + Add Module
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.syllabus) ? editItem.syllabus : []).map((mod, mIdx) => (
+                        <div key={`mod-${mIdx}`} className="space-y-2 rounded-md border border-white/10 p-3">
+                          <div className="flex gap-2">
+                            <input
+                              placeholder="Module title"
+                              className="input flex-1 bg-slate-950 border-white/20 text-white text-sm"
+                              value={mod.module || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                syllabus: editItem.syllabus?.map((row, idx) => idx === mIdx ? { ...row, module: e.target.value } : row),
+                              })}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setEditItem({
+                                ...editItem,
+                                syllabus: editItem.syllabus?.filter((_, idx) => idx !== mIdx),
+                              })}
+                              className="rounded border border-rose-400/30 px-3 py-1.5 text-xs text-rose-300"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                          <input
+                            placeholder="Module subtitle (optional)"
+                            className="input w-full bg-slate-950 border-white/20 text-white text-xs"
+                            value={mod.subtitle || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              syllabus: editItem.syllabus?.map((row, idx) => idx === mIdx ? { ...row, subtitle: e.target.value } : row),
+                            })}
+                          />
+                          <textarea
+                            rows={2}
+                            placeholder="Topics (one per line)"
+                            className="input w-full bg-slate-950 border-white/20 text-white text-xs"
+                            value={Array.isArray(mod.topics) ? mod.topics.join("\n") : ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              syllabus: editItem.syllabus?.map((row, idx) => idx === mIdx ? {
+                                ...row,
+                                topics: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                              } : row),
+                            })}
+                          />
+                        </div>
+                      ))}
+                    </section>
+
+                    {/* Assessment & FAQs */}
+                    <section className="space-y-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <h4 className="font-display font-bold text-white">Assessment &amp; Certification</h4>
+                      <textarea
+                        rows={2}
+                        placeholder="Assessment overview"
+                        className="input w-full bg-slate-950 border-white/20 text-white text-xs"
+                        value={editItem.assessmentBreakdown?.description || ""}
+                        onChange={(e) => setEditItem({
+                          ...editItem,
+                          assessmentBreakdown: { ...editItem.assessmentBreakdown, description: e.target.value },
+                        })}
+                      />
+                      <textarea
+                        rows={2}
+                        placeholder="Certification statement"
+                        className="input w-full bg-slate-950 border-white/20 text-white text-xs"
+                        value={editItem.certification || ""}
+                        onChange={(e) => setEditItem({ ...editItem, certification: e.target.value })}
+                      />
+                    </section>
+
+                    <section className="space-y-3 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <h4 className="font-display font-bold text-white">Course FAQs</h4>
+                        <button
+                          type="button"
+                          onClick={() => setEditItem({
+                            ...editItem,
+                            faqs: [...(Array.isArray(editItem.faqs) ? editItem.faqs : []), { question: "", answer: "" }],
+                          })}
+                          className="rounded border border-white/20 px-3 py-1.5 text-xs font-semibold text-gold"
+                        >
+                          + Add FAQ
+                        </button>
+                      </div>
+                      {(Array.isArray(editItem.faqs) ? editItem.faqs : []).map((faq: EventEditorFaqItem, fIdx: number) => (
+                        <div key={`cfaq-${fIdx}`} className="space-y-2 rounded-md border border-white/10 p-3">
+                          <div className="flex gap-2">
+                            <input
+                              placeholder="Question"
+                              className="input flex-1 bg-slate-950 border-white/20 text-white text-xs"
+                              value={faq.question || ""}
+                              onChange={(e) => setEditItem({
+                                ...editItem,
+                                faqs: editItem.faqs?.map((row, idx) => idx === fIdx ? { ...row, question: e.target.value } : row),
+                              })}
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setEditItem({
+                                ...editItem,
+                                faqs: editItem.faqs?.filter((_, idx) => idx !== fIdx),
+                              })}
+                              className="rounded border border-rose-400/30 px-3 py-1.5 text-xs text-rose-300"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                          <textarea
+                            rows={2}
+                            placeholder="Answer"
+                            className="input w-full bg-slate-950 border-white/20 text-white text-xs"
+                            value={faq.answer || ""}
+                            onChange={(e) => setEditItem({
+                              ...editItem,
+                              faqs: editItem.faqs?.map((row, idx) => idx === fIdx ? { ...row, answer: e.target.value } : row),
+                            })}
+                          />
+                        </div>
+                      ))}
+                    </section>
                   </div>
 
                   <div className="mt-6 flex justify-end gap-3 border-t border-white/10 pt-4">

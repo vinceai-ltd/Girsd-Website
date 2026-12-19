@@ -6,6 +6,7 @@ import Link from "next/link";
 interface MapConference {
   id: string;
   city: string;
+  country: string;
   date: string;
   title: string;
   format: string;
@@ -18,10 +19,11 @@ interface MapConference {
 const CONFERENCES_2027: MapConference[] = [
   {
     id: "oxford",
-    city: "Oxford, United Kingdom",
+    city: "Oxford — United Kingdom",
+    country: "United Kingdom",
     date: "24 July 2027",
     title: "OICRIGS 2027 — Oxford International Conference & Global Awards Gala",
-    format: "In-person & Virtual · Venue announcement forthcoming",
+    format: "In-person & Virtual",
     status: "Upcoming",
     href: "/events/oxford-2027",
     x: 496,
@@ -29,10 +31,11 @@ const CONFERENCES_2027: MapConference[] = [
   },
   {
     id: "tbilisi",
-    city: "Tbilisi, Georgia",
+    city: "Tbilisi — Georgia",
+    country: "Georgia",
     date: "16 October 2027",
     title: "ICGIETSD 2027 — Global Innovation & Sustainable Development",
-    format: "In-person & Virtual · Venue announcement forthcoming",
+    format: "In-person & Virtual",
     status: "Upcoming",
     href: "/events/icgietsd-2027",
     x: 624,
@@ -40,10 +43,11 @@ const CONFERENCES_2027: MapConference[] = [
   },
   {
     id: "bangkok",
-    city: "Bangkok, Thailand",
+    city: "Bangkok — Thailand",
+    country: "Thailand",
     date: "22 May 2027",
     title: "ICMRISD 2027 — Multidisciplinary Research & Skills Development",
-    format: "In-person & Virtual · Venue announcement forthcoming",
+    format: "In-person & Virtual",
     status: "Registration Open",
     href: "/events/icmrisd-2027",
     x: 779,

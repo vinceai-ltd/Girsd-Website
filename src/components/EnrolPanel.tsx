@@ -50,8 +50,8 @@ export default function EnrolPanel({
               £{price}
             </span>
           ) : (
-            <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-              CPD Provider #788000
+            <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
+              Registered Provider #788000
             </span>
           )}
         </div>
