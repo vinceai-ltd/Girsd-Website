@@ -91,6 +91,16 @@ const nextConfig = {
         destination: "/awards/register",
         permanent: true,
       },
+      {
+        source: "/events/conferences/events/:slug",
+        destination: "/events/:slug",
+        permanent: true,
+      },
+      {
+        source: "/events/workshops/events/:slug",
+        destination: "/events/:slug",
+        permanent: true,
+      },
     ];
   },
   async headers() {
@@ -98,30 +108,6 @@ const nextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "awards.globalrsd.co.uk",
-          },
-        ],
-        destination: "/awards/:path*",
-      },
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "conferences.globalrsd.co.uk",
-          },
-        ],
-        destination: "/events/conferences/:path*",
       },
     ];
   },

@@ -46,25 +46,41 @@ export default async function CourseDetailPage({
 
   return (
     <>
-      {/* SECTION 1: HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-navy via-navy to-[#0D233C] text-white">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#DDA853_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-[1fr_380px] items-center">
+      {/* SECTION 1: COURSERA-INSPIRED HERO & METADATA BAR */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#04101F] via-[#071B33] to-[#102E50] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF57_1px,transparent_1px)] [background-size:20px_20px]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+            <Link href="/courses" className="font-medium text-[#E8C980] hover:underline">
+              Courses
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span>{course.category}</span>
+            {course.code && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span className="font-semibold text-white">{course.code}</span>
+              </>
+            )}
+          </nav>
+
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_380px]">
             <div>
-              {/* Trust Signal: Prominent CPD Badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold shadow-sm backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
-                CPD Approved Provider #788000
+                <span className="h-2 w-2 rounded-full bg-gold" />
+                GIRSD Executive Academy · Provider #788000
               </div>
 
               {/* Course Code & Level */}
               <div className="mt-4 flex items-center gap-3">
-                <span className="rounded bg-navy-light border border-gold/30 px-3 py-1 font-mono text-xs font-extrabold uppercase text-gold">
+                <span className="rounded bg-navy-light border border-gold/30 px-3 py-1 font-mono text-xs font-extrabold uppercase text-[#E8C980]">
                   {course.code || "EXECUTIVE"}
                 </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  {course.level} Level · 20 Learning Hours
+                  {course.level} Level · {course.duration}
                 </span>
               </div>
 
@@ -133,8 +149,8 @@ export default async function CourseDetailPage({
                     <span className="font-semibold text-white">GIRSD (Provider #788000)</span>
                   </div>
                   <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span className="text-slate-400">Learning Hours</span>
-                    <span className="font-semibold text-gold">20 Guided Learning Hours</span>
+                    <span className="text-slate-400">Duration</span>
+                    <span className="font-semibold text-gold">{course.duration}</span>
                   </div>
                   <div className="flex justify-between border-b border-white/10 pb-2">
                     <span className="text-slate-400">Assessment</span>
@@ -148,8 +164,74 @@ export default async function CourseDetailPage({
               </div>
             </div>
           </div>
+
+          {/* Coursera-style 4-column Key Facts Strip */}
+          <dl className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-white/[0.05] p-5 backdrop-blur-md sm:grid-cols-4">
+            <div>
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-[#E8C980]">
+                Level
+              </dt>
+              <dd className="mt-1 font-display text-base font-bold text-white">
+                {course.level}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-[#E8C980]">
+                Duration &amp; Pace
+              </dt>
+              <dd className="mt-1 font-display text-base font-bold text-white">
+                {course.duration}
+              </dd>
+              <dd className="text-xs text-slate-300">{course.effort}</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-[#E8C980]">
+                Delivery Method
+              </dt>
+              <dd className="mt-1 font-display text-base font-bold text-white">
+                {course.format || "100% Online · Self-Paced"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-bold uppercase tracking-wider text-[#E8C980]">
+                Assessment
+              </dt>
+              <dd className="mt-1 font-display text-base font-bold text-white">
+                70% Combined Pass
+              </dd>
+              <dd className="text-xs text-slate-300">30% MCQ · 70% Capstone</dd>
+            </div>
+          </dl>
         </div>
       </section>
+
+      {/* Coursera-style Sticky Section Sub-Navigation */}
+      <nav
+        aria-label="Course sections"
+        className="sticky top-[104px] z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md lg:top-[124px]"
+      >
+        <div className="mx-auto flex max-w-7xl gap-6 overflow-x-auto px-4 py-3 text-xs font-semibold text-slate-600 sm:px-6 lg:px-8">
+          <a href="#outcomes" className="shrink-0 hover:text-[#071B33]">
+            What you&apos;ll learn
+          </a>
+          {(course.skills?.length ?? 0) > 0 && (
+            <a href="#skills" className="shrink-0 hover:text-[#071B33]">
+              Skills
+            </a>
+          )}
+          <a href="#curriculum" className="shrink-0 hover:text-[#071B33]">
+            Modules ({course.syllabus.length})
+          </a>
+          <a href="#certification" className="shrink-0 hover:text-[#071B33]">
+            Assessment
+          </a>
+          {(course.faqs?.length ?? 0) > 0 && (
+            <a href="#faqs" className="shrink-0 hover:text-[#071B33]">
+              FAQs
+            </a>
+          )}
+        </div>
+      </nav>
 
       {/* MAIN TWO-COLUMN BODY (Content + Sticky EnrolPanel) */}
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 lg:grid-cols-[1fr_360px]">
@@ -253,23 +335,42 @@ export default async function CourseDetailPage({
                   </div>
                 ))}
               </div>
+              {(course.skills?.length ?? 0) > 0 && (
+                <div className="mt-6 space-y-4">
+                  <div id="skills" className="scroll-mt-36 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-card">
+                    <h3 className="font-display text-lg font-bold text-[#071B33]">
+                      Skills you&apos;ll gain
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {(course.skills ?? []).map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-full border border-[#D4AF57]/50 bg-[#FAF9F6] px-3.5 py-1.5 text-xs font-semibold text-[#071B33]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </Reveal>
           </section>
 
           {/* SECTION 5: CURRICULUM SNAPSHOT */}
-          <section id="curriculum" className="scroll-mt-28">
+          <section id="curriculum" className="scroll-mt-36">
             <Reveal>
               <div className="border-l-4 border-gold pl-4">
                 <span className="text-xs font-bold uppercase tracking-widest text-gold-dark">
                   Academic Structure
                 </span>
                 <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">
-                  Curriculum Snapshot (4 Modules + Practical Capstone)
+                  Curriculum Snapshot ({course.syllabus.length} Modules)
                 </h2>
               </div>
 
               <p className="mt-3 text-sm text-slate-600">
-                Engineered across 20 structured hours of rigorous instruction, interactive case studies, and hands-on laboratory application:
+                Structured across {course.duration} of focused instruction, interactive case studies, and applied deliverables:
               </p>
 
               <div className="mt-6 space-y-4">
@@ -297,7 +398,7 @@ export default async function CourseDetailPage({
                     </summary>
 
                     <div className="border-t border-slate-100 px-6 py-5 bg-white">
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
                         Module Coverage &amp; Case Study Focus:
                       </p>
                       <ul className="space-y-2 text-sm text-slate-600">
@@ -387,11 +488,11 @@ export default async function CourseDetailPage({
                       Academic Rigour &amp; Standards
                     </span>
                     <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
-                      CPD Certification &amp; Assessment Architecture
+                      Certification &amp; Assessment Architecture
                     </h2>
                   </div>
                   <div className="rounded-lg bg-gold/20 border border-gold/40 px-3.5 py-1 text-xs font-bold text-gold">
-                    CPD Provider No. 788000
+                    Registered Provider #788000
                   </div>
                 </div>
 
@@ -439,7 +540,7 @@ export default async function CourseDetailPage({
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-gold font-bold">✓</span>
-                    <span>Includes 20 Guided Learning Hours (accreditation in progress)</span>
+                    <span>{course.duration} · Organisation registered under Provider #788000 (individual course accreditation not claimed unless approved)</span>
                   </div>
                 </div>
               </div>
@@ -487,7 +588,7 @@ export default async function CourseDetailPage({
                   Advance Your Career with {course.code}
                 </h3>
                 <p className="mt-1 text-xs text-slate-300 max-w-lg">
-                  20 Learning Hours · 70% Rigour Pass Mark · 1-on-1 Faculty Mentorship. Enrol today or consult with our advisory team.
+                  {course.duration} · 70% Rigour Pass Mark · 1-on-1 Faculty Mentorship. Enrol today or consult with our advisory team.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">

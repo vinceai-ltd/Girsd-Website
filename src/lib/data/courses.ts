@@ -35,6 +35,7 @@ export type Course = {
   businessCase?: CourseBusinessStat[];
   whoIsThisFor?: string[];
   keyTakeaways?: string[];
+  skills?: string[];
   syllabus: CourseSyllabusModule[];
   learningExperience?: {
     harvardCaseMethod: string;

@@ -2,6 +2,7 @@ export type TicketTier = {
   id: string;
   name: string;
   price: number; // GBP — this is the "Normal registration" price
+  format?: string;
   includes: string[];
 };
 
@@ -35,6 +36,9 @@ export {
   isEventCompleted,
   getEventLifecycleStatus,
   formatEventStartingPrice,
+  getEventCountry,
+  getEventLocationLabel,
+  getEventAttendanceFormat,
 } from "@/lib/pricing-utils";
 import type { EventLifecycleStatus } from "@/lib/pricing-utils";
 
@@ -47,11 +51,23 @@ export type Event = {
   endDate: string;
   timezone?: string;
   status?: EventLifecycleStatus;
+  format?: string;
   venue: string;
   city: string;
   summary: string;
   description: string;
   themes: string[];
+  whyTakePart?: { title: string; body: string }[];
+  whoShouldAttend?: string[];
+  callForPapers?: { intro?: string; formats?: string[] };
+  submissionGuidelines?: {
+    reviewProcess?: string;
+    howToSubmit?: string;
+    submissionEmail?: string;
+  };
+  publicationInfo?: string;
+  travelInfo?: string;
+  faqs?: { question: string; answer: string }[];
   tickets: TicketTier[];
   registrationDeadlines?: RegistrationDeadlines;
   agenda: { day: string; items: AgendaItem[] }[];

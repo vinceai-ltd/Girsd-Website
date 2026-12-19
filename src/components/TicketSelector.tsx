@@ -130,17 +130,25 @@ export default function TicketSelector({
             )}
         </p>
       )}
-      <ul className="grid gap-5 lg:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {tiers.map((t) => {
           const currentPrice = phasePrice(t.price, phase.multiplier);
           const discounted = Math.round(currentPrice * (1 - SITE.memberDiscount));
+          const attendanceFormat = t.format
+            ? `${t.format} Attendance`
+            : t.name.toLowerCase().includes("virtual")
+              ? "Virtual Attendance"
+              : "In-person Attendance";
           return (
             <li key={t.id} className="card flex h-full flex-col p-6">
-              <h3 className="font-display text-lg font-bold">{t.name}</h3>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                {attendanceFormat}
+              </p>
+              <h3 className="mt-1 font-display text-lg font-bold text-navy">{t.name}</h3>
               {event.registrationDeadlines && (
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gold-dark">{phase.label}</p>
               )}
-              <p className="mt-2 font-display text-3xl font-bold text-navy">
+              <p className="mt-3 font-display text-3xl font-bold text-navy">
                 £{isMember ? discounted : currentPrice}
                 {(isMember || currentPrice !== t.price) && (
                   <span className="ml-2 text-base font-normal text-slate-400 line-through">
@@ -149,7 +157,9 @@ export default function TicketSelector({
                 )}
               </p>
               {!isMember && (
-                <p className="mt-1 text-xs text-slate-500">£{discounted} for members</p>
+                <p className="mt-1 text-xs font-medium text-gold-dark">
+                  Eligible member fee: £{discounted}
+                </p>
               )}
               <ul className="mt-4 flex-1 space-y-2 text-sm text-slate-600">
                 {(t.includes ?? []).map((inc) => (
@@ -168,7 +178,7 @@ export default function TicketSelector({
                   href={`/checkout?type=ticket&event=${event.slug}&tier=${t.id}`}
                   className="btn-navy mt-6 w-full"
                 >
-                  Book — {t.name}
+                  Select Ticket — £{isMember ? discounted : currentPrice}
                 </Link>
               )}
             </li>

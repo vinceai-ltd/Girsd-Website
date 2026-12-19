@@ -69,3 +69,44 @@ export function formatEventStartingPrice(
   if (minPrice === 0) return "Free";
   return `From £${minPrice}`;
 }
+
+/** Extracts the country name from an event city string such as "Bangkok, Thailand (Hybrid)". */
+export function getEventCountry(city?: string): string {
+  if (!city) return "International";
+  const clean = city.replace(/\([^)]*\)/g, "").trim();
+  if (clean.includes("/")) {
+    const left = clean.split("/")[0].trim();
+    const parts = left.split(",").map((s) => s.trim()).filter(Boolean);
+    return parts[parts.length - 1] || left;
+  }
+  const parts = clean.split(",").map((s) => s.trim()).filter(Boolean);
+  return parts[parts.length - 1] || clean;
+}
+
+/** Extracts clean "City, Country" without parenthetical format suffixes. */
+export function getEventLocationLabel(city?: string): string {
+  if (!city) return "International";
+  return city.replace(/\([^)]*\)/g, "").replace(/\s*\/\s*Hybrid/gi, "").trim();
+}
+
+/** Determines attendance format label from event format/city/tickets. */
+export function getEventAttendanceFormat(event: {
+  format?: string;
+  city?: string;
+  tickets?: Array<{ name?: string }> | null;
+}): string {
+  if (event.format && event.format.trim()) {
+    return event.format.trim();
+  }
+  const cityLower = (event.city ?? "").toLowerCase();
+  const hasVirtualTicket = Array.isArray(event.tickets)
+    ? event.tickets.some((t) => (t?.name ?? "").toLowerCase().includes("virtual"))
+    : false;
+  if (cityLower.includes("hybrid") || hasVirtualTicket) {
+    return "In-person & Virtual";
+  }
+  if (cityLower.includes("virtual") || cityLower.includes("online")) {
+    return "Virtual";
+  }
+  return "In-person";
+}
