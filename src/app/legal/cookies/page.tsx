@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <LegalPage title="Cookie Policy" updated="23 July 2026">
+    <LegalPage title="Cookie Policy" updated="19 December 2026">
       <h2>1. What are cookies</h2>
       <p>
         Cookies are small text files placed on your device when you visit a

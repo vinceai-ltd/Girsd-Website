@@ -142,6 +142,9 @@ export default function FeedbackPage() {
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               GIRSD Website Feedback Form
             </h1>
+            <p className="mt-1.5 text-xs font-medium text-slate-500">
+              Last updated: 19 December 2026
+            </p>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               How was your experience on this website (<strong>www.globalrsd.co.uk</strong>)? Please provide your
               feedback below to help GIRSD create the best experience for all researchers, authors, delegates, and

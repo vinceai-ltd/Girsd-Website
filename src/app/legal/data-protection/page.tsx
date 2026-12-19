@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DataProtectionPage() {
   return (
-    <LegalPage title="Data Protection Statement" updated="1 July 2026">
+    <LegalPage title="Data Protection Statement" updated="19 December 2026">
       <h2>1. Our commitment</h2>
       <p>
         Q Tech Private Ltd, trading as GIRSD, is committed to protecting the

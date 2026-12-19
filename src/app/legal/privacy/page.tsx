@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="2 December 2026">
+    <LegalPage title="Privacy Policy" updated="19 December 2026">
       <h2>1. Introduction</h2>
       <p>
         This Privacy Policy explains how Q Tech Private Ltd, trading as GIRSD
