@@ -6,43 +6,12 @@ import type { MembershipTier } from "@/lib/data/memberships";
 import { SITE } from "@/lib/site";
 import { getAdminClient, getUserFromRequest, hasActiveMembership } from "@/lib/server/supabase-admin";
 import { getSiteContent } from "@/lib/server/site-content";
+import { getAllowedCheckoutOrigin } from "@/lib/checkout-origin";
 
 export const runtime = "nodejs";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function getAllowedCheckoutOrigin(req: NextRequest): string | null {
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || SITE.domain;
-  let canonicalOrigin: string;
-  try {
-    canonicalOrigin = new URL(configuredOrigin).origin;
-  } catch {
-    console.error("NEXT_PUBLIC_SITE_URL is not a valid URL.");
-    return null;
-  }
-
-  const allowedOrigins = new Set([canonicalOrigin, new URL(SITE.domain).origin]);
-  const requestOrigin = req.headers.get("origin");
-  if (!requestOrigin) return canonicalOrigin;
-
-  try {
-    const parsedOrigin = new URL(requestOrigin);
-    if (parsedOrigin.origin === requestOrigin && allowedOrigins.has(parsedOrigin.origin)) {
-      return parsedOrigin.origin;
-    }
-    if (
-      process.env.NODE_ENV !== "production" &&
-      parsedOrigin.protocol === "http:" &&
-      ["localhost", "127.0.0.1"].includes(parsedOrigin.hostname)
-    ) {
-      return parsedOrigin.origin;
-    }
-  } catch {
-    return null;
-  }
-  return null;
 }
 
 /**

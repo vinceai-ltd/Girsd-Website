@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, useEffect } from "react";
+import { useState, useCallback, type FormEvent, useEffect } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 type AdminUser = {
@@ -48,7 +48,7 @@ export default function AdminUsersManager() {
     }
   }, []);
 
-  async function fetchUsers() {
+  const fetchUsers = useCallback(async () => {
     if (!supabase) return;
     setLoading(true);
     try {
@@ -65,13 +65,13 @@ export default function AdminUsersManager() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [supabase]);
 
   useEffect(() => {
     if (supabase) {
-      fetchUsers();
+      void fetchUsers();
     }
-  }, [supabase]);
+  }, [supabase, fetchUsers]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

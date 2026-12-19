@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       application: data || null,
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json({ error: "Failed to retrieve status." }, { status: 500 });
   }
 }

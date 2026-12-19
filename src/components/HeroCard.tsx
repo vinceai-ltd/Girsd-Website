@@ -67,7 +67,7 @@ export default function HeroCard({ slide, upcomingEvent }: HeroCardProps) {
             </svg>
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold">CPD Accredited | Provider #788000</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold">CPD Approved Provider #788000</p>
             <p className="text-sm font-bold text-white">Executive Certificates</p>
           </div>
         </div>

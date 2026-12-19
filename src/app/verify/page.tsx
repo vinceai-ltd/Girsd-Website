@@ -92,7 +92,7 @@ export default function VerifyPage() {
                     <div className="flex justify-between gap-4"><dt className="text-emerald-700">Code</dt><dd className="font-mono">{result.code}</dd></div>
                   </dl>
                   <p className="mt-4 text-xs text-emerald-700">
-                    This credential was issued by the Global Institute of Research &amp; Skills Development and is genuine.
+                    This credential was issued by Global Innovation for Research and Skills Development (GIRSD) and is genuine.
                   </p>
                 </>
               ) : (

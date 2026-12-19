@@ -132,32 +132,57 @@ function CheckoutInner() {
     );
   }
 
+  const quantity = item.kind === "ticket" ? qty : 1;
+  const subtotal = item.unitPrice * quantity;
+  const discount = Math.round(subtotal * item.discountRate);
+  const total = subtotal - discount;
+
   if (ready && !user) {
     const next = `/checkout?${params.toString()}`;
     return (
-      <div className="card mx-auto max-w-lg p-8 text-center">
-        <h1 className="font-display text-2xl font-bold">Please log in first</h1>
-        <p className="mt-3 text-sm text-slate-500">
-          You need an account so we can attach your{" "}
-          {item.kind === "membership" ? "membership" : item.kind === "course" ? "enrolment" : "tickets"} to it.
-        </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <Link href={`/login?next=${encodeURIComponent(next)}`} className="btn-gold">Log in</Link>
-          <Link href="/register" className="btn-outline">Register</Link>
+      <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="card p-8">
+          <h1 className="font-display text-2xl font-bold text-navy">Sign in to continue</h1>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            We&apos;ll save your selection while you sign in. Your order summary is shown alongside.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={`/login?next=${encodeURIComponent(next)}`} className="btn-gold">Sign in</Link>
+            <Link href={`/register?next=${encodeURIComponent(next)}`} className="btn-outline">Register</Link>
+          </div>
         </div>
+        <aside className="card h-fit p-6" aria-label="Pre-login order summary">
+          <h2 className="font-display text-lg font-bold text-navy">Order summary</h2>
+          <p className="mt-3 font-semibold text-navy">{item.title}</p>
+          <p className="mt-1 text-xs text-slate-500">{item.detail}</p>
+          <dl className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
+            <div className="flex justify-between">
+              <dt className="text-slate-600">Price</dt>
+              <dd className="font-medium text-navy">£{subtotal}</dd>
+            </div>
+            {discount > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <dt>Member discount</dt>
+                <dd>-£{discount}</dd>
+              </div>
+            )}
+            <div className="flex justify-between border-t border-line pt-2 font-bold text-navy">
+              <dt>Total (GBP)</dt>
+              <dd>£{total}</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     );
   }
-
-  const quantity = item.kind === "ticket" ? qty : 1;
   const isTicket = item.kind === "ticket";
   const selectedEvent = item.kind === "ticket"
     ? currentEvents.find((event) => event.slug === params.get("event"))
     : undefined;
   const registrationClosed = Boolean(selectedEvent && Date.parse(selectedEvent.date) <= Date.now());
-  const subtotal = item.unitPrice * quantity;
-  const discount = Math.round(subtotal * item.discountRate);
-  const total = subtotal - discount;
+  const isPaymentPending = params.get("pending") === "1";
+  const expectedPriceParam = Number(params.get("expectedPrice"));
+  const priceChanged = Number.isFinite(expectedPriceParam) && expectedPriceParam > 0 && expectedPriceParam !== total;
 
   async function onPay() {
     setError("");
@@ -218,6 +243,16 @@ function CheckoutInner() {
           You&apos;ll be taken to Stripe&apos;s secure payment page to complete your order.
         </p>
         <div className="mt-6 space-y-5">
+          {isPaymentPending && (
+            <p role="status" className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+              Payment pending — We&apos;re checking your payment. Please check your dashboard before trying again.
+            </p>
+          )}
+          {priceChanged && (
+            <p role="status" className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900">
+              Price changed — The fee has changed since you selected this option. Review the updated total (£{total}) before continuing.
+            </p>
+          )}
           {error && (
             <p role="alert" className="rounded-md bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>
           )}
@@ -335,7 +370,7 @@ function CheckoutInner() {
           )}
           <p className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 116 0v3z"/></svg>
-            256-bit TLS · Card details are handled by Stripe, never by our servers
+            Payments are securely processed by Stripe · Card details are handled by Stripe, never by our servers
           </p>
         </div>
       </div>

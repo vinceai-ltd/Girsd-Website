@@ -63,11 +63,11 @@ export default function HeroSlidePanel({
             {slide.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-9">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href={primary.href}
               tabIndex={isActive ? 0 : -1}
-              className="btn-gold focus-visible:ring-offset-navy shadow-lg shadow-gold/20"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF57] px-6 py-3 text-sm font-semibold text-[#071B33] shadow-lg transition-all duration-200 hover:bg-[#E8C980] hover:text-[#071B33] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C980] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] sm:w-auto"
               aria-label={`${primary.label} — ${slide.headline}`}
             >
               {primary.label}
@@ -76,7 +76,7 @@ export default function HeroSlidePanel({
             <Link
               href={secondary.href}
               tabIndex={isActive ? 0 : -1}
-              className="inline-flex items-center justify-center rounded-md border-2 border-white/70 px-5 py-2.5 font-semibold text-white transition-colors hover:border-gold hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border-[1.5px] border-white bg-transparent px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#071B33] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] sm:w-auto"
             >
               {secondary.label}
             </Link>

@@ -561,7 +561,7 @@ export async function sendSelectionInvitationEmail(
  * STAGE 2: POST-PAYMENT NOTIFICATIONS & DATABASE SYNC
  * ─────────────────────────────────────────────────────────────────────────────
  */
-export async function handlePaidAwardRegistration(stripeSessionId: string, paymentIntentId: string, metadata: Record<string, any>) {
+export async function handlePaidAwardRegistration(stripeSessionId: string, paymentIntentId: string, metadata: Record<string, string | undefined>) {
   const admin = getAdminClient();
   if (!admin) {
     throw new Error(`Admin client unavailable for paid award registration ${stripeSessionId}.`);

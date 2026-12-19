@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
+import CourseCatalogueClient from "@/components/CourseCatalogueClient";
 import { courses } from "@/lib/data/courses";
 import { SITE } from "@/lib/site";
 import { getSiteContent } from "@/lib/server/site-content";
@@ -9,9 +9,9 @@ import type { Course } from "@/lib/data/courses";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Executive Certificates & CPD-Accredited Programmes",
+  title: "Executive Certificates & Professional Programmes",
   description:
-    "CPD-accredited executive certificates in Strategic Business Analysis (CIBA), AI Governance (CAIG), Cybersecurity Risk (CCRM), Strategic Leadership (CSL), and ESG Sustainability (CESG). Provider No. 788000.",
+    "Executive certificates in Strategic Business Analysis (CIBA), AI Governance (CAIG), Cybersecurity Risk (CCRM), Strategic Leadership (CSL), and ESG Sustainability (CESG). Provider No. 788000.",
   alternates: { canonical: "https://academy.globalrsd.co.uk/" },
   openGraph: { url: "https://academy.globalrsd.co.uk/" },
 };
@@ -31,45 +31,48 @@ export default async function CoursesPage() {
             {/* Prominent CPD Accreditation Badge */}
             <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
-              CPD Accredited | Provider No. 788000
+              CPD Approved Provider #788000
             </div>
 
             <h1 className="mt-6 max-w-4xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white">
               Executive Certificates for <span className="text-gold">Senior Leaders</span> &amp; Specialists
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Rigorous, 20-CPD-credit executive programmes designed for strategists, corporate directors, and senior practitioners. Master modern disciplines through the Harvard Case-Method, hands-on technical labs, and 1-on-1 faculty feedback.
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              Rigorous, 20-hour executive programmes designed for strategists, corporate directors, and senior practitioners. Master modern disciplines through case-method instruction, hands-on technical labs, and 1-on-1 faculty feedback.
             </p>
 
             {/* Trust Metrics Bar */}
             <div className="mt-8 grid grid-cols-2 gap-4 border-y border-white/10 py-5 sm:grid-cols-4 max-w-4xl w-full text-center">
               <div>
-                <p className="font-display text-2xl font-bold text-gold">20 Credits</p>
-                <p className="text-xs uppercase tracking-wider text-slate-400">UK CPD Certified</p>
+                <p className="font-display text-2xl font-bold text-gold-light">20 Hours</p>
+                <p className="text-xs uppercase tracking-wider text-slate-300">Structured Learning</p>
               </div>
               <div>
                 <p className="font-display text-2xl font-bold text-white">70% Pass</p>
-                <p className="text-xs uppercase tracking-wider text-slate-400">MCQ &amp; Capstone Rigour</p>
+                <p className="text-xs uppercase tracking-wider text-slate-300">MCQ &amp; Capstone Rigour</p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-gold">1-on-1</p>
-                <p className="text-xs uppercase tracking-wider text-slate-400">Senior Faculty Review</p>
+                <p className="font-display text-2xl font-bold text-gold-light">1-on-1</p>
+                <p className="text-xs uppercase tracking-wider text-slate-300">Senior Faculty Review</p>
               </div>
               <div>
                 <p className="font-display text-2xl font-bold text-white">Provider #788000</p>
-                <p className="text-xs uppercase tracking-wider text-slate-400">The CPD Group (UK)</p>
+                <p className="text-xs uppercase tracking-wider text-slate-300">The CPD Group (UK)</p>
               </div>
             </div>
 
             {/* Hero CTAs */}
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <a href="#portfolio" className="btn-gold px-8 py-3.5 text-sm font-bold shadow-lg shadow-gold/20">
+            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <a
+                href="#portfolio"
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#D4AF57] px-8 py-3.5 text-sm font-semibold text-[#071B33] shadow-lg transition-all duration-200 hover:bg-[#E8C980] hover:text-[#071B33] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C980] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] sm:w-auto"
+              >
                 Explore Executive Portfolio
               </a>
               <Link
                 href={`/contact?subject=${encodeURIComponent("Executive Education Advisory Enquiry")}&enquiry=advisor`}
-                className="btn-outline border-white/30 text-white hover:border-gold hover:text-gold px-7 py-3.5 text-sm font-semibold backdrop-blur-sm"
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg border-[1.5px] border-white bg-transparent px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#071B33] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] sm:w-auto"
               >
                 Speak to a Programme Advisor
               </Link>
@@ -83,13 +86,13 @@ export default async function CoursesPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-gold-dark">
-              CPD-Accredited Executive Portfolio
+              Executive Education Portfolio
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-navy sm:text-4xl">
               Five Critical Disciplines for 2027
             </h2>
             <p className="mt-2 text-sm text-slate-600 max-w-2xl">
-              Each executive certificate delivers 20 verifiable UK CPD credits under Provider #788000. Assessment requires achieving 70% across a 30% Theory MCQ exam and a 70% practical capstone deliverable.
+              Each executive certificate comprises 20 guided learning hours (individual course accreditation applications are in progress under Provider #788000). Assessment requires achieving 70% across a 30% Theory MCQ exam and a 70% practical capstone deliverable.
             </p>
           </div>
           <div className="rounded-lg bg-navy/5 border border-slate-200 px-4 py-2.5 text-xs text-slate-600">
@@ -97,99 +100,7 @@ export default async function CoursesPage() {
           </div>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-3 sm:grid-cols-2">
-          {currentCourses.map((c, i) => {
-            const memberPrice = Math.round(c.price * (1 - SITE.courseMemberDiscount));
-            return (
-              <Reveal key={c.slug} delay={(i % 3) * 90}>
-                <div className="card card-lift group flex h-full flex-col overflow-hidden border border-slate-200/80 hover:border-gold/60 transition-all duration-300 shadow-sm hover:shadow-xl bg-white">
-                  {/* Card Banner Image / Header */}
-                  <div className="relative h-48 w-full overflow-hidden bg-navy">
-                    <img
-                      src={c.image || "/co-generic.png"}
-                      alt={c.title}
-                      loading="lazy"
-                      width={600}
-                      height={340}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
-                    
-                    <div className="absolute top-3 left-3 flex items-center gap-2">
-                      <span className="rounded bg-gold px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-navy shadow-sm">
-                        {c.code || "CPD"}
-                      </span>
-                      <span className="rounded bg-navy/80 backdrop-blur-md px-2.5 py-1 text-[11px] font-semibold text-white border border-white/20">
-                        {c.duration}
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
-                      <span className="font-semibold text-gold-light">
-                        CPD Provider #788000
-                      </span>
-                      <span className="text-[11px] bg-white/10 px-2 py-0.5 rounded backdrop-blur-sm">
-                        70% Pass Standard
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-xl font-bold text-navy group-hover:text-gold-dark transition-colors">
-                      {c.title}
-                    </h3>
-                    
-                    <p className="mt-1 text-xs font-semibold text-slate-500 italic">
-                      {c.subtitle}
-                    </p>
-
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">
-                      {c.summary}
-                    </p>
-
-                    {/* Key Specifications */}
-                    <dl className="mt-5 space-y-1.5 border-t border-slate-100 pt-4 text-xs text-slate-600">
-                      <div className="flex justify-between items-center">
-                        <dt className="text-slate-500">Accreditation</dt>
-                        <dd className="font-semibold text-navy">20 CPD Credits (UK)</dd>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <dt className="text-slate-500">Methodology</dt>
-                        <dd className="font-semibold text-navy">Harvard Case &amp; Tech Labs</dd>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <dt className="text-slate-500">Executive Fee</dt>
-                        <dd className="font-display text-lg font-bold text-navy">
-                          £{c.price}{" "}
-                          <span className="text-xs font-normal text-slate-400">
-                            (Members £{memberPrice})
-                          </span>
-                        </dd>
-                      </div>
-                    </dl>
-
-                    {/* Dual Action CTAs */}
-                    <div className="mt-6 grid grid-cols-2 gap-2 pt-2">
-                      <Link
-                        href={`/courses/${c.slug}`}
-                        className="btn-outline text-center text-xs py-2.5 px-3 font-semibold group-hover:border-navy group-hover:bg-navy group-hover:text-white transition"
-                      >
-                        Explore Programme
-                      </Link>
-                      <Link
-                        href={`/checkout?type=course&course=${c.slug}`}
-                        className="btn-gold text-center text-xs py-2.5 px-3 font-bold shadow-sm"
-                      >
-                        Enrol Now
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+        <CourseCatalogueClient courses={currentCourses} memberDiscount={SITE.courseMemberDiscount} />
       </section>
 
       {/* The GlobalRSD Learning Experience Section */}
@@ -259,7 +170,7 @@ export default async function CoursesPage() {
           <div className="grid gap-8 lg:grid-cols-2 items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-gold/20 border border-gold/40 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold mb-4">
-                CPD Accredited | Provider No. 788000
+                CPD Approved Provider #788000
               </span>
               <h2 className="font-display text-2xl font-bold sm:text-3xl lg:text-4xl">
                 Uncompromising Assessment Standards
@@ -334,13 +245,13 @@ export default async function CoursesPage() {
       {/* Prominent Footer Trust Signal */}
       <section className="border-t border-slate-200 bg-white py-10">
         <div className="mx-auto max-w-7xl px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-600">
             Official UK Accreditation Status
           </p>
           <p className="mt-1 font-display text-lg font-bold text-navy">
             The CPD Group Approved Provider — Provider No. 788000
           </p>
-          <p className="mt-1 text-xs text-slate-500 max-w-2xl mx-auto">
+          <p className="mt-1 text-xs text-slate-600 max-w-2xl mx-auto">
             All executive certificates are registered on the UK national CPD Register and verifiable worldwide via <Link href="/verify" className="underline font-semibold text-navy">globalrsd.co.uk/verify</Link>. Global Institute of Research &amp; Skills Development is a trading name of Q Tech Private Ltd (Company No. 15754767).
           </p>
         </div>

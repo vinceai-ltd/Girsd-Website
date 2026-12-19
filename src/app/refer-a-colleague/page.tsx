@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ReferralForm from "./ReferralForm";
 import { courses } from "@/lib/data/courses";
 
 export const metadata: Metadata = {
-  title: "Refer a Colleague | Executive Referral Programme | GlobalRSD",
+  title: "Refer a Colleague | Executive Referral Programme | GIRSD",
   description:
-    "Refer a colleague to the GlobalRSD Executive Experience. Share world-class, CPD-accredited learning with your network and receive £50 for every successful enrollment.",
+    "Refer a colleague to the GIRSD Executive Experience. Share executive learning with your network and receive £50 for every successful enrollment.",
   alternates: { canonical: "/refer-a-colleague" },
 };
 
@@ -22,15 +23,15 @@ export default function ReferAColleaguePage() {
             {/* CPD Trust Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
-              CPD Accredited | Provider No. 788000
+              CPD Approved Provider #788000
             </div>
 
             <h1 className="mt-6 max-w-4xl font-display text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-white">
-              Refer a Colleague to the <span className="text-gold">GlobalRSD</span> Executive Experience
+              Refer a Colleague to the <span className="text-gold">GIRSD</span> Executive Experience
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Share world-class, CPD-accredited learning with your network and receive a reward. Receive <strong className="text-gold font-bold">£50</strong> for every successful enrollment.
+              Share executive learning with your network and receive a reward. Receive <strong className="text-gold font-bold">£50</strong> for every successful enrollment.
             </p>
 
             <div className="mt-6 inline-flex items-center gap-3 rounded-lg bg-white/5 border border-white/10 px-4 py-2 text-xs font-medium text-slate-200">
@@ -124,7 +125,7 @@ export default function ReferAColleaguePage() {
             Eligible Executive Programmes
           </h2>
           <p className="mt-3 text-sm text-slate-600">
-            Refer colleagues to any of our 5 CPD-accredited Executive Certificates. All courses qualify for the £50 colleague discount and £50 referral reward.
+            Refer colleagues to any of our 5 Executive Certificates. All courses qualify for the £50 colleague discount and £50 referral reward.
           </p>
         </div>
 
@@ -136,13 +137,12 @@ export default function ReferAColleaguePage() {
                 <div className="card card-lift group flex h-full flex-col overflow-hidden border border-slate-200/80 hover:border-gold/60 transition-all duration-300 shadow-sm hover:shadow-xl bg-white">
                   {/* Image / Header */}
                   <div className="relative h-44 w-full overflow-hidden bg-navy">
-                    <img
+                    <Image
                       src={course.image || "/co-generic.png"}
                       alt={course.title}
-                      loading="lazy"
-                      width={600}
-                      height={340}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-90"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
                     
@@ -157,7 +157,7 @@ export default function ReferAColleaguePage() {
 
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-slate-200">
                       <span className="font-semibold text-gold-light">
-                        20 CPD Credits
+                        20 Learning Hours
                       </span>
                       <span className="text-[11px] bg-white/10 px-2 py-0.5 rounded backdrop-blur-sm">
                         Provider #788000
@@ -300,10 +300,10 @@ export default function ReferAColleaguePage() {
       <footer className="border-t border-slate-200 bg-white py-8 text-center">
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-xs font-bold uppercase tracking-widest text-navy">
-            CPD Accredited | Provider No. 788000
+            Executive Education | Provider No. 788000
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Global Institute of Research &amp; Skills Development (GIRSD) · All certificates verified on the UK national register.
+            Global Innovation for Research and Skills Development (GIRSD) · CPD Approved Provider #788000.
           </p>
         </div>
       </footer>

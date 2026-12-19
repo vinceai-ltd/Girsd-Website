@@ -107,17 +107,16 @@ h4 {
     @apply block mx-auto mt-3 h-[3px] w-16 bg-gold rounded-full;
   }
 
-  /* Buttons — Primary = Oxford Blue, gold reserved for hover accent.
-     Gold hover uses navy text to keep WCAG AA contrast. */
-  .btn-gold,
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-gold hover:text-navy hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+  /* Buttons — Gold CTA uses Midnight Navy text (#071B33) for WCAG AAA contrast. */
+  .btn-gold {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#D4AF57] px-5 py-2.5 font-semibold text-[#071B33] shadow-sm transition-all duration-200 hover:bg-[#E8C980] hover:text-[#071B33] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C980] focus-visible:ring-offset-2;
   }
+  .btn-primary,
   .btn-navy {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-navy-light hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-navy-light hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 font-semibold text-navy shadow-sm transition-all duration-200 hover:border-navy hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 font-semibold text-navy shadow-sm transition-all duration-200 hover:border-navy hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2;
     border-color: rgba(11, 31, 58, 0.25);
   }
 

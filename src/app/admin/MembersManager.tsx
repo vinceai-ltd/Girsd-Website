@@ -760,7 +760,7 @@ export default function MembersManager({ members, onSave, saving }: MembersManag
                   <label className="block text-slate-300 font-semibold mb-1">Status</label>
                   <select
                     value={editMember.status}
-                    onChange={(e) => setEditMember({ ...editMember, status: e.target.value as any })}
+                    onChange={(e) => setEditMember({ ...editMember, status: e.target.value as Member["status"] })}
                     className="input w-full bg-slate-800 border-white/15 text-white"
                   >
                     <option value="Active">Active</option>
@@ -907,7 +907,7 @@ export default function MembersManager({ members, onSave, saving }: MembersManag
                   <label className="block text-slate-300 font-semibold mb-1">Status</label>
                   <select
                     value={newMember.status}
-                    onChange={(e) => setNewMember({ ...newMember, status: e.target.value as any })}
+                    onChange={(e) => setNewMember({ ...newMember, status: e.target.value as Member["status"] })}
                     className="input w-full bg-slate-800 border-white/15 text-white"
                   >
                     <option value="Active">Active</option>

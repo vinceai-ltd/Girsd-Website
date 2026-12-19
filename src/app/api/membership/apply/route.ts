@@ -237,7 +237,7 @@ export async function POST(req: NextRequest) {
         ? "Application registered. Please upload institutional identification to complete verification."
         : "Application registered. Your institutional credentials are under review by the Academic Board.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Membership application error:", err);
     return NextResponse.json(
       { error: "An unexpected error occurred processing your application." },

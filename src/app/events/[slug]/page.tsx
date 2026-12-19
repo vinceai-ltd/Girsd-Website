@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import Countdown from "@/components/Countdown";
 import TicketSelector from "@/components/TicketSelector";
-import { events } from "@/lib/data/events";
+import { events, formatEventStartingPrice, isEventCompleted } from "@/lib/data/events";
 import { eventImage } from "@/lib/images";
 import { getSiteContent } from "@/lib/server/site-content";
 import type { Event } from "@/lib/data/events";
@@ -67,7 +68,14 @@ export default async function EventDetailPage({
           </div>
           <div className="space-y-6">
             <div className="overflow-hidden rounded-md border border-white/10 shadow-card">
-              <img src={event.image ?? eventImage(event.category)} alt="" width={800} height={350} className="h-52 w-full object-cover" />
+              <Image
+                src={event.image ?? eventImage(event.category)}
+                alt=""
+                width={800}
+                height={350}
+                unoptimized={Boolean((event.image ?? eventImage(event.category)).startsWith("http"))}
+                className="h-52 w-full object-cover"
+              />
             </div>
             <Countdown target={event.date} label={event.acronym} />
           </div>
@@ -116,7 +124,7 @@ export default async function EventDetailPage({
                 <div><dt className="font-semibold text-navy">Format</dt><dd className="mt-1">{event.tickets.some((ticket) => ticket.name.toLowerCase().includes("virtual")) ? "In-person and virtual" : "In-person"}</dd></div>
                 <div><dt className="font-semibold text-navy">Location</dt><dd className="mt-1">{event.city}</dd></div>
                 <div><dt className="font-semibold text-navy">Sessions</dt><dd className="mt-1">{(event.agenda ?? []).reduce((total, day) => total + (day.items?.length ?? 0), 0)}</dd></div>
-                <div><dt className="font-semibold text-navy">Starting price</dt><dd className="mt-1">£{Math.min(...event.tickets.map((ticket) => ticket.price))}</dd></div>
+                <div><dt className="font-semibold text-navy">Starting price</dt><dd className="mt-1">{formatEventStartingPrice(event)}</dd></div>
               </dl>
             </div>
           </Reveal>
@@ -148,7 +156,7 @@ export default async function EventDetailPage({
                 Submit in the standard GIRSD conference template (request the template
                 from the address below). Submissions are double-blind peer reviewed;
                 accepted full papers are recommended to our partner journals, subject to the
-                journal's own editorial process. Selected papers are eligible for the Best
+                journal&apos;s own editorial process. Selected papers are eligible for the Best
                 Paper Award at the conference.
               </p>
 
@@ -242,7 +250,16 @@ export default async function EventDetailPage({
             </h2>
           </Reveal>
           <div className="mt-8">
-            <TicketSelector event={event} tiers={event.tickets ?? []} />
+            {isEventCompleted(event) ? (
+              <div className="card p-6 text-center">
+                <p className="font-display text-lg font-bold text-navy">Event Completed</p>
+                <p className="mt-2 text-sm text-slate-600">
+                  This event has concluded and delegate registration is closed.
+                </p>
+              </div>
+            ) : (
+              <TicketSelector event={event} tiers={event.tickets ?? []} />
+            )}
           </div>
         </div>
       </section>

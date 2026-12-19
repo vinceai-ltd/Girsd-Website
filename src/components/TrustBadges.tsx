@@ -96,69 +96,29 @@ export default function TrustBadges({
       {heading && (
         <p
           className={`mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] ${
-            dark ? "text-slate-500" : "text-slate-400"
+            dark ? "text-slate-300" : "text-slate-600"
           }`}
         >
           {heading}
         </p>
       )}
-      <ul className="flex flex-wrap items-stretch justify-center gap-4 sm:gap-6">
+      <ul className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
         {ORDER.map((key) => {
           const reg = SITE.registrations[key];
           const logo = officialLogo(key, dark);
-          const cardClass = `flex h-full w-full items-center gap-4 rounded-xl border px-5 py-4 ${
-            dark ? "border-white/10 bg-white/[0.04]" : "border-slate-200 bg-white shadow-sm"
-          } ${reg.verifyUrl ? "transition hover:border-gold/60 hover:shadow-md" : ""}`;
-
-          const content = (
-            <>
+          return (
+            <li key={key} className="flex items-center justify-center">
               {logo ? (
                 <Image
                   src={logo}
-                  alt={`${reg.name} — official logo`}
+                  alt={reg.name}
                   width={160}
-                  height={112}
+                  height={80}
                   unoptimized
-                  className="h-14 w-auto max-w-[110px] shrink-0 object-contain"
+                  className="h-12 w-auto max-w-[140px] object-contain opacity-90 sm:h-14"
                 />
               ) : (
                 <Emblem badge={key} dark={dark} />
-              )}
-              <div className="min-w-0">
-                <p className={`font-display text-sm font-bold ${dark ? "text-white" : "text-navy"}`}>
-                  {reg.name}
-                </p>
-                <p className={`mt-0.5 text-xs leading-snug ${dark ? "text-slate-400" : "text-slate-500"}`}>
-                  {reg.body}
-                </p>
-                {reg.number && (
-                  <p className={`mt-1 text-xs font-semibold tracking-wide ${dark ? "text-gold" : "text-gold-dark"}`}>
-                    Reg. No. {reg.number}
-                  </p>
-                )}
-                {reg.verifyUrl && (
-                  <p className={`mt-1 text-xs font-semibold underline ${dark ? "text-gold-light" : "text-navy"}`}>
-                    Verify registration
-                  </p>
-                )}
-              </div>
-            </>
-          );
-
-          return (
-            <li key={key} className="flex min-w-[240px] max-w-xs flex-1">
-              {reg.verifyUrl ? (
-                <a
-                  href={reg.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Verify ${reg.name} on ${reg.body}`}
-                  className={cardClass}
-                >
-                  {content}
-                </a>
-              ) : (
-                <div className={cardClass}>{content}</div>
               )}
             </li>
           );

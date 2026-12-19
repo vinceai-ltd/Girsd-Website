@@ -1,10 +1,47 @@
-import siteJson from "@/content/site.json";
+import rawSiteJson from "@/content/site.json";
 
-export const formatAddress = (addr: any) => {
+interface SiteAddressObj {
+  line1?: string;
+  city?: string;
+  postcode?: string;
+  country?: string;
+}
+
+interface SiteJsonShape {
+  name?: string;
+  shortName?: string;
+  tagline?: string;
+  logoHeader?: string;
+  logoWhite?: string;
+  crest?: string;
+  favicon?: string;
+  email?: string;
+  researchEmail?: string;
+  awardsEmail?: string;
+  membershipEmail?: string;
+  hrEmail?: string;
+  financeEmail?: string;
+  privacyEmail?: string;
+  leadsEmail?: string;
+  noreplyEmail?: string;
+  emails?: Record<string, string | undefined>;
+  phone?: string;
+  whatsapp?: string;
+  phones?: Record<string, string | undefined>;
+  address?: string | SiteAddressObj;
+  companyLine?: string;
+  social?: { linkedin?: string; instagram?: string };
+  stats?: { members?: string | number; conferences?: string | number; countries?: string | number; papers?: string | number };
+}
+
+const siteJson = rawSiteJson as SiteJsonShape;
+
+export const formatAddress = (addr: unknown) => {
   if (typeof addr === "string") return addr;
   if (addr && typeof addr === "object") {
-    const locality = [addr.city, addr.postcode].filter(Boolean).join(" ");
-    return [addr.line1, locality, addr.country].filter(Boolean).join(", ");
+    const a = addr as SiteAddressObj;
+    const locality = [a.city, a.postcode].filter(Boolean).join(" ");
+    return [a.line1, locality, a.country].filter(Boolean).join(", ");
   }
   return "23 Kinnaird Avenue, Bromley BR1 4HG, England";
 };
@@ -19,19 +56,19 @@ export const SITE = {
   tagline: siteJson.tagline || "Advancing Research. Developing Skills.",
   logoHeader: siteJson.logoHeader || "/logo-header.png",
   logoWhite: siteJson.logoWhite || "/logo-white.png",
-  crest: (siteJson as any).crest || "/girsd-crest.png",
+  crest: siteJson.crest || "/girsd-crest.png",
   favicon: siteJson.favicon || "/favicon.ico",
-  email: (siteJson as any).email || (siteJson as any).emails?.info || "info@globalrsd.co.uk",
-  researchEmail: (siteJson as any).researchEmail || (siteJson as any).emails?.research || "research@globalrsd.co.uk",
-  awardsEmail: (siteJson as any).awardsEmail || (siteJson as any).emails?.awards || "awards@globalrsd.co.uk",
-  membershipEmail: (siteJson as any).membershipEmail || (siteJson as any).emails?.membership || "membership@globalrsd.co.uk",
-  hrEmail: (siteJson as any).hrEmail || (siteJson as any).emails?.hr || "hr@globalrsd.co.uk",
-  financeEmail: (siteJson as any).financeEmail || (siteJson as any).emails?.finance || "finance@globalrsd.co.uk",
-  privacyEmail: (siteJson as any).privacyEmail || (siteJson as any).emails?.privacy || "privacy@globalrsd.co.uk",
-  leadsEmail: (siteJson as any).leadsEmail || (siteJson as any).emails?.leads || "leads@globalrsd.co.uk",
-  noreplyEmail: (siteJson as any).noreplyEmail || (siteJson as any).emails?.noreply || "noreply@globalrsd.co.uk",
-  phone: (siteJson as any).phone || (siteJson as any).phones?.main || "+44 7586 261118",
-  whatsapp: (siteJson as any).whatsapp || (siteJson as any).phones?.whatsapp || "https://wa.me/447586261118",
+  email: siteJson.email || siteJson.emails?.info || "info@globalrsd.co.uk",
+  researchEmail: siteJson.researchEmail || siteJson.emails?.research || "research@globalrsd.co.uk",
+  awardsEmail: siteJson.awardsEmail || siteJson.emails?.awards || "awards@globalrsd.co.uk",
+  membershipEmail: siteJson.membershipEmail || siteJson.emails?.membership || "membership@globalrsd.co.uk",
+  hrEmail: siteJson.hrEmail || siteJson.emails?.hr || "hr@globalrsd.co.uk",
+  financeEmail: siteJson.financeEmail || siteJson.emails?.finance || "finance@globalrsd.co.uk",
+  privacyEmail: siteJson.privacyEmail || siteJson.emails?.privacy || "privacy@globalrsd.co.uk",
+  leadsEmail: siteJson.leadsEmail || siteJson.emails?.leads || "leads@globalrsd.co.uk",
+  noreplyEmail: siteJson.noreplyEmail || siteJson.emails?.noreply || "noreply@globalrsd.co.uk",
+  phone: siteJson.phone || siteJson.phones?.main || "+44 7586 261118",
+  whatsapp: siteJson.whatsapp || siteJson.phones?.whatsapp || "https://wa.me/447586261118",
   accreditation: "Approved CPD (Continuing Professional Development) provider",
   /**
    * Accreditation & statutory registrations shown as trust badges.
@@ -41,14 +78,27 @@ export const SITE = {
       name: "CPD Approved Provider",
       body: "The CPD Group — Provider #788000",
       number: "788000",
-      verifyUrl: "",
     },
-    ico: { name: "ICO Registered", body: "Information Commissioner's Office (UK GDPR)", number: "", verifyUrl: "" },
-    ukrlp: { name: "UKRLP Registered", body: "UK Register of Learning Providers", number: "", verifyUrl: "" },
+    ico: {
+      name: "ICO Registered",
+      body: "Information Commissioner's Office · ZB898637",
+      number: "ZB898637",
+    },
+    ukrlp: {
+      name: "UKRLP Registered",
+      body: "UK Register of Learning Providers · UKPRN 10101107",
+      number: "10101107",
+    },
   },
   credit: { name: "Shahul Hameed", url: "https://www.linkedin.com/in/shahul-hameed16/" },
+  techPartner: { name: "Vince AI", url: "https://www.vinceai.co.uk" },
+  signatory: {
+    name: "Dr. Chandrakumar",
+    designation: "Director",
+    organisation: "GIRSD, United Kingdom",
+  },
   companyLine:
-    (siteJson as any).companyLine ||
+    siteJson.companyLine ||
     "Global Innovation for Research and Skills Development (GIRSD) is a trading name of Q Tech Private Ltd, registered in England & Wales (Company No. 15754767).",
   company: {
     legalName: "Q Tech Private Ltd",
@@ -57,10 +107,10 @@ export const SITE = {
     address: formatAddress(siteJson.address),
   },
   social: {
-    linkedin: (siteJson.social as any)?.linkedin || "https://www.linkedin.com/company/girsd",
-    instagram: (siteJson.social as any)?.instagram || "https://www.instagram.com/girsd_official/",
+    linkedin: siteJson.social?.linkedin || "https://www.linkedin.com/company/girsd",
+    instagram: siteJson.social?.instagram || "https://www.instagram.com/girsd_official/",
   },
-  stats: (siteJson as any).stats || {
+  stats: siteJson.stats || {
     members: "2,500+",
     conferences: "18",
     countries: "50+",

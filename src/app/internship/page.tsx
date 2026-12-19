@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
@@ -117,11 +118,14 @@ export default function InternshipPage() {
     <>
       {/* Photographic hero */}
       <section className="relative overflow-hidden bg-navy text-white">
-        <img
+        <Image
           src={IMAGES.heroConference}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none object-cover opacity-40"
         />
         <div
           aria-hidden="true"
@@ -166,8 +170,8 @@ export default function InternshipPage() {
       <section className="mx-auto max-w-7xl px-4 py-16">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <Reveal>
-            <div className="img-zoom h-72 overflow-hidden rounded-xl shadow-md sm:h-96">
-              <img src={IMAGES.aboutTeam} alt="Interns and graduates collaborating on a real project" loading="lazy" width={800} height={500} className="w-full h-full object-cover" />
+            <div className="img-zoom relative h-72 overflow-hidden rounded-xl shadow-md sm:h-96">
+              <Image src={IMAGES.aboutTeam} alt="Interns and graduates collaborating on a real project" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
             </div>
           </Reveal>
           <Reveal delay={100}>
@@ -274,11 +278,13 @@ export default function InternshipPage() {
 
       {/* Community photo band */}
       <section className="relative overflow-hidden py-16 sm:py-20">
-        <img
+        <Image
           src={IMAGES.membershipNetwork}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          fill
+          sizes="100vw"
+          className="pointer-events-none object-cover"
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-navy/85" />
         <div className="relative mx-auto max-w-3xl px-4 text-center">

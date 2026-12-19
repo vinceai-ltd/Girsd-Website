@@ -1,0 +1,57 @@
+{
+  "verifiedAt": "2026-12-19T05:38:17.112Z",
+  "product": "CIBA — Certificate in Business Analysis (£350 / 35000 pence)",
+  "unauthenticatedStatus": 401,
+  "untrustedOriginStatus": 403,
+  "officialOriginsVerified": [
+    {
+      "origin": "https://www.globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    },
+    {
+      "origin": "https://globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    },
+    {
+      "origin": "https://academy.globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    },
+    {
+      "origin": "https://conferences.globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    },
+    {
+      "origin": "https://membership.globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    },
+    {
+      "origin": "https://awards.globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    },
+    {
+      "origin": "https://workshops.globalrsd.co.uk",
+      "status": 502,
+      "response": {
+        "error": "Could not start the payment. Please try again in a moment."
+      }
+    }
+  ]
+}

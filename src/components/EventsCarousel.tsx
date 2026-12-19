@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Event } from "@/lib/data/events";
+import { formatEventStartingPrice, type Event } from "@/lib/data/events";
 import { eventImage } from "@/lib/images";
 
 /** Auto-advancing, scroll-snap events carousel with arrow controls (pauses on hover/focus). */
@@ -49,8 +50,8 @@ export default function EventsCarousel({ events }: { events: Event[] }) {
             className="group block w-[85%] shrink-0 snap-start overflow-hidden rounded-lg border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1.5 hover:border-gold/60 hover:bg-white/10 hover:shadow-2xl sm:w-[46%] lg:w-[31%]"
           >
             <div className="img-zoom relative h-44">
-              <img src={e.image ?? eventImage(e.category)} alt="" loading="lazy" width={600} height={350} className="w-full h-full object-cover" />
-              <span className="absolute left-3 top-3 rounded bg-navy/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gold backdrop-blur-sm">
+              <Image src={e.image ?? eventImage(e.category)} alt={e.title} width={600} height={350} className="h-full w-full object-cover" />
+              <span className="absolute left-3 top-3 rounded bg-navy/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-gold-light backdrop-blur-sm">
                 {e.category}
               </span>
               <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded bg-black/50 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm">
@@ -59,7 +60,7 @@ export default function EventsCarousel({ events }: { events: Event[] }) {
               </span>
             </div>
             <div className="p-6">
-              <p className="text-sm font-semibold text-gold">
+              <p className="text-sm font-semibold text-gold-light">
                 {new Date(e.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
               </p>
               <h3 className="mt-2 font-display text-xl font-bold text-white group-hover:text-gold-light">
@@ -67,7 +68,7 @@ export default function EventsCarousel({ events }: { events: Event[] }) {
               </h3>
               <p className="mt-2 line-clamp-2 text-sm text-slate-300">{e.summary}</p>
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-sm text-gold">From £{Math.min(...e.tickets.map((t) => t.price))}</span>
+                <span className="text-sm text-gold-light">{formatEventStartingPrice(e)}</span>
                 <span className="text-sm font-semibold text-white underline-offset-4 group-hover:underline">
                   View details
                 </span>

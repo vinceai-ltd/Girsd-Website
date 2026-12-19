@@ -29,6 +29,15 @@ export type RegistrationDeadlines = {
   lateFeeSurcharge?: number;
 };
 
+export type { EventLifecycleStatus } from "@/lib/pricing-utils";
+export {
+  getStartingTicketPrice,
+  isEventCompleted,
+  getEventLifecycleStatus,
+  formatEventStartingPrice,
+} from "@/lib/pricing-utils";
+import type { EventLifecycleStatus } from "@/lib/pricing-utils";
+
 export type Event = {
   slug: string;
   category: string;
@@ -36,6 +45,8 @@ export type Event = {
   acronym: string;
   date: string; // ISO
   endDate: string;
+  timezone?: string;
+  status?: EventLifecycleStatus;
   venue: string;
   city: string;
   summary: string;

@@ -10,23 +10,39 @@ import { getDivisionFromHost, type DivisionConfig } from "@/lib/divisions";
 
 type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 
-const NAV: NavItem[] = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
+const LOCAL_NAV: NavItem[] = [
+  { href: "/events/conferences", label: "Conferences" },
+  { href: "/courses", label: "Courses & workshops" },
+  { href: "/membership", label: "Membership" },
+  { href: "/awards", label: "Awards" },
   {
-    href: "https://conferences.globalrsd.co.uk",
-    label: "Services",
+    href: "/about",
+    label: "About GIRSD",
     children: [
-      { href: "https://conferences.globalrsd.co.uk", label: "Research Conferences" },
-      { href: "https://academy.globalrsd.co.uk", label: "Executive Education" },
-      { href: "https://awards.globalrsd.co.uk", label: "Global Awards" },
-      { href: "https://membership.globalrsd.co.uk", label: "Membership" },
-      { href: "https://workshops.globalrsd.co.uk", label: "Skills Workshops" },
-      { href: "https://partners.globalrsd.co.uk", label: "Partnerships & Internships" },
+      { href: "/about", label: "Our organisation" },
+      { href: "/about#registrations", label: "Registrations" },
+      { href: "/partner", label: "Partnerships" },
+      { href: "/news", label: "News" },
+      { href: "/legal/data-protection", label: "Research policies" },
     ],
   },
-  { href: "/news", label: "News" },
-  { href: "/contact", label: "Contact" },
+];
+const NAV: NavItem[] = [
+  { href: "https://conferences.globalrsd.co.uk", label: "Conferences" },
+  { href: "https://academy.globalrsd.co.uk", label: "Courses & workshops" },
+  { href: "https://membership.globalrsd.co.uk", label: "Membership" },
+  { href: "https://awards.globalrsd.co.uk", label: "Awards" },
+  {
+    href: "/about",
+    label: "About GIRSD",
+    children: [
+      { href: "/about", label: "Our organisation" },
+      { href: "/about#registrations", label: "Registrations" },
+      { href: "https://partners.globalrsd.co.uk", label: "Partnerships" },
+      { href: "/news", label: "News" },
+      { href: "/legal/data-protection", label: "Research policies" },
+    ],
+  },
 ];
 
 export default function Header() {
@@ -36,14 +52,19 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [division, setDivision] = useState<DivisionConfig | null>(null);
+  const [isLocalHost, setIsLocalHost] = useState(false);
 
   useEffect(() => {
-    setDivision(getDivisionFromHost(window.location.host));
+    const h = window.location.host;
+    setDivision(getDivisionFromHost(h));
+    setIsLocalHost(h.startsWith("localhost") || h.startsWith("127.0.0.1"));
   }, []);
 
   const navItems: NavItem[] = division
-    ? [...division.nav, { href: "https://globalrsd.co.uk", label: "GIRSD Hub ↗" }]
-    : NAV;
+    ? [...division.nav, { href: isLocalHost ? "/" : "https://globalrsd.co.uk", label: "GIRSD Hub ↗" }]
+    : isLocalHost
+      ? LOCAL_NAV
+      : NAV;
 
   return (
     <div className="h-[104px] lg:h-[124px]" aria-hidden="true">
@@ -51,12 +72,17 @@ export default function Header() {
       {/* Utility bar */}
       <div className="bg-navy-dark text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-sm">
-          <Link
-            href={division ? division.ctaHref : "/events"}
-            className="rounded bg-gold px-3 py-1 font-semibold text-navy transition hover:bg-gold-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            {division ? division.ctaLabel : "Reserve Your Seat or Enrol Today"}
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/verify-certificate"
+              className="whitespace-nowrap rounded bg-gold px-2.5 py-1 text-xs font-semibold text-navy transition hover:bg-gold-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-3 sm:text-sm"
+            >
+              Verify a certificate
+            </Link>
+            <Link href="/contact" className="hidden text-xs font-medium text-slate-200 hover:text-gold-light sm:inline sm:text-sm">
+              Contact
+            </Link>
+          </div>
           <nav aria-label="Account" className="flex items-center gap-4">
             {ready && user ? (
               <>
@@ -66,7 +92,6 @@ export default function Header() {
                 <button
                   onClick={logout}
                   className="hover:text-gold-light"
-                  aria-label="Log out"
                 >
                   Logout
                 </button>
@@ -92,7 +117,7 @@ export default function Header() {
       <div className="bg-white border-b border-line">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={division ? division.name : "GIRSD home"}>
-            <Image src={SITE.logoHeader} alt="GIRSD — Global Innovation for Research and Skills Development" width={280} height={96} priority unoptimized className="h-20 w-auto max-w-[280px] shrink-0 object-contain sm:h-24" />
+            <Image src={SITE.logoHeader} alt="GIRSD — Global Innovation for Research and Skills Development" width={280} height={96} priority unoptimized={Boolean(SITE.logoHeader?.startsWith("http"))} className="h-20 w-auto max-w-[280px] shrink-0 object-contain sm:h-24" />
             {division && (
               <span className="hidden border-l border-slate-200 pl-3 sm:inline-block">
                 <span className="block font-display text-sm font-bold text-navy">{division.name}</span>

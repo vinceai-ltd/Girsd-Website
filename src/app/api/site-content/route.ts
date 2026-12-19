@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDefaultSiteContent, getSiteContent, isSiteContentCollection } from "@/lib/server/site-content";
+import { getSiteContent, isSiteContentCollection } from "@/lib/server/site-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

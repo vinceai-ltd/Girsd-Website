@@ -307,9 +307,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       if (error) return { error: friendly(error.message) };
       return {};
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Login network exception:", err);
-      return { error: friendly(err?.message || "Failed to fetch") };
+      return { error: friendly(err instanceof Error ? err.message : "Failed to fetch") };
     }
   }, []);
 
@@ -331,9 +331,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (error) return { error: friendly(error.message) };
         if (!data.session) return { needsConfirmation: true };
         return {};
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("Registration network exception:", err);
-        return { error: friendly(err?.message || "Failed to fetch") };
+        return { error: friendly(err instanceof Error ? err.message : "Failed to fetch") };
       }
     },
     []
@@ -354,9 +354,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
         if (error) return { error: friendly(error.message) };
         return {}; // browser redirects away
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error("OAuth network exception:", err);
-        return { error: friendly(err?.message || "Failed to fetch") };
+        return { error: friendly(err instanceof Error ? err.message : "Failed to fetch") };
       }
     },
     []

@@ -152,6 +152,7 @@ export function Field({
   autoComplete,
   accept,
   hint,
+  defaultValue,
 }: {
   label: string;
   id: string;
@@ -163,6 +164,7 @@ export function Field({
   autoComplete?: string;
   accept?: string;
   hint?: string;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -171,9 +173,9 @@ export function Field({
         {required && <span aria-hidden="true" className="text-red-600"> *</span>}
       </label>
       {as === "textarea" ? (
-        <textarea id={id} name={id} required={required} rows={rows} className="input" />
+        <textarea id={id} name={id} required={required} rows={rows} defaultValue={defaultValue} className="input" />
       ) : as === "select" ? (
-        <select id={id} name={id} required={required} className="input" defaultValue="">
+        <select id={id} name={id} required={required} className="input" defaultValue={defaultValue ?? ""}>
           <option value="" disabled>
             Please select…
           </option>
@@ -193,7 +195,7 @@ export function Field({
           className="block w-full rounded-md border border-line text-sm text-muted file:mr-3 file:rounded-l-md file:border-0 file:bg-navy file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white hover:file:bg-navy-light"
         />
       ) : (
-        <input id={id} name={id} type={type} required={required} className="input" autoComplete={autoComplete} />
+        <input id={id} name={id} type={type} required={required} defaultValue={defaultValue} className="input" autoComplete={autoComplete} />
       )}
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>

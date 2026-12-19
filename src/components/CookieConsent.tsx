@@ -77,7 +77,7 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => setShowDetails((v) => !v)}
-            className="mt-2 text-xs font-semibold text-slate-500 underline"
+            className="mt-2 text-xs font-semibold text-slate-700 underline"
           >
             {showDetails ? "Hide details" : "See what this means"}
           </button>

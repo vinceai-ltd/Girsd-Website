@@ -61,8 +61,8 @@ export default function Footer() {
     <footer className="bg-navy-dark text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
         <div>
-          <Image src={SITE.logoWhite} alt={SITE.name} width={230} height={85} unoptimized className="h-16 w-auto sm:h-[76px]" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
+          <Image src={SITE.logoWhite} alt={SITE.name} width={230} height={85} unoptimized={Boolean(SITE.logoWhite?.startsWith("http"))} className="h-16 w-auto sm:h-[76px]" />
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-300">
             Advancing research excellence and practical skills through international
             conferences, certified courses, awards and a worldwide professional community.
           </p>
@@ -77,7 +77,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             <li><a href={`mailto:${SITE.email}`} className="transition hover:text-white">{SITE.email}</a></li>
             <li><a href={SITE.whatsapp} className="transition hover:text-white">{SITE.phone}</a></li>
-            <li className="text-slate-400">{SITE.company.address}</li>
+            <li className="text-slate-300">{SITE.company.address}</li>
             <li><a href={SITE.domain} className="font-semibold text-gold-light transition hover:text-gold">{SITE.domainDisplay}</a></li>
           </ul>
         </div>
@@ -93,12 +93,12 @@ export default function Footer() {
       {/* Legal bar */}
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-6 py-6">
-          <p className="text-center text-xs leading-relaxed text-slate-500">{SITE.companyLine}</p>
-          <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-4 text-xs text-slate-400 sm:flex-row">
+          <p className="text-center text-xs leading-relaxed text-slate-300">{SITE.companyLine}</p>
+          <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-4 text-xs text-slate-300 sm:flex-row">
             <p>© {year} {SITE.company.legalName}. All rights reserved.</p>
-            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {legal.map((l) => (
-                <Link key={l.href} href={l.href} className="transition hover:text-white">{l.label}</Link>
+                <Link key={l.href} href={l.href} className="inline-flex min-h-[24px] items-center py-0.5 transition hover:text-white">{l.label}</Link>
               ))}
             </nav>
             <p>

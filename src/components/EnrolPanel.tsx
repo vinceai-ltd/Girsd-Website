@@ -24,19 +24,16 @@ export default function EnrolPanel({
   const advisorSubject = encodeURIComponent(
     `Advisory Enquiry: ${courseTitle || "Executive Certificate"}`
   );
-  const advisorWhatsAppMessage = encodeURIComponent(
-    `Hello, I would like to speak to a Programme Advisor regarding the ${courseTitle || "Executive Certificate"} (Provider #788000).`
-  );
 
   return (
     <div className="card sticky top-28 p-6 shadow-xl border-t-4 border-t-gold">
       {/* CPD Accreditation Trust Header */}
       <div className="rounded-lg bg-navy/5 border border-gold/30 p-3 mb-5 text-center">
         <p className="text-[11px] font-bold uppercase tracking-wider text-navy">
-          CPD Accredited | Provider No. 788000
+          CPD Approved Provider #788000
         </p>
         <p className="text-xs font-semibold text-gold-dark mt-0.5">
-          20 Hours / 20 CPD Credits
+          20 Structured Learning Hours
         </p>
       </div>
 
@@ -54,7 +51,7 @@ export default function EnrolPanel({
             </span>
           ) : (
             <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-              UK CPD Accredited
+              CPD Provider #788000
             </span>
           )}
         </div>
@@ -93,7 +90,7 @@ export default function EnrolPanel({
               Enrol Now
             </Link>
             <p className="mt-2 text-center text-xs text-slate-500">
-              New to GlobalRSD?{" "}
+              New to GIRSD?{" "}
               <Link href="/register" className="font-semibold text-navy underline">
                 Create an executive account
               </Link>

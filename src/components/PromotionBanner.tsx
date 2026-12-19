@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -55,12 +56,12 @@ export default function PromotionBanner({ placement }: { placement: "home" | "ev
     <aside className="bg-navy px-4 py-4 text-white" aria-label="Featured promotion">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 sm:flex-row">
         {imageIsSafe && (
-          <img
-            src={promotion.image}
+          <Image
+            src={promotion.image!}
             alt=""
             width={160}
             height={96}
-            loading="lazy"
+            unoptimized
             className="h-20 w-32 rounded-lg object-cover"
           />
         )}

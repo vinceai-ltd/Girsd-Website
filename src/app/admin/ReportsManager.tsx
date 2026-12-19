@@ -2,9 +2,72 @@
 
 import { useState } from "react";
 
+type FinancialItem = {
+  category: string;
+  amountGBP: number;
+  count: number;
+  trend: string;
+};
+
+type EventRegistrationReport = {
+  id: string;
+  event: string;
+  delegate: string;
+  email: string;
+  tier: string;
+  amountGBP: number;
+  date: string;
+  paymentStatus: string;
+  attendance: string;
+};
+
+type CandidateSubmissionReport = {
+  id: string;
+  title: string;
+  author: string;
+  event: string;
+  track: string;
+  date: string;
+  status: string;
+  peerReviewScore: number | string;
+};
+
+type InternshipReport = {
+  id: string;
+  applicant: string;
+  email: string;
+  role: string;
+  education: string;
+  appliedDate: string;
+  status: string;
+  cvFile: string;
+};
+
+type FeedbackReport = {
+  ticket: string;
+  name: string;
+  rating: string;
+  taskCompleted: string;
+  topic: string;
+  comment: string;
+  date: string;
+};
+
+type ReportsData = {
+  summary?: {
+    totalGrossRevenueGBP?: number;
+    [key: string]: number | string | undefined;
+  };
+  financialBreakdown?: FinancialItem[];
+  eventRegistrations?: EventRegistrationReport[];
+  candidateSubmissions?: CandidateSubmissionReport[];
+  internshipApplications?: InternshipReport[];
+  feedbackSummary?: FeedbackReport[];
+};
+
 type ReportsProps = {
-  reports: any;
-  onSave?: (data: any) => void;
+  reports: ReportsData | null;
+  onSave?: (data: ReportsData) => void;
   saving?: boolean;
 };
 
@@ -18,7 +81,6 @@ type ReportSubTab =
 
 export default function ReportsManager({ reports }: ReportsProps) {
   const [subTab, setSubTab] = useState<ReportSubTab>("overview");
-  const [search, setSearch] = useState("");
 
   const summary = reports?.summary || {};
   const financialBreakdown = reports?.financialBreakdown || [];
@@ -42,7 +104,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
   function handleExportCurrent() {
     if (subTab === "events") {
       const headers = ["ID", "Event", "Delegate", "Email", "Tier", "Amount (£)", "Date", "Payment Status", "Attendance Mode"];
-      const rows = eventRegistrations.map((e: any) => [
+      const rows = eventRegistrations.map((e) => [
         e.id,
         `"${e.event}"`,
         `"${e.delegate}"`,
@@ -56,7 +118,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
       exportSubTabCSV("conference_registrations", headers, rows);
     } else if (subTab === "submissions") {
       const headers = ["ID", "Title", "Author", "Event", "Track", "Date", "Status", "Peer Review Score"];
-      const rows = candidateSubmissions.map((s: any) => [
+      const rows = candidateSubmissions.map((s) => [
         s.id,
         `"${s.title.replace(/"/g, '""')}"`,
         `"${s.author}"`,
@@ -69,7 +131,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
       exportSubTabCSV("candidate_submissions", headers, rows);
     } else if (subTab === "internships") {
       const headers = ["ID", "Applicant", "Email", "Role", "Education", "Applied Date", "Status", "CV File"];
-      const rows = internshipApplications.map((a: any) => [
+      const rows = internshipApplications.map((a) => [
         a.id,
         `"${a.applicant}"`,
         a.email,
@@ -82,7 +144,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
       exportSubTabCSV("internship_applications", headers, rows);
     } else if (subTab === "feedback") {
       const headers = ["Ticket", "Name", "Rating", "Task Completed", "Topic", "Comment", "Date"];
-      const rows = feedbackSummary.map((f: any) => [
+      const rows = feedbackSummary.map((f) => [
         f.ticket,
         `"${f.name}"`,
         `"${f.rating}"`,
@@ -94,7 +156,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
       exportSubTabCSV("website_feedback", headers, rows);
     } else {
       const headers = ["Category", "Gross Amount (£)", "Transactions Count", "Yearly Trend"];
-      const rows = financialBreakdown.map((b: any) => [
+      const rows = financialBreakdown.map((b) => [
         `"${b.category}"`,
         b.amountGBP,
         b.count,
@@ -192,8 +254,8 @@ export default function ReportsManager({ reports }: ReportsProps) {
           <div className="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
             <h3 className="font-display text-base font-bold text-white mb-4">Revenue Stream Breakdown (GBP £)</h3>
             <div className="space-y-4">
-              {financialBreakdown.map((item: any) => {
-                const percent = Math.round((item.amountGBP / summary.totalGrossRevenueGBP) * 100);
+              {financialBreakdown.map((item) => {
+                const percent = Math.round((item.amountGBP / (summary.totalGrossRevenueGBP || 1)) * 100);
                 return (
                   <div key={item.category} className="space-y-1 text-xs">
                     <div className="flex justify-between text-slate-300">
@@ -228,7 +290,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {eventRegistrations.map((e: any) => (
+                {eventRegistrations.map((e) => (
                   <tr key={e.id} className="hover:bg-white/5">
                     <td className="px-4 py-3 font-mono text-[10px] text-slate-400">{e.id}</td>
                     <td className="px-4 py-3 font-bold text-white">{e.event}</td>
@@ -268,7 +330,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {candidateSubmissions.map((s: any) => (
+                {candidateSubmissions.map((s) => (
                   <tr key={s.id} className="hover:bg-white/5">
                     <td className="px-4 py-3 font-mono text-[10px] text-slate-400">{s.id}</td>
                     <td className="px-4 py-3 font-semibold text-white max-w-xs">{s.title}</td>
@@ -308,7 +370,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {internshipApplications.map((a: any) => (
+                {internshipApplications.map((a) => (
                   <tr key={a.id} className="hover:bg-white/5">
                     <td className="px-4 py-3 font-mono text-[10px] text-slate-400">{a.id}</td>
                     <td className="px-4 py-3">
@@ -350,7 +412,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {feedbackSummary.map((f: any) => (
+                {feedbackSummary.map((f) => (
                   <tr key={f.ticket} className="hover:bg-white/5">
                     <td className="px-4 py-3 font-mono text-[10px] text-gold">{f.ticket}</td>
                     <td className="px-4 py-3 font-bold text-white">{f.name}</td>
@@ -384,7 +446,7 @@ export default function ReportsManager({ reports }: ReportsProps) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {financialBreakdown.map((b: any) => (
+                {financialBreakdown.map((b) => (
                   <tr key={b.category} className="hover:bg-white/5">
                     <td className="px-4 py-3 font-bold text-white">{b.category}</td>
                     <td className="px-4 py-3 font-display text-base font-bold text-gold">£{b.amountGBP.toLocaleString()}</td>

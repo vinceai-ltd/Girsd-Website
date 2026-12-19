@@ -1,0 +1,116 @@
+{
+  "templatesSent": 22,
+  "mailpitTotal": 22,
+  "templates": [
+    {
+      "key": "welcome",
+      "subject": "Welcome to GIRSD — GIRSD",
+      "id": "1ALUk1ddkY5lcVH1agTQci"
+    },
+    {
+      "key": "email_verification",
+      "subject": "Verify your email address — GIRSD",
+      "id": "0988rFtd7SsCMlsX36jNeT"
+    },
+    {
+      "key": "password_recovery",
+      "subject": "Reset your GIRSD password — GIRSD",
+      "id": "6knWkEVxwwZ6uqKLQjSwa0"
+    },
+    {
+      "key": "registration_success",
+      "subject": "Registration confirmed — GIRSD",
+      "id": "716lpPSjX6AGxd45BJEs27"
+    },
+    {
+      "key": "conference_ticket",
+      "subject": "Your GIRSD conference ticket — GIRSD",
+      "id": "1zuOWLBkk4dNn7GgdlmYtq"
+    },
+    {
+      "key": "paper_submission_receipt",
+      "subject": "Research paper submission received — GIRSD",
+      "id": "7mgH8Wf4TzkCxeTXRSp0kn"
+    },
+    {
+      "key": "review_decision",
+      "subject": "Peer-review decision update — GIRSD",
+      "id": "6GM6vvHfM7I3wbPYcAQAhc"
+    },
+    {
+      "key": "course_enrolment",
+      "subject": "Executive course enrolment confirmed — GIRSD",
+      "id": "7m6RbSG0kg3w9Da1qU8A7g"
+    },
+    {
+      "key": "course_completion",
+      "subject": "Course completion confirmed — GIRSD",
+      "id": "37jxnrFCVvpfjC629XLkFp"
+    },
+    {
+      "key": "membership_approval",
+      "subject": "GIRSD membership approved — GIRSD",
+      "id": "3EmL6ZbHrtACtLqZah8Yzz"
+    },
+    {
+      "key": "membership_renewal_reminder",
+      "subject": "Membership renewal reminder — GIRSD",
+      "id": "3Gk0nPZKMoYKrMOtuNhcQa"
+    },
+    {
+      "key": "membership_expiry",
+      "subject": "GIRSD membership expired — GIRSD",
+      "id": "48thrEZ7Vf4TiHLTCEApX8"
+    },
+    {
+      "key": "award_nomination_receipt",
+      "subject": "GIRSD Global Awards nomination received — GIRSD",
+      "id": "2QiaSS1djg36wpgViCozI9"
+    },
+    {
+      "key": "award_selection",
+      "subject": "GIRSD Global Awards selection notice — GIRSD",
+      "id": "0GhhJWt1Uimsjnlp852CLf"
+    },
+    {
+      "key": "internship_application",
+      "subject": "Internship application received — GIRSD",
+      "id": "5A2Sk61c4z0Tth4nyzaBj9"
+    },
+    {
+      "key": "internship_selection",
+      "subject": "Internship selection notice — GIRSD",
+      "id": "6mNpXIVZ6N82USfL2qpMyJ"
+    },
+    {
+      "key": "workshop_registration",
+      "subject": "Workshop registration confirmed — GIRSD",
+      "id": "5rCTJqS8jqCApPeQNY0QEN"
+    },
+    {
+      "key": "payment_confirmation",
+      "subject": "Payment receipt — GIRSD",
+      "id": "5r5kRIFIgO7mqwP1HXQH90"
+    },
+    {
+      "key": "refund_confirmation",
+      "subject": "Refund confirmation — GIRSD",
+      "id": "2MglIfSM2JIlPRkf2EVfsc"
+    },
+    {
+      "key": "certificate_issuance",
+      "subject": "Your GIRSD digital certificate is ready — GIRSD",
+      "id": "3vcBjWzLOp3b8lQyue72Zn"
+    },
+    {
+      "key": "certificate_replacement",
+      "subject": "Replacement digital certificate issued — GIRSD",
+      "id": "7i40WnRMIuPyayCrWyeTwU"
+    },
+    {
+      "key": "support_acknowledgement",
+      "subject": "We have received your enquiry — GIRSD",
+      "id": "5SCddtH3YE66mdyZ3ShBs1"
+    }
+  ]
+}

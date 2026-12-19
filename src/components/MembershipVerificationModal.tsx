@@ -139,8 +139,8 @@ export default function MembershipVerificationModal({
       if (d.verificationHint) {
         setEmailCode(d.verificationHint);
       }
-    } catch (err: any) {
-      setError(err.message || "Failed to send verification code. Please check your address.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to send verification code. Please check your address.");
     } finally {
       setSendingCode(false);
     }
@@ -183,8 +183,8 @@ export default function MembershipVerificationModal({
       if (verificationMethod === "domain") {
         await submitApplication(true);
       }
-    } catch (err: any) {
-      setError(err.message || "Failed to verify code.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to verify code.");
     } finally {
       setVerifyingCode(false);
     }
@@ -249,8 +249,8 @@ export default function MembershipVerificationModal({
       }
 
       setStep(3);
-    } catch (err: any) {
-      setError(err.message || "An unexpected error occurred.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "An unexpected error occurred.");
     } finally {
       setSubmitting(false);
     }

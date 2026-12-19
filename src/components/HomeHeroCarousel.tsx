@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import HeroSlidePanel from "@/components/HeroSlidePanel";
 import HomeHeroControls from "@/components/HomeHeroControls";
 import { useSlideshow } from "@/hooks/useSlideshow";
@@ -47,15 +48,14 @@ export default function HomeHeroCarousel({ slides, upcomingEvent }: HomeHeroCaro
               }`}
               style={{ transitionDuration: `${CROSSFADE_MS}ms` }}
             >
-              <img
+              <Image
                 src={slide.image}
                 alt=""
-                decoding="async"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "low"}
-                width={1920}
-                height={1080}
-                className={`h-full w-full object-cover object-center ${
+                fill
+                priority={index === 0}
+                sizes="100vw"
+                unoptimized={slide.image.startsWith("http")}
+                className={`object-cover object-center ${
                   isActive ? "animate-heroKenBurns" : ""
                 }`}
                 style={{ animationDuration: `${KEN_BURNS_MS}ms` }}

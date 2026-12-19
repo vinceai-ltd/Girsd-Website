@@ -5,16 +5,16 @@
     "title": "CIBA — Certificate in Business Analysis",
     "subtitle": "Strategic Business Analysis: Requirements Elicitation and Solution Design",
     "level": "Executive",
-    "duration": "20 Hours (20 CPD Credits)",
+    "duration": "20 Structured Learning Hours",
     "effort": "4–6 weeks self-paced (3–5 hours / week)",
     "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 350,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-generic.png",
+    "image": "/co-ciba.png",
     "summary": "Master executive business analysis aligned with the IIBA BABOK® Guide v3.0 and BCS standards. Deliver strategic elicitation, Porter’s Value Chain analysis, RACI governance, BPMN 2.0 process modelling, agile user stories with Gherkin syntax, and defensible financial business cases.",
-    "description": "The Executive Certificate in Business Analysis (CIBA) strictly aligns with the approved CIBA Participant Workbook, drawing directly upon the IIBA BABOK® Guide v3.0 and BCS (The Chartered Institute for IT) professional frameworks. Structured for senior analysts, strategy leads, and enterprise consultants, CIBA delivers comprehensive mastery across the business analysis lifecycle: strategic alignment using Porter’s Value Chain and Five Forces, stakeholder governance with RACI matrices, advanced cognitive-bias-aware elicitation, BPMN 2.0 enterprise process modelling, agile requirements engineering using Gherkin Given-When-Then syntax, and rigorous financial justification (ROI, NPV, and benefits realisation). Across 20 CPD-accredited hours, learners complete 4 core modules and a practical capstone assessment evaluated by seasoned practitioners.",
+    "description": "The Executive Certificate in Business Analysis (CIBA) strictly aligns with the approved CIBA Participant Workbook, drawing directly upon the IIBA BABOK® Guide v3.0 and BCS (The Chartered Institute for IT) professional frameworks. Structured for senior analysts, strategy leads, and enterprise consultants, CIBA delivers comprehensive mastery across the business analysis lifecycle: strategic alignment using Porter’s Value Chain and Five Forces, stakeholder governance with RACI matrices, advanced cognitive-bias-aware elicitation, BPMN 2.0 enterprise process modelling, agile requirements engineering using Gherkin Given-When-Then syntax, and rigorous financial justification (ROI, NPV, and benefits realisation). Across 20 structured learning hours, learners complete 4 core modules and a practical capstone assessment evaluated by seasoned practitioners.",
     "businessCaseIntro": "In 2026, enterprise technology modernisation and digital transformation initiatives are under unprecedented financial and regulatory scrutiny. Organisations cannot afford ambiguous requirements, scope creep, or misaligned technological investments.",
     "businessCase": [
       {
@@ -129,7 +129,7 @@
       "Executive Practical Capstone Deliverable Pack (70% weighting)",
       "Strict 70% overall benchmark for certification"
     ],
-    "certification": "Executive Certificate in Business Analysis (CIBA) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+    "certification": "Executive Certificate in Business Analysis (CIBA) issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000). Individual course accreditation is assessed separately. Includes verifiable digital credential and physical embossed parchment upon request.",
     "faqs": [
       {
         "question": "What are the prerequisites for the CIBA programme?",
@@ -137,7 +137,7 @@
       },
       {
         "question": "What is the expected time commitment?",
-        "answer": "The programme comprises 20 hours of structured learning (20 CPD credits). Most executive participants complete the programme over 4 to 6 weeks, dedicating approximately 3 to 5 hours per week to self-paced modules, case analyses, and capstone preparation."
+        "answer": "The programme comprises 20 hours of structured learning. Most executive participants complete the programme over 4 to 6 weeks, dedicating approximately 3 to 5 hours per week to self-paced modules, case analyses, and capstone preparation."
       },
       {
         "question": "Can our organisation enrol a team or corporate cohort?",
@@ -145,7 +145,7 @@
       },
       {
         "question": "How and when is the digital CPD certificate delivered?",
-        "answer": "Upon successfully attaining the required 70% pass standard across your MCQ exam and Capstone project, your verifiable digital certificate is generated within 48 hours. The credential features a unique cryptographic verification ID registered on the national CPD Register and verifiable via globalrsd.co.uk/verify, alongside an embeddable digital badge for LinkedIn."
+        "answer": "Upon successfully attaining the required 70% pass standard across your MCQ exam and Capstone project, your verifiable digital certificate is generated within 48 hours. The credential features a unique cryptographic verification ID verifiable via globalrsd.co.uk/verify, alongside an embeddable digital badge for LinkedIn."
       },
       {
         "question": "How are assessments graded?",
@@ -206,7 +206,7 @@
           "Practical Capstone Deliverable Pack (70% weighting)",
           "Strict 70% combined benchmark for CPD certification"
         ],
-        "certification": "Executive Certificate in Clinical Infection Prevention & Control (CIPCS) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+        "certification": "Executive Certificate in Clinical Infection Prevention & Control (CIPCS) issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000). Individual course accreditation is assessed separately. Includes verifiable digital credential and physical embossed parchment upon request.",
         "faqs": [
           {
             "question": "Is this programme suitable for NHS and private healthcare professionals?",
@@ -234,14 +234,14 @@
     "title": "CAIG — Certificate in AI Governance",
     "subtitle": "AI Governance: Risk Management and Responsible Practice",
     "level": "Executive",
-    "duration": "20 Hours (20 CPD Credits)",
+    "duration": "20 Structured Learning Hours",
     "effort": "4–6 weeks self-paced (3–5 hours / week)",
     "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 495,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-generic.png",
+    "image": "/co-caig.png",
     "summary": "Master the legal, operational, and ethical governance of artificial intelligence. Implement the EU AI Act, NIST AI RMF, and ISO/IEC 42001 while driving responsible, high-velocity enterprise innovation.",
     "description": "The Executive Certificate in AI Governance (CAIG) provides corporate leaders, compliance officers, and technology executives with the authoritative framework needed to govern artificial intelligence across modern enterprises. As binding regulatory enforcement under the EU AI Act and UK AI Safety Framework takes hold in 2026, organisations face unprecedented operational, ethical, and legal liability. This 20-CPD-credit executive programme covers algorithmic risk classification, data provenance and copyright in foundation models, bias auditing, shadow AI prevention, and board-level risk reporting. Learn to safeguard your organisation against catastrophic liabilities while unlocking safe, scalable AI-driven productivity.",
     "businessCaseIntro": "In 2026, AI is no longer an unregulated experimental playground. Uncontrolled artificial intelligence deployments expose corporations to multi-million-euro regulatory penalties, intellectual property loss, and catastrophic reputational damage.",
@@ -357,7 +357,7 @@
       "Executive Practical Capstone Governance Pack (70% weighting)",
       "Strict 70% combined standard for CPD certification"
     ],
-    "certification": "Executive Certificate in AI Governance (CAIG) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+    "certification": "Executive Certificate in AI Governance (CAIG) issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000). Individual course accreditation is assessed separately. Includes verifiable digital credential and physical embossed parchment upon request.",
     "faqs": [
       {
         "question": "Do I need a technical machine learning background to take CAIG?",
@@ -365,7 +365,7 @@
       },
       {
         "question": "What is the time commitment for this programme?",
-        "answer": "The programme comprises 20 hours of focused study (20 CPD credits). It is typically completed over 4 to 6 weeks with a weekly commitment of 3 to 5 hours, accommodating busy executive schedules."
+        "answer": "The programme comprises 20 hours of focused study. It is typically completed over 4 to 6 weeks with a weekly commitment of 3 to 5 hours, accommodating busy executive schedules."
       },
       {
         "question": "Can multiple executives from our company enrol together?",
@@ -373,7 +373,7 @@
       },
       {
         "question": "How is the certificate verified by employers and regulators?",
-        "answer": "Upon passing with 70%+, your digital certificate is registered on the national UK CPD Register and verifiable instantly via globalrsd.co.uk/verify with a unique verification code and QR identifier, demonstrating statutory CPD compliance."
+        "answer": "Upon passing with 70%+, your digital certificate is verifiable instantly via globalrsd.co.uk/verify with a unique verification code and QR identifier, demonstrating statutory CPD compliance."
       },
       {
         "question": "Does this programme cover the EU AI Act?",
@@ -387,14 +387,14 @@
     "title": "CCRM — Certificate in Cybersecurity Risk Management",
     "subtitle": "Cybersecurity Risk Management: Assessment and Incident Response",
     "level": "Executive",
-    "duration": "20 Hours (20 CPD Credits)",
+    "duration": "20 Structured Learning Hours",
     "effort": "4–6 weeks self-paced (3–5 hours / week)",
     "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 465,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-generic.png",
+    "image": "/co-ccrm.png",
     "summary": "Quantify enterprise cyber risks in financial terms, build resilient incident response playbooks, and lead executive crisis governance aligned with NIST CSF 2.0, ISO 27001, DORA, and NIS2.",
     "description": "The Executive Certificate in Cybersecurity Risk Management (CCRM) transforms technical security challenges into strategic boardroom risk management. In 2026, global cybercrime losses exceed $10.5 trillion, and regulatory regimes like the EU Digital Operational Resilience Act (DORA), NIS2, and UK Cyber Assessment Framework (CAF) enforce personal liability on corporate directors. Cybersecurity can no longer be quarantined in the IT basement. This 20-CPD-credit programme equips leaders to quantify cyber risk in monetary terms (FAIR methodology), govern third-party supply chain vulnerabilities, orchestrate executive crisis incident response, and direct regulatory notifications under intense operational pressure.",
     "businessCaseIntro": "In 2026, cybersecurity is recognized as an existential enterprise business risk. Leaders who cannot translate threat intelligence into financial exposure leave their organisations vulnerable to catastrophic breach liabilities and regulatory sanctions.",
@@ -510,7 +510,7 @@
       "Executive Practical Capstone Incident Playbook (70% weighting)",
       "Strict 70% combined benchmark for CPD certification"
     ],
-    "certification": "Executive Certificate in Cybersecurity Risk Management (CCRM) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+    "certification": "Executive Certificate in Cybersecurity Risk Management (CCRM) issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000). Individual course accreditation is assessed separately. Includes verifiable digital credential and physical embossed parchment upon request.",
     "faqs": [
       {
         "question": "Is CCRM an engineering certification or an executive risk programme?",
@@ -518,7 +518,7 @@
       },
       {
         "question": "What is the study duration and format?",
-        "answer": "The programme entails 20 hours of accredited CPD learning (20 CPD credits), delivered 100% online. Learners typically complete the curriculum in 4 to 6 weeks, dedicating 3 to 5 hours weekly to self-paced materials and capstone drafting."
+        "answer": "The programme entails 20 hours of structured learning, delivered 100% online. Learners typically complete the curriculum in 4 to 6 weeks, dedicating 3 to 5 hours weekly to self-paced materials and capstone drafting."
       },
       {
         "question": "Can our IT and risk department enrol as a team?",
@@ -540,14 +540,14 @@
     "title": "CSL — Certificate in Strategic Leadership",
     "subtitle": "Strategic Leadership: Driving Organisational Change and Performance",
     "level": "Executive",
-    "duration": "20 Hours (20 CPD Credits)",
+    "duration": "20 Structured Learning Hours",
     "effort": "4–6 weeks self-paced (3–5 hours / week)",
     "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 545,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-generic.png",
+    "image": "/co-csl.png",
     "summary": "Lead enterprise-wide transformation, align executive stakeholders, and foster adaptive cultures in volatile markets through proven strategic frameworks, change psychology, and execution governance.",
     "description": "The Executive Certificate in Strategic Leadership (CSL) is engineered for ambitious directors, functional heads, and rising C-suite executives tasked with navigating strategic inflection points and large-scale organisational change. Grounded in advanced management research and executive coaching principles, this 20-CPD-credit programme equips leaders to formulate competitive market strategies, dismantle entrenched organisational silos, overcome change resistance, and build high-performing, psychologically safe teams in turbulent operating environments. Master the art of board-level storytelling, dynamic scenario planning, and strategy execution governance.",
     "businessCaseIntro": "In 2026, accelerating technological disruption and macroeconomic volatility demand agile, decisive executive leadership. Traditional hierarchical management models are failing to deliver organizational resilience.",
@@ -663,7 +663,7 @@
       "Executive Practical Capstone Transformation Plan (70% weighting)",
       "Strict 70% combined standard for CPD certification"
     ],
-    "certification": "Executive Certificate in Strategic Leadership (CSL) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+    "certification": "Executive Certificate in Strategic Leadership (CSL) issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000). Individual course accreditation is assessed separately. Includes verifiable digital credential and physical embossed parchment upon request.",
     "faqs": [
       {
         "question": "What level of leadership experience is recommended for CSL?",
@@ -671,7 +671,7 @@
       },
       {
         "question": "What is the expected time commitment?",
-        "answer": "The programme delivers 20 hours of accredited CPD learning (20 CPD credits). Executive participants typically study over 4 to 6 weeks, committing 3 to 5 hours each week to modules, case reflections, and capstone formulation."
+        "answer": "The programme delivers 20 hours of structured learning. Executive participants typically study over 4 to 6 weeks, committing 3 to 5 hours each week to modules, case reflections, and capstone formulation."
       },
       {
         "question": "Can our executive committee or leadership cohort enrol together?",
@@ -679,7 +679,7 @@
       },
       {
         "question": "How is the certificate accredited?",
-        "answer": "CSL is formally accredited by The CPD Group under Approved Provider #788000, adhering to rigorous UK and international continuing professional development standards, with instantaneous digital verification on globalrsd.co.uk/verify."
+        "answer": "CSL is issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000; individual course accreditation is assessed separately), adhering to rigorous UK and international continuing professional development standards, with instantaneous digital verification on globalrsd.co.uk/verify."
       },
       {
         "question": "How practical is the capstone project?",
@@ -693,14 +693,14 @@
     "title": "CESG — Certificate in Environmental, Social, and Governance",
     "subtitle": "ESG and Corporate Sustainability: Strategy, Risk, and Reporting",
     "level": "Executive",
-    "duration": "20 Hours (20 CPD Credits)",
+    "duration": "20 Structured Learning Hours",
     "effort": "4–6 weeks self-paced (3–5 hours / week)",
     "format": "100% Online · Self-Paced Modules · Executive Masterclasses · 1-on-1 Senior Tutor Review",
     "price": 395,
     "category": "Executive Certificates",
     "cpdCredits": 20,
     "cpdProviderNumber": "788000",
-    "image": "/co-generic.png",
+    "image": "/co-cesg.png",
     "summary": "Formulate auditable corporate sustainability strategies, navigate double materiality, quantify Scope 1-3 carbon emissions, and lead statutory reporting under CSRD, ISSB, and TCFD mandates.",
     "description": "The Executive Certificate in ESG and Corporate Sustainability (CESG) provides senior professionals with the authoritative competencies required to embed sustainability into enterprise strategy and statutory financial disclosures. In 2026, ESG has shifted decisively from public relations philanthropy to binding statutory compliance, investor capital allocation, and enterprise risk management. This 20-CPD-credit executive programme teaches leaders how to conduct double materiality assessments, calculate greenhouse gas (GHG) inventories across Scope 1, 2, and 3, align with ISSB (IFRS S1/S2) and EU CSRD standards, and drive authentic decarbonisation across global supply chains.",
     "businessCaseIntro": "In 2026, mandatory sustainability disclosure frameworks enforce rigorous audit standards globally. Non-compliance risks severe statutory penalties, exclusion from capital markets, and catastrophic greenwashing accusations.",
@@ -816,7 +816,7 @@
       "Executive Practical Capstone Sustainability Pack (70% weighting)",
       "Strict 70% combined standard for CPD certification"
     ],
-    "certification": "Executive Certificate in ESG and Corporate Sustainability (CESG) accredited by The CPD Group (Provider No. 788000), carrying 20 CPD Hours / 20 CPD Credits. Includes verifiable digital credential and physical embossed parchment upon request.",
+    "certification": "Executive Certificate in ESG and Corporate Sustainability (CESG) issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000). Individual course accreditation is assessed separately. Includes verifiable digital credential and physical embossed parchment upon request.",
     "faqs": [
       {
         "question": "What background is required for the CESG programme?",
@@ -824,7 +824,7 @@
       },
       {
         "question": "What is the expected time commitment?",
-        "answer": "The programme encompasses 20 hours of structured learning (20 CPD credits). Executive participants generally complete it over 4 to 6 weeks, dedicating approximately 3 to 5 hours each week to modules, labs, and capstone compilation."
+        "answer": "The programme encompasses 20 hours of structured learning. Executive participants generally complete it over 4 to 6 weeks, dedicating approximately 3 to 5 hours each week to modules, labs, and capstone compilation."
       },
       {
         "question": "Can cross-functional corporate teams enrol together?",
@@ -832,7 +832,7 @@
       },
       {
         "question": "How is the CPD certificate verified?",
-        "answer": "Upon attaining a 70%+ grade across your exam and capstone project, your verifiable digital credential is issued within 48 hours, registered under The CPD Group Provider #788000, and instantly verifiable on globalrsd.co.uk/verify."
+        "answer": "Upon attaining a 70%+ grade across your exam and capstone project, your verifiable digital credential is issued within 48 hours, issued by Q Tech Private Ltd (trading as GIRSD, CPD Approved Provider #788000), and instantly verifiable on globalrsd.co.uk/verify."
       },
       {
         "question": "Does this cover both European and International standards?",

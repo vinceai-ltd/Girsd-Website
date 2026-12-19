@@ -97,8 +97,8 @@ export default function FeedbackPage() {
 
       setTicketId(generatedTicket);
       setStatus("success");
-    } catch (err: any) {
-      setErrorMessage(err.message || "A network error occurred. Please try again.");
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : "A network error occurred. Please try again.");
       setStatus("error");
     }
   }
@@ -470,14 +470,14 @@ export default function FeedbackPage() {
                   Are you a GIRSD member? <span className="text-red-500">*</span>
                 </legend>
                 <div className="flex flex-wrap gap-6 pt-1">
-                  {["Yes", "No", "I don't know"].map((opt) => (
+                  {(["Yes", "No", "I don't know"] as const).map((opt) => (
                     <label key={opt} className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
                       <input
                         type="radio"
                         name="isMember"
                         value={opt}
                         checked={isMember === opt}
-                        onChange={() => setIsMember(opt as any)}
+                        onChange={() => setIsMember(opt)}
                         className="h-4 w-4 border-slate-300 text-navy focus:ring-navy"
                         required
                       />

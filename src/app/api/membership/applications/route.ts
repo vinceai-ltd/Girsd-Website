@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       applications: data || [],
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Admin applications error:", err);
     return NextResponse.json({ error: "Internal processing error." }, { status: 500 });
   }

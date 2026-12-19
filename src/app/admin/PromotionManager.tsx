@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 export type Promotion = {
@@ -85,7 +86,7 @@ export default function PromotionManager({
           <div className="space-y-3">
             {promotions.map((item) => (
               <article key={item.id} className="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:flex-row sm:items-center">
-                {item.image && <img src={item.image} alt="" width={112} height={72} className="h-20 w-28 rounded-lg object-cover" />}
+                {item.image && <Image src={item.image} alt="" width={112} height={72} unoptimized className="h-20 w-28 rounded-lg object-cover" />}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-semibold text-white">{item.title}</h3>

@@ -2,8 +2,8 @@
 
 export const IMAGES = {
   heroConference: "/hero.jpg",
-  aboutCampus: "/about-feature.jpg",
-  aboutTeam: "/about-feature.jpg",
+  aboutCampus: "/hero.jpg",
+  aboutTeam: "/hero.jpg",
   awardsCeremony: "/awards.png",
   membershipNetwork: "/membership.png",
 };
