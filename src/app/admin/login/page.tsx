@@ -63,9 +63,6 @@ function AdminLoginPageContent() {
       }
 
       // Success - user is now authenticated via Supabase session cookies
-      // Force refresh to pick up the new session
-      console.log("Admin login successful, refreshing...");
-      
       // Clear any stored credentials (security best practice)
       setPassword("");
       
