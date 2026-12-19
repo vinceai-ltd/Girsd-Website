@@ -121,6 +121,7 @@ export default function CourseCatalogueClient({
                       src={c.image || "/co-generic.png"}
                       alt={c.title}
                       fill
+                      unoptimized={Boolean((c.image || "").startsWith("http"))}
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                     />
