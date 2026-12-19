@@ -36,8 +36,6 @@ export function getSupabase(): SupabaseClient | null {
           flowType: "pkce",
         },
       });
-      
-      console.log("✅ Supabase client initialized successfully");
     } catch (error) {
       console.error("❌ Failed to initialize Supabase client:", error);
       return null;

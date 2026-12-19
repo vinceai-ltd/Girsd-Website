@@ -29,11 +29,6 @@ export function getAdminClient(): SupabaseClient | null {
     const client = createClient(normalizedUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    
-    if (process.env.NODE_ENV === "development") {
-      console.log("✅ Admin Supabase client initialized successfully");
-    }
-    
     return client;
   } catch (error) {
     console.error("❌ Failed to initialize admin Supabase client:", error);
