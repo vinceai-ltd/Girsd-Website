@@ -1,0 +1,11 @@
+{
+  "verifiedAt": "2026-12-19T07:25:47.741Z",
+  "consentEnforcementVerified": true,
+  "tamperProofPricePence": 35000,
+  "policyAcceptedAtRecorded": true,
+  "concurrentWebhookOrdersCount": 1,
+  "partialRefundStatus": "succeeded",
+  "partialRefundAmountPence": 10000,
+  "publicRoutesChecked": 10,
+  "adminAuthGatesChecked": 3
+}

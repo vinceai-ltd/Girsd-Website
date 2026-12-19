@@ -78,3 +78,13 @@ export function getEntitlementsForTier(tierId: string): TierEntitlements | null 
   const table = isProposed2027PreviewEnabled() ? PROPOSED_2027_ENTITLEMENTS : ACTIVE_ENTITLEMENTS;
   return (table as Record<string, TierEntitlements | undefined>)[tierId] ?? null;
 }
+
+export function getScheduledEntitlementsForTier(
+  tierId: string,
+  atDate: Date = new Date(),
+  approvedFor2027: boolean = isProposed2027PreviewEnabled()
+): TierEntitlements | null {
+  const effective = approvedFor2027 && atDate.getTime() >= Date.parse(PROPOSED_2027_EFFECTIVE_DATE);
+  const table = effective ? PROPOSED_2027_ENTITLEMENTS : ACTIVE_ENTITLEMENTS;
+  return (table as Record<string, TierEntitlements | undefined>)[tierId] ?? null;
+}

@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { EMAIL_TEMPLATE_TITLES, renderBrandedEmail } from "../src/lib/email-templates.ts";
-import { ACTIVE_ENTITLEMENTS, PROPOSED_2027_ENTITLEMENTS } from "../src/lib/entitlements.ts";
+import { ACTIVE_ENTITLEMENTS, PROPOSED_2027_ENTITLEMENTS, getScheduledEntitlementsForTier } from "../src/lib/entitlements.ts";
 import { CANONICAL_PUBLIC_ORIGIN, getAllowedCheckoutOrigin } from "../src/lib/checkout-origin.ts";
 
 describe("Branded email templates & local Mailpit readiness", () => {
@@ -44,6 +44,14 @@ describe("CEO-approved membership & payment invariants", () => {
 
     // Current active entitlements remain unchanged until 1 Jan 2027
     assert.equal(ACTIVE_ENTITLEMENTS["member-academic"].workshopDiscountRate, 0);
+
+    // Simulated dates: before 1 Jan 2027 keeps active rules even if approved; on/after 1 Jan 2027 activates when approved
+    const pre2027 = new Date("2026-12-31T23:59:59Z");
+    const on2027 = new Date("2027-01-01T00:00:00Z");
+    assert.equal(getScheduledEntitlementsForTier("member-academic", pre2027, true)?.workshopDiscountRate, 0);
+    assert.equal(getScheduledEntitlementsForTier("member-academic", on2027, false)?.workshopDiscountRate, 0);
+    assert.equal(getScheduledEntitlementsForTier("member-academic", on2027, true)?.workshopDiscountRate, 0.15);
+    assert.equal(getScheduledEntitlementsForTier("member-industry", on2027, true)?.annualVirtualListenerPasses, 1);
   });
 });
 

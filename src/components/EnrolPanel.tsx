@@ -58,7 +58,7 @@ export default function EnrolPanel({
         <p className="mt-1.5 text-xs text-slate-500">
           {isMember
             ? `${discountPercent}% Member discount applied automatically`
-            : `GIRSD Members pay £${memberPrice} (${discountPercent}% savings)`}
+            : `Academic Members and Industry Fellows pay £${memberPrice} (${discountPercent}% savings)`}
         </p>
       </div>
 
@@ -161,7 +161,11 @@ export default function EnrolPanel({
           <li className="flex items-start gap-2">
             <span className="text-gold-dark font-bold">✓</span>
             <span>
-              <strong>14-Day Guarantee:</strong> Full cooling-off refund protection
+              <strong>Cancellation Rights:</strong> 14-day cancellation rights apply, subject to our{" "}
+              <Link href="/legal/refunds" className="underline hover:text-navy">
+                Refund and Cancellation Policy
+              </Link>{" "}
+              and applicable statutory rights.
             </span>
           </li>
         </ul>

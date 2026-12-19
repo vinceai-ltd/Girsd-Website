@@ -139,10 +139,10 @@ export default function CourseCatalogueClient({
                       </div>
                       <div className="flex items-center justify-between">
                         <dt className="text-slate-600">Executive Fee</dt>
-                        <dd className="font-display text-lg font-bold text-navy">
+                        <dd className="text-right font-display text-lg font-bold text-navy">
                           £{c.price}{" "}
-                          <span className="text-xs font-normal text-slate-600">
-                            (Members £{memberPrice})
+                          <span className="block text-[11px] font-normal text-slate-600">
+                            Academic Members and Industry Fellows pay £{memberPrice}
                           </span>
                         </dd>
                       </div>
