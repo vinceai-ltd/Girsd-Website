@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
         ? `Invitation resent to the nominee for ${nominationRef}.`
         : `Nomination ${nominationRef} selected and invitation email sent.`,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Error in awards select API:", err);
     return NextResponse.json({ error: "Internal server error." }, { status: 500 });
   }

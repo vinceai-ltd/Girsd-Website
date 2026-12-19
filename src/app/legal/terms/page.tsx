@@ -9,13 +9,14 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms & Conditions" updated="2 December 2026">
+    <LegalPage title="Terms & Conditions" updated="19 December 2026">
       <h2>1. Who we are</h2>
       <p>
         The website globalrsd.co.uk (the &ldquo;Site&rdquo;) is operated by Q
         Tech Private Ltd, a company registered in England and Wales under
         company number 15754767. The company trades as the Global Innovation for
-        Research &amp; Skills Development (&ldquo;GIRSD&rdquo;). In these terms,
+        Research &amp; Skills Development (&ldquo;GIRSD&rdquo;, UKPRN 10101107,
+        CPD Approved Provider 788000, ICO Registration ZB898637). In these terms,
         &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; refer to Q Tech
         Private Ltd. Our registered office is 23 Kinnaird Avenue, Bromley BR1
         4HG, England. You can contact us at info@globalrsd.co.uk.
@@ -66,14 +67,16 @@ export default function TermsPage() {
 
       <h2>6. Membership</h2>
       <p>
-        Membership is an annual subscription. The membership page shows the
-        price for each tier. Benefits, including the 10% conference ticket
-        discount and 5% course discount, are available only while your
-        membership is active and do not apply retrospectively. Membership
-        renews automatically each year unless you cancel before the renewal
-        date. A cancellation takes effect at the end of the current membership
-        year. We may ask student members to provide evidence of current
-        enrolment.
+        Membership is an annual subscription (Student £29, Academic Member £69,
+        Industry Fellow £99). The membership page shows the price and
+        eligibility for each tier. Benefits — including the 10% conference
+        ticket discount across all tiers and the 20% executive course discount
+        for Academic (MGIRSD) and Industry (FGIRSD) members (0% for Student) —
+        are available only while your membership is active and do not apply
+        retrospectively. Membership renews automatically each year unless you
+        cancel before the renewal date. A cancellation takes effect at the end
+        of the current membership year. We may ask student members to provide
+        evidence of current enrolment.
       </p>
 
       <h2>7. Awards</h2>

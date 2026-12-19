@@ -45,7 +45,7 @@ export async function createSupabaseServerClient() {
         setAll(cookiesToSet) {
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options as any)
+              cookieStore.set(name, value, options as CookieOptions)
             );
           } catch {
             // The `setAll` method was called from a Server Component.
@@ -105,7 +105,8 @@ export async function setAdminSession(res: NextResponse, userEmail: string): Pro
   }
 }
 
-export async function clearAdminSession(res: NextResponse): Promise<void> {
+export async function clearAdminSession(_res: NextResponse): Promise<void> {
+  void _res;
   const supabase = await createSupabaseServerClient();
   
   try {
@@ -181,7 +182,11 @@ export async function signInAdmin(email: string, password: string) {
  * Check if user is admin using the current session
  * This function checks both authentication and authorization
  */
-export async function checkAdminAuth(): Promise<{ isAdmin: boolean; user: any | null; error?: string }> {
+export async function checkAdminAuth(): Promise<{
+  isAdmin: boolean;
+  user: { id: string; email?: string | null } | null;
+  error?: string;
+}> {
   const supabase = await createSupabaseServerClient();
   
   try {

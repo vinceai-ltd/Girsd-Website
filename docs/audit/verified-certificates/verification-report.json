@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-18T15:13:54.680Z",
+  "baseUrl": "http://localhost:3003",
+  "totalPdfs": 10,
+  "allSinglePage": true,
+  "allQrDecoded": true,
+  "pdfResults": [
+    {
+      "file": "01-EDU-SAMPLE.pdf",
+      "render": "01-EDU-SAMPLE.png",
+      "certId": "GIRSD-EDU-2027-900001",
+      "typeCode": "EDU",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/4d05a0ca72bb868a09c4cccc628f463c",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 514457
+    },
+    {
+      "file": "02-CON-SAMPLE.pdf",
+      "render": "02-CON-SAMPLE.png",
+      "certId": "GIRSD-CON-2027-900002",
+      "typeCode": "CON",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/c7644610ccae6fdafe9dde1ba1639283",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 514073
+    },
+    {
+      "file": "03-PRE-SAMPLE.pdf",
+      "render": "03-PRE-SAMPLE.png",
+      "certId": "GIRSD-PRE-2027-900003",
+      "typeCode": "PRE",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/1d73ebcc9e83b386c5780424438f7009",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 515267
+    },
+    {
+      "file": "04-MEM-SAMPLE.pdf",
+      "render": "04-MEM-SAMPLE.png",
+      "certId": "GIRSD-MEM-2027-900004",
+      "typeCode": "MEM",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/345a60e8df5aa11d27b6e7e70cd2e1cb",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 515241
+    },
+    {
+      "file": "05-FEL-SAMPLE.pdf",
+      "render": "05-FEL-SAMPLE.png",
+      "certId": "GIRSD-FEL-2027-900005",
+      "typeCode": "FEL",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/576e2715bd34fcba56a01eda68ca8951",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 515533
+    },
+    {
+      "file": "06-AWD-SAMPLE.pdf",
+      "render": "06-AWD-SAMPLE.png",
+      "certId": "GIRSD-AWD-2027-900006",
+      "typeCode": "AWD",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/a414ece86ba84497e1ba1439071860fa",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 515793
+    },
+    {
+      "file": "07-INT-SAMPLE.pdf",
+      "render": "07-INT-SAMPLE.png",
+      "certId": "GIRSD-INT-2027-900007",
+      "typeCode": "INT",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/1cf1c47e1d0eee1914cab771281591a2",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 514984
+    },
+    {
+      "file": "08-WS-SAMPLE.pdf",
+      "render": "08-WS-SAMPLE.png",
+      "certId": "GIRSD-WS-2027-900008",
+      "typeCode": "WS",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/32af1a6a7ebc8364d11d94ce60da90e4",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 516650
+    },
+    {
+      "file": "09-SPK-SAMPLE.pdf",
+      "render": "09-SPK-SAMPLE.png",
+      "certId": "GIRSD-SPK-2027-900009",
+      "typeCode": "SPK",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/6a6ed7f13d0c3f2e8101ec9a85951e51",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 515025
+    },
+    {
+      "file": "10-REV-SAMPLE.pdf",
+      "render": "10-REV-SAMPLE.png",
+      "certId": "GIRSD-REV-2027-900010",
+      "typeCode": "REV",
+      "pageCount": 1,
+      "widthPt": 841.92,
+      "heightPt": 595.92,
+      "qrDecodedUrl": "http://localhost:3003/verify/94fe332d4e90e429a464dd55cac83936",
+      "apiStatus": "valid",
+      "verifyPageStatus": 200,
+      "pdfSizeBytes": 514318
+    }
+  ],
+  "stateResults": [
+    {
+      "id": "GIRSD-EDU-2027-990001",
+      "expectedStatus": "valid",
+      "actualStatus": "valid"
+    },
+    {
+      "id": "GIRSD-MEM-2025-990002",
+      "expectedStatus": "expired",
+      "actualStatus": "expired"
+    },
+    {
+      "id": "GIRSD-CON-2027-990003",
+      "expectedStatus": "revoked",
+      "actualStatus": "revoked"
+    },
+    {
+      "id": "GIRSD-PRE-2027-990004",
+      "expectedStatus": "superseded",
+      "actualStatus": "superseded"
+    },
+    {
+      "id": "GIRSD-2026-001",
+      "expectedStatus": "valid",
+      "actualStatus": "valid",
+      "legacy": true
+    }
+  ]
+}

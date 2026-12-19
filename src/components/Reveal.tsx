@@ -2,7 +2,26 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Scroll-reveal wrapper using IntersectionObserver. Respects reduced motion via CSS. */
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.05 }
+    );
+  }
+  return sharedObserver;
+}
+
+/** Scroll-reveal wrapper using a shared IntersectionObserver. Respects reduced motion via CSS. */
 export default function Reveal({
   children,
   className = "",
@@ -17,22 +36,12 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            el.classList.add("is-visible");
-            io.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
+    const io = getSharedObserver();
     io.observe(el);
     const fallback = setTimeout(() => el.classList.add("is-visible"), 800);
     return () => {
       clearTimeout(fallback);
-      io.disconnect();
+      io.unobserve(el);
     };
   }, []);
 

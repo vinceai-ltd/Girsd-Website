@@ -26,7 +26,7 @@ declare global {
       getResponse: (widgetId?: string) => string;
       isExpired: (widgetId?: string) => boolean;
       ready: (callback: () => void) => void;
-      execute: (container?: string | HTMLElement, options?: any) => void;
+      execute: (container?: string | HTMLElement, options?: Record<string, unknown>) => void;
     };
   }
 }

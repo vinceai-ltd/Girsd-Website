@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.git
+*.zip
+docs/audit
+tests
+scripts
+.env
+.env*.local
+private_documents
+.claude
+.DS_Store

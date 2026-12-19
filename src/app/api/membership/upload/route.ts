@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
       documentUrl: `/api/membership/document?file=${encodeURIComponent(storagePath)}`,
       message: "Verification document uploaded successfully.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Document upload failed:", err);
     return NextResponse.json(
       { error: "Failed to process document upload. Please try again." },

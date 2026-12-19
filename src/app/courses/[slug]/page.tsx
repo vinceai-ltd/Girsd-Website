@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import EnrolPanel from "@/components/EnrolPanel";
 import { courses } from "@/lib/data/courses";
-import { SITE } from "@/lib/site";
 import { getSiteContent } from "@/lib/server/site-content";
 import type { Course } from "@/lib/data/courses";
 
@@ -55,7 +55,7 @@ export default async function CourseDetailPage({
               {/* Trust Signal: Prominent CPD Badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold shadow-sm backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-gold animate-pulse" />
-                CPD Accredited | Provider No. 788000
+                CPD Approved Provider #788000
               </div>
 
               {/* Course Code & Level */}
@@ -64,7 +64,7 @@ export default async function CourseDetailPage({
                   {course.code || "EXECUTIVE"}
                 </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  {course.level} Level · 20 CPD Credits
+                  {course.level} Level · 20 Learning Hours
                 </span>
               </div>
 
@@ -98,16 +98,16 @@ export default async function CourseDetailPage({
               </div>
 
               {/* Dual Hero CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href={`/checkout?type=course&course=${course.slug}`}
-                  className="btn-gold px-8 py-3.5 text-sm font-bold shadow-lg shadow-gold/20"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-[#D4AF57] px-8 py-3.5 text-sm font-semibold text-[#071B33] shadow-lg transition-all duration-200 hover:bg-[#E8C980] hover:text-[#071B33] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C980] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] sm:w-auto"
                 >
                   Enrol Now
                 </Link>
                 <Link
-                  href={`/contact?subject=${advisorSubject}&enquiry=advisor`}
-                  className="btn-outline border-white/30 text-white hover:border-gold hover:text-gold px-6 py-3.5 text-sm font-semibold backdrop-blur-sm"
+                  href={`/contact?subject=${advisorSubject}&enquiry=advisor&programme=${encodeURIComponent(course.title)}`}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg border-[1.5px] border-white bg-transparent px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#071B33] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#071B33] sm:w-auto"
                 >
                   Speak to a Programme Advisor
                 </Link>
@@ -118,22 +118,23 @@ export default async function CourseDetailPage({
             <div className="hidden lg:block">
               <div className="rounded-2xl border border-gold/30 bg-white/5 p-6 backdrop-blur-md shadow-2xl">
                 <div className="overflow-hidden rounded-xl border border-white/10">
-                  <img
+                  <Image
                     src={course.image || "/co-generic.png"}
                     alt={course.title}
                     width={600}
                     height={340}
+                    unoptimized={Boolean(course.image?.startsWith("http"))}
                     className="w-full h-48 object-cover"
                   />
                 </div>
                 <div className="mt-5 space-y-2.5 text-xs text-slate-300">
                   <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span className="text-slate-400">Awarding Body</span>
-                    <span className="font-semibold text-white">The CPD Group (#788000)</span>
+                    <span className="text-slate-400">Issuing Body</span>
+                    <span className="font-semibold text-white">GIRSD (Provider #788000)</span>
                   </div>
                   <div className="flex justify-between border-b border-white/10 pb-2">
-                    <span className="text-slate-400">CPD Hours</span>
-                    <span className="font-semibold text-gold">20 Verifiable Credits</span>
+                    <span className="text-slate-400">Learning Hours</span>
+                    <span className="font-semibold text-gold">20 Guided Learning Hours</span>
                   </div>
                   <div className="flex justify-between border-b border-white/10 pb-2">
                     <span className="text-slate-400">Assessment</span>
@@ -268,7 +269,7 @@ export default async function CourseDetailPage({
               </div>
 
               <p className="mt-3 text-sm text-slate-600">
-                Engineered across 20 CPD-accredited hours of rigorous instruction, interactive case studies, and hands-on laboratory application:
+                Engineered across 20 structured hours of rigorous instruction, interactive case studies, and hands-on laboratory application:
               </p>
 
               <div className="mt-6 space-y-4">
@@ -434,11 +435,11 @@ export default async function CourseDetailPage({
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 text-xs text-slate-300">
                   <div className="flex items-center gap-2">
                     <span className="text-gold font-bold">✓</span>
-                    <span>Verifiable on <strong>globalrsd.co.uk/verify</strong> &amp; The CPD Register</span>
+                    <span>Verifiable on <strong>globalrsd.co.uk/verify</strong></span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-gold font-bold">✓</span>
-                    <span>Includes 20 Verifiable UK CPD Credits</span>
+                    <span>Includes 20 Guided Learning Hours (accreditation in progress)</span>
                   </div>
                 </div>
               </div>
@@ -486,19 +487,19 @@ export default async function CourseDetailPage({
                   Advance Your Career with {course.code}
                 </h3>
                 <p className="mt-1 text-xs text-slate-300 max-w-lg">
-                  20 CPD Credits · 70% Rigour Pass Mark · 1-on-1 Faculty Mentorship. Enrol today or consult with our advisory team.
+                  20 Learning Hours · 70% Rigour Pass Mark · 1-on-1 Faculty Mentorship. Enrol today or consult with our advisory team.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href={`/checkout?type=course&course=${course.slug}`}
-                  className="btn-gold px-6 py-3 text-xs font-bold shadow-md"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#D4AF57] px-6 py-3 text-xs font-semibold text-[#071B33] shadow-md transition-all duration-200 hover:bg-[#E8C980] hover:text-[#071B33]"
                 >
                   Enrol Now
                 </Link>
                 <Link
-                  href={`/contact?subject=${advisorSubject}&enquiry=advisor`}
-                  className="btn-outline border-white/30 text-white hover:border-gold hover:text-gold px-5 py-3 text-xs font-semibold"
+                  href={`/contact?subject=${advisorSubject}&enquiry=advisor&programme=${encodeURIComponent(course.title)}`}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-lg border-[1.5px] border-white bg-transparent px-5 py-3 text-xs font-semibold text-white transition-all duration-200 hover:bg-white hover:text-[#071B33]"
                 >
                   Speak to a Programme Advisor
                 </Link>
@@ -522,7 +523,7 @@ export default async function CourseDetailPage({
       <footer className="border-t border-slate-200 bg-slate-50 py-8 text-center">
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-xs font-bold uppercase tracking-widest text-navy">
-            CPD Accredited | Provider No. 788000
+            Executive Education | Provider No. 788000
           </p>
           <p className="mt-1 text-xs text-slate-500">
             Official certification delivered by Global Institute of Research &amp; Skills Development in accordance with UK Continuing Professional Development standards.

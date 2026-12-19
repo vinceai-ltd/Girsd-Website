@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       filename: file.name,
       size: file.size,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Upload error:", err);
     return NextResponse.json({ error: "Failed to upload file. Please try again." }, { status: 500 });
   }

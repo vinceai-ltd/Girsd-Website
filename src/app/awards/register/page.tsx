@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, Suspense, ChangeEvent, FormEvent } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import Link from "next/link";
+import { useState, useEffect, useCallback, Suspense, ChangeEvent, FormEvent } from "react";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { awards } from "@/lib/data/awards";
@@ -17,7 +17,6 @@ interface GuestItem {
 
 function RegisterForm() {
   const searchParams = useSearchParams();
-  const router = useRouter();
 
   const refParam = searchParams.get("ref") || "";
   const [categories, setCategories] = useState(allCategories);
@@ -105,30 +104,7 @@ function RegisterForm() {
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
 
-  // Automatic verification when ref is provided in query
-  useEffect(() => {
-    if (refParam) {
-      setNominationRef(refParam);
-      verifyReferenceCode(refParam);
-    }
-  }, [refParam]);
-
-  // Adjust guest inputs dynamically
-  useEffect(() => {
-    setGuests((prev) => {
-      const next = [...prev];
-      if (accompanyingCount > next.length) {
-        for (let i = next.length; i < accompanyingCount; i++) {
-          next.push({ name: "", relationship: "" });
-        }
-      } else if (accompanyingCount < next.length) {
-        return next.slice(0, accompanyingCount);
-      }
-      return next;
-    });
-  }, [accompanyingCount]);
-
-  async function verifyReferenceCode(codeToVerify: string) {
+  const verifyReferenceCode = useCallback(async (codeToVerify: string) => {
     if (!codeToVerify.trim()) return;
     setVerifying(true);
     setVerifyError("");
@@ -145,17 +121,17 @@ function RegisterForm() {
         if (data.nomination.category) {
           setAwardCategory(data.nomination.category);
         }
-        if (data.nomination.nominee_name && !fullNameEngraving) {
-          setFullNameEngraving(data.nomination.nominee_name);
+        if (data.nomination.nominee_name) {
+          setFullNameEngraving((prev) => prev || data.nomination.nominee_name);
         }
-        if (data.nomination.nominee_email && !email) {
-          setEmail(data.nomination.nominee_email);
+        if (data.nomination.nominee_email) {
+          setEmail((prev) => prev || data.nomination.nominee_email);
         }
-        if (data.nomination.affiliation && !organization) {
-          setOrganization(data.nomination.affiliation);
+        if (data.nomination.affiliation) {
+          setOrganization((prev) => prev || data.nomination.affiliation);
         }
-        if (data.nomination.country && !country) {
-          setCountry(data.nomination.country);
+        if (data.nomination.country) {
+          setCountry((prev) => prev || data.nomination.country);
         }
       } else {
         setIsVerified(false);
@@ -163,11 +139,34 @@ function RegisterForm() {
       }
     } catch {
       setIsVerified(false);
-      setVerifyError("Could not verify the nomination. Try again or contact the Awards Committee.");
+      setVerifyError("Could not connect to verification service. Please try again.");
     } finally {
       setVerifying(false);
     }
-  }
+  }, []);
+
+  // Automatic verification when ref is provided in query
+  useEffect(() => {
+    if (refParam) {
+      setNominationRef(refParam);
+      void verifyReferenceCode(refParam);
+    }
+  }, [refParam, verifyReferenceCode]);
+
+  // Adjust guest inputs dynamically
+  useEffect(() => {
+    setGuests((prev) => {
+      const next = [...prev];
+      if (accompanyingCount > next.length) {
+        for (let i = next.length; i < accompanyingCount; i++) {
+          next.push({ name: "", relationship: "" });
+        }
+      } else if (accompanyingCount < next.length) {
+        return next.slice(0, accompanyingCount);
+      }
+      return next;
+    });
+  }, [accompanyingCount]);
 
   // Handle headshot file change & auto upload
   async function handleHeadshotChange(e: ChangeEvent<HTMLInputElement>) {
@@ -413,9 +412,9 @@ function RegisterForm() {
 
       // Redirect immediately to Stripe Checkout URL
       window.location.href = checkoutData.url;
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Submission failed:", err);
-      setFormError(err.message || "An error occurred during submission. Please check your connection and try again.");
+      setFormError(err instanceof Error ? err.message : "An error occurred during submission. Please check your connection and try again.");
       setSubmitting(false);
     }
   }
@@ -679,7 +678,7 @@ function RegisterForm() {
             <div className="mt-2 flex items-center gap-5">
               {headshotPreview ? (
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-gold shadow-sm">
-                  <img src={headshotPreview} alt="Headshot preview" className="h-full w-full object-cover" />
+                  <Image src={headshotPreview} alt="Headshot preview" fill unoptimized className="object-cover" />
                 </div>
               ) : (
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-slate-300 bg-slate-50 text-slate-400">
@@ -717,7 +716,7 @@ function RegisterForm() {
             <div className="mt-2 flex items-center gap-5">
               {logoPreview ? (
                 <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded border border-slate-200 bg-white p-1">
-                  <img src={logoPreview} alt="Logo preview" className="h-full w-full object-contain" />
+                  <Image src={logoPreview} alt="Logo preview" fill unoptimized className="object-contain" />
                 </div>
               ) : null}
               <div className="flex-1">
@@ -797,23 +796,25 @@ function RegisterForm() {
               Attendance Mode <span className="text-gold">*</span>
             </label>
             <div className="grid gap-3 sm:grid-cols-3">
-              {[
-                {
-                  id: "in_person",
-                  label: "In-Person Attendance",
-                  desc: "Awards Ceremony & Gala Presentation",
-                },
-                {
-                  id: "virtual",
-                  label: "Virtual Attendance",
-                  desc: "Live stream and digital recognition. Physical items are optional and quoted separately.",
-                },
-                {
-                  id: "proxy",
-                  label: "Proxy / Representative",
-                  desc: "Colleague Attending on Your Behalf",
-                },
-              ].map((opt) => (
+              {(
+                [
+                  {
+                    id: "in_person",
+                    label: "In-Person Attendance",
+                    desc: "Awards Ceremony & Gala Presentation",
+                  },
+                  {
+                    id: "virtual",
+                    label: "Virtual Attendance",
+                    desc: "Live stream and digital recognition. Physical items are optional and quoted separately.",
+                  },
+                  {
+                    id: "proxy",
+                    label: "Proxy / Representative",
+                    desc: "Colleague Attending on Your Behalf",
+                  },
+                ] as const
+              ).map((opt) => (
                 <label
                   key={opt.id}
                   className={`flex cursor-pointer flex-col justify-between rounded-lg border p-4 transition-all ${
@@ -828,7 +829,7 @@ function RegisterForm() {
                       name="attendance_mode"
                       value={opt.id}
                       checked={attendanceMode === opt.id}
-                      onChange={() => setAttendanceMode(opt.id as any)}
+                      onChange={() => setAttendanceMode(opt.id)}
                       className="text-gold focus:ring-gold"
                     />
                     <span className="text-sm font-bold text-navy">{opt.label}</span>
@@ -1297,7 +1298,7 @@ function RegisterForm() {
               <svg className="h-4 w-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
               </svg>
-              Encrypted 256-bit SSL Checkout via Stripe · UK Registered Provider #788000
+              Payments are securely processed by Stripe · UK Registered Provider #788000
             </p>
           </div>
         </div>

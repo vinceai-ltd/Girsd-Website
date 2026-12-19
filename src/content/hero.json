@@ -27,13 +27,13 @@
     "title": "Executive Education",
     "href": "/courses",
     "cta": "Browse executive portfolio",
-    "eyebrow": "CPD Accredited | Provider No. 788000",
+    "eyebrow": "CPD Approved Provider #788000",
     "headline": "Strategic Leadership & Risk Governance.",
-    "highlight": "CPD-Accredited Executive Certificates",
-    "description": "Rigorous 20-CPD-credit executive certificates in Business Analysis (CIBA), AI Governance (CAIG), Cybersecurity Risk (CCRM), Strategic Leadership (CSL), and ESG (CESG).",
+    "highlight": "Professional Executive Certificates",
+    "description": "Executive certificates in Business Analysis (CIBA), AI Governance (CAIG), Cybersecurity Risk (CCRM), Strategic Leadership (CSL), and ESG (CESG).",
     "primaryCta": {
       "label": "Explore Executive Portfolio",
-      "href": "/courses"
+      "href": "/courses#portfolio"
     },
     "secondaryCta": {
       "label": "Speak to a Programme Advisor",
@@ -51,7 +51,7 @@
     "cta": "Explore the awards",
     "eyebrow": "Global Recognition · Academic & Industry Honours",
     "headline": "Celebrating Excellence.",
-    "highlight": "GIRSD Annual Awards 2026",
+    "highlight": "GIRSD Global Awards",
     "description": "Recognising outstanding individuals and institutions across academia and industry. Nominations are open online at zero cost and assessed by an independent academic panel.",
     "primaryCta": {
       "label": "Submit a Nomination",
@@ -74,7 +74,7 @@
     "eyebrow": "Worldwide Scholar Network · 50+ Nations",
     "headline": "Uniting Global Scholars.",
     "highlight": "GIRSD Membership Community",
-    "description": "Join a thriving global community with 10% discounts on conferences and 5% on courses, post-nominal credentials (FGIRSD / MGIRSD), and direct research mentorship opportunities.",
+    "description": "Join a thriving global community with 10% discounts on conferences and 20% on courses (Academic & Industry tiers), post-nominal credentials (FGIRSD / MGIRSD), and direct research mentorship opportunities.",
     "primaryCta": {
       "label": "Become a Member",
       "href": "/membership"
@@ -128,7 +128,7 @@
       "href": "/internship"
     },
     "cardType": "partnership",
-    "image": "/about-feature.jpg",
+    "image": "/hero.jpg",
     "icon": "M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"
   }
 ]

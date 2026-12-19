@@ -162,8 +162,8 @@ export default function AdminVerificationQueue() {
       setActionReason("");
       setActionNotes("");
       showToast(`Decision recorded: ${selectedApp.id} → ${updatedStatus}${data.warning ? ` — ${data.warning}` : ""}`);
-    } catch (err: any) {
-      alert("Failed to submit decision: " + (err.message || String(err)));
+    } catch (err: unknown) {
+      alert("Failed to submit decision: " + (err instanceof Error ? err.message : String(err)));
     } finally {
       setProcessing(false);
     }

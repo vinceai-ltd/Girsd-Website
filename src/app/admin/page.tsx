@@ -15,7 +15,7 @@ import { openings as defaultCareers, type JobOpening } from "@/lib/data/careers"
 import { membershipTiers as defaultMembershipTiers, type MembershipTier } from "@/lib/data/memberships";
 import AdminVerificationQueue from "@/components/AdminVerificationQueue";
 import DatabaseManager from "./DatabaseManager";
-import PromotionManager from "./PromotionManager";
+import PromotionManager, { type Promotion } from "./PromotionManager";
 import AdminUsersManager from "./AdminUsersManager";
 import CareersManager from "./CareersManager";
 import MembershipTiersManager from "./MembershipTiersManager";
@@ -41,30 +41,94 @@ function dateTimeLocalValue(value: unknown): string {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
 
+type AdminRecord = Record<string, unknown>;
+
+type AdminCta = { label?: string; href?: string };
+type AdminAwardEntry = { id: string; type: string; name: string; track: string; description: string };
+
+type AdminEditItem = {
+  id?: string;
+  slug?: string;
+  title?: string;
+  name?: string;
+  tabTitle?: string;
+  image?: string;
+  eyebrow?: string;
+  headline?: string;
+  highlight?: string;
+  description?: string;
+  cardType?: string;
+  acronym?: string;
+  category?: string;
+  city?: string;
+  venue?: string;
+  date?: string;
+  endDate?: string;
+  earlyBirdEnds?: string;
+  normalEnds?: string;
+  summary?: string;
+  level?: string;
+  duration?: string;
+  price?: number;
+  cta?: string;
+  href?: string;
+  icon?: string;
+  primaryCta?: AdminCta;
+  secondaryCta?: AdminCta;
+  themes?: string[];
+  tickets?: EventEditorTicket[];
+  agenda?: EventEditorAgendaDay[];
+  speakers?: EventEditorSpeaker[];
+  type?: string;
+  track?: string;
+  awards?: AdminAwardEntry[];
+  author?: string;
+  excerpt?: string;
+  body?: string[];
+  syllabus?: Array<{ module: string; subtitle?: string; topics: string[] }>;
+  registrationDeadlines?: {
+    earlyBirdEnds?: string;
+    normalEnds?: string;
+    lateFee?: boolean;
+    earlyBirdDiscount?: number;
+    lateFeeSurcharge?: number;
+  };
+  outcomes?: string[];
+  format?: string;
+  instructor?: string;
+  accredited?: boolean;
+  cpdHours?: number;
+  [key: string]: unknown;
+};
+
+type AdminSiteData = Omit<typeof siteJson, "address"> & {
+  favicon?: string;
+  address?: string | { line1?: string; city?: string; postcode?: string; country?: string };
+};
+
 export default function AdminPage() {
   // Active Tab
   const [activeTab, setActiveTab] = useState<TabKey>("database");
 
   // State data for all collections
-  const [siteData, setSiteData] = useState<any>(siteJson);
-  const [heroData, setHeroData] = useState<any[]>(heroJson);
-  const [eventsData, setEventsData] = useState<any[]>(eventsJson);
-  const [coursesData, setCoursesData] = useState<any[]>(coursesJson);
-  const [awardsData, setAwardsData] = useState<any[]>(awardsJson);
-  const [newsData, setNewsData] = useState<any[]>(newsJson);
-  const [pagesData, setPagesData] = useState<any>(pagesJson);
-  const [promotionsData, setPromotionsData] = useState<any[]>(promotionsJson);
+  const [siteData, setSiteData] = useState<AdminSiteData>(siteJson as AdminSiteData);
+  const [heroData, setHeroData] = useState<AdminEditItem[]>(heroJson as unknown as AdminEditItem[]);
+  const [eventsData, setEventsData] = useState<AdminEditItem[]>(eventsJson as unknown as AdminEditItem[]);
+  const [coursesData, setCoursesData] = useState<AdminEditItem[]>(coursesJson as unknown as AdminEditItem[]);
+  const [awardsData, setAwardsData] = useState<AdminEditItem[]>(awardsJson as unknown as AdminEditItem[]);
+  const [newsData, setNewsData] = useState<AdminEditItem[]>(newsJson as unknown as AdminEditItem[]);
+  const [pagesData, setPagesData] = useState<typeof pagesJson>(pagesJson);
+  const [promotionsData, setPromotionsData] = useState<Promotion[]>(promotionsJson as Promotion[]);
   const [careersData, setCareersData] = useState<JobOpening[]>(defaultCareers);
   const [membershipTiersData, setMembershipTiersData] = useState<MembershipTier[]>(defaultMembershipTiers);
 
   // Media Library
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
   const [mediaLoading, setMediaLoading] = useState(false);
-  const [mediaPickerTarget, setMediaPickerTarget] = useState<((path: string) => void) | null>(null);
 
   // Editor modal state
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const [editItem, setEditItem] = useState<any>(null);
+  const [editItem, setEditItem] = useState<AdminEditItem | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Status and publish states
@@ -193,7 +257,7 @@ export default function AdminPage() {
   }
 
   // Generic Save Handler for any collection
-  async function saveCollection(collection: string, dataToSave: any): Promise<boolean> {
+  async function saveCollection(collection: string, dataToSave: AdminRecord | unknown[]): Promise<boolean> {
     setSaving(true);
     setStatus(null);
     try {
@@ -210,8 +274,8 @@ export default function AdminPage() {
         setStatus({ kind: "err", msg: d.error || "Save failed." });
         return false;
       }
-    } catch (e: any) {
-      setStatus({ kind: "err", msg: "Network error: " + e.message });
+    } catch (e: unknown) {
+      setStatus({ kind: "err", msg: "Network error: " + (e instanceof Error ? e.message : String(e)) });
       return false;
     } finally {
       setSaving(false);
@@ -239,8 +303,8 @@ export default function AdminPage() {
       setStatus(saves.every(Boolean)
         ? { kind: "ok", msg: "All content collections saved to Supabase." }
         : { kind: "err", msg: "Some content collections were not saved. Review the error above and retry." });
-    } catch (e: any) {
-      setStatus({ kind: "err", msg: "Error publishing all: " + e.message });
+    } catch (e: unknown) {
+      setStatus({ kind: "err", msg: "Error publishing all: " + (e instanceof Error ? e.message : String(e)) });
     }
     setPublishing(false);
   }
@@ -263,8 +327,8 @@ export default function AdminPage() {
       } else {
         setStatus({ kind: "err", msg: d.error || "Upload failed." });
       }
-    } catch (e: any) {
-      setStatus({ kind: "err", msg: "Upload error: " + e.message });
+    } catch (e: unknown) {
+      setStatus({ kind: "err", msg: "Upload error: " + (e instanceof Error ? e.message : String(e)) });
     }
     setUploading(false);
   }
@@ -285,8 +349,8 @@ export default function AdminPage() {
       } else {
         setStatus({ kind: "err", msg: d.error || "Delete failed." });
       }
-    } catch (e: any) {
-      setStatus({ kind: "err", msg: "Error deleting file: " + e.message });
+    } catch (e: unknown) {
+      setStatus({ kind: "err", msg: "Error deleting file: " + (e instanceof Error ? e.message : String(e)) });
     }
   }
 
@@ -481,7 +545,7 @@ export default function AdminPage() {
                   <div>
                     <span className="text-xs font-semibold text-slate-300">Header Logo (Light Navbar)</span>
                     <div className="mt-3 flex h-24 items-center justify-center rounded bg-white p-3">
-                      <img src={siteData.logoHeader} alt="Header Logo" className="max-h-16 max-w-full object-contain" />
+                      <Image src={siteData.logoHeader} alt="Header Logo" width={160} height={64} unoptimized className="max-h-16 w-auto object-contain" />
                     </div>
                     <p className="mt-2 text-[11px] text-slate-400 font-mono truncate">{siteData.logoHeader}</p>
                   </div>
@@ -506,7 +570,7 @@ export default function AdminPage() {
                   <div>
                     <span className="text-xs font-semibold text-slate-300">White Logo (Dark Footer/Hero)</span>
                     <div className="mt-3 flex h-24 items-center justify-center rounded bg-navy-dark p-3 border border-white/10">
-                      <img src={siteData.logoWhite} alt="White Logo" className="max-h-16 max-w-full object-contain" />
+                      <Image src={siteData.logoWhite} alt="White Logo" width={160} height={64} unoptimized className="max-h-16 w-auto object-contain" />
                     </div>
                     <p className="mt-2 text-[11px] text-slate-400 font-mono truncate">{siteData.logoWhite}</p>
                   </div>
@@ -531,7 +595,7 @@ export default function AdminPage() {
                   <div>
                     <span className="text-xs font-semibold text-slate-300">Browser Tab Favicon</span>
                     <div className="mt-3 flex h-24 items-center justify-center rounded bg-slate-800 p-3">
-                      <img src={siteData.favicon || "/favicon.ico"} alt="Favicon" className="h-10 w-10 object-contain" />
+                      <Image src={siteData.favicon || "/favicon.ico"} alt="Favicon" width={40} height={40} unoptimized className="h-10 w-10 object-contain" />
                     </div>
                     <p className="mt-2 text-[11px] text-slate-400 font-mono truncate">{siteData.favicon || "/favicon.ico"}</p>
                   </div>
@@ -739,7 +803,7 @@ export default function AdminPage() {
                 >
                   {/* Slide background thumbnail */}
                   <div className="relative h-40 w-full overflow-hidden rounded-lg bg-slate-950">
-                    <img src={slide.image} alt={slide.title} className="h-full w-full object-cover" />
+                    <Image src={slide.image || "/hero-1.jpg"} alt={slide.tabTitle || "Slide"} fill unoptimized className="object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 text-white">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-gold">{slide.eyebrow}</span>
@@ -796,7 +860,7 @@ export default function AdminPage() {
                     <div>
                       <label className="text-xs font-semibold text-slate-300">Background Photograph</label>
                       <div className="mt-2 flex items-center gap-4">
-                        <img src={editItem.image} alt="Preview" className="h-16 w-24 rounded object-cover border border-white/20" />
+                        <Image src={editItem.image || "/hero-1.jpg"} alt="Preview" width={96} height={64} unoptimized className="h-16 w-24 rounded object-cover border border-white/20" />
                         <div className="flex-1 flex gap-2">
                           <input
                             type="text"
@@ -942,7 +1006,7 @@ export default function AdminPage() {
                         onChange={(e) => setEditItem({ ...editItem, cardType: e.target.value })}
                       >
                         <option value="conference">Conference (Countdown + Crest)</option>
-                        <option value="course">Online Courses (CPD Accredited)</option>
+                        <option value="course">Online Courses (Executive Education)</option>
                         <option value="award">Global Awards (Trophy & Honours)</option>
                         <option value="membership">Membership (10% Discount & Network)</option>
                         <option value="workshop">Workshops (Masterclasses)</option>
@@ -1059,7 +1123,7 @@ export default function AdminPage() {
                     className="group relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-4 shadow-lg flex flex-col justify-between"
                   >
                     <div className="relative h-36 w-full overflow-hidden rounded-lg bg-slate-950">
-                      <img src={ev.image || "/ev-icmdr-2026.jpg"} alt={ev.title} className="h-full w-full object-cover" />
+                      <Image src={ev.image || "/ev-icmdr-2026.jpg"} alt={ev.title || "Event"} fill unoptimized className="object-cover" />
                       <span className="absolute top-2 right-2 rounded bg-navy/80 px-2 py-0.5 text-[10px] font-bold text-gold border border-gold/30">
                         {ev.acronym}
                       </span>
@@ -1068,7 +1132,7 @@ export default function AdminPage() {
                     <div className="mt-3 flex-1">
                       <span className="text-[10px] uppercase font-semibold text-gold-light">{ev.category}</span>
                       <h4 className="font-display text-sm font-bold text-white line-clamp-1">{ev.title}</h4>
-                      <p className="mt-1 text-xs text-slate-300">{ev.city} · {new Date(ev.date).toLocaleDateString()}</p>
+                      <p className="mt-1 text-xs text-slate-300">{ev.city} · {new Date(ev.date || "").toLocaleDateString()}</p>
                       <p className="mt-2 text-xs text-slate-400 line-clamp-2">{ev.summary}</p>
                     </div>
 
@@ -1111,7 +1175,7 @@ export default function AdminPage() {
                     <div>
                       <label className="text-xs font-semibold text-slate-300">Cover Picture</label>
                       <div className="mt-2 flex items-center gap-4">
-                        <img src={editItem.image || "/ev-icmdr-2026.jpg"} alt="Preview" className="h-16 w-24 rounded object-cover border border-white/20" />
+                        <Image src={editItem.image || "/ev-icmdr-2026.jpg"} alt="Preview" width={96} height={64} unoptimized className="h-16 w-24 rounded object-cover border border-white/20" />
                         <div className="flex-1 flex gap-2">
                           <input
                             type="text"
@@ -1287,7 +1351,7 @@ export default function AdminPage() {
                                 value={ticket.id || ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                  tickets: editItem.tickets?.map((row: EventEditorTicket, index: number) =>
                                     index === ticketIndex ? { ...row, id: e.target.value } : row
                                   ),
                                 })}
@@ -1301,7 +1365,7 @@ export default function AdminPage() {
                                 value={ticket.name || ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                  tickets: editItem.tickets?.map((row: EventEditorTicket, index: number) =>
                                     index === ticketIndex ? { ...row, name: e.target.value } : row
                                   ),
                                 })}
@@ -1317,7 +1381,7 @@ export default function AdminPage() {
                                 value={ticket.price ?? ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                  tickets: editItem.tickets?.map((row: EventEditorTicket, index: number) =>
                                     index === ticketIndex ? { ...row, price: Number(e.target.value) } : row
                                   ),
                                 })}
@@ -1325,10 +1389,10 @@ export default function AdminPage() {
                             </label>
                             <button
                               type="button"
-                              disabled={editItem.tickets.length <= 1}
+                              disabled={(editItem.tickets?.length ?? 0) <= 1}
                               onClick={() => setEditItem({
                                 ...editItem,
-                                tickets: editItem.tickets.filter((_: EventEditorTicket, index: number) => index !== ticketIndex),
+                                tickets: editItem.tickets?.filter((_: EventEditorTicket, index: number) => index !== ticketIndex),
                               })}
                               className="self-end rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-300 disabled:opacity-40"
                             >
@@ -1343,7 +1407,7 @@ export default function AdminPage() {
                               value={Array.isArray(ticket.includes) ? ticket.includes.join("\n") : ""}
                               onChange={(e) => setEditItem({
                                 ...editItem,
-                                tickets: editItem.tickets.map((row: EventEditorTicket, index: number) =>
+                                tickets: editItem.tickets?.map((row: EventEditorTicket, index: number) =>
                                   index === ticketIndex
                                     ? { ...row, includes: e.target.value.split("\n").map((line) => line.trim()).filter(Boolean) }
                                     : row
@@ -1391,7 +1455,7 @@ export default function AdminPage() {
                                   required
                                   type="datetime-local"
                                   className="input mt-1 w-full bg-slate-950 border-white/20 text-white"
-                                  value={dateTimeLocalValue(editItem.registrationDeadlines[field])}
+                                  value={dateTimeLocalValue(editItem.registrationDeadlines?.[field])}
                                   onChange={(e) => setEditItem({
                                     ...editItem,
                                     registrationDeadlines: {
@@ -1424,7 +1488,7 @@ export default function AdminPage() {
                             <label className="flex items-center gap-2 self-end pb-3 text-xs font-semibold text-slate-300">
                               <input
                                 type="checkbox"
-                                checked={Boolean(editItem.registrationDeadlines.lateFee)}
+                                checked={Boolean(editItem.registrationDeadlines?.lateFee)}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
                                   registrationDeadlines: { ...editItem.registrationDeadlines, lateFee: e.target.checked },
@@ -1438,7 +1502,7 @@ export default function AdminPage() {
                                 min="0"
                                 max="100"
                                 type="number"
-                                disabled={!editItem.registrationDeadlines.lateFee}
+                                disabled={!editItem.registrationDeadlines?.lateFee}
                                 className="input mt-1 w-full bg-slate-950 border-white/20 text-white disabled:opacity-50"
                                 value={Math.round((editItem.registrationDeadlines.lateFeeSurcharge ?? 0.15) * 100)}
                                 onChange={(e) => setEditItem({
@@ -1481,7 +1545,7 @@ export default function AdminPage() {
                               value={day.day || ""}
                               onChange={(e) => setEditItem({
                                 ...editItem,
-                                agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                agenda: editItem.agenda?.map((row: EventEditorAgendaDay, index: number) =>
                                   index === dayIndex ? { ...row, day: e.target.value } : row
                                 ),
                               })}
@@ -1490,7 +1554,7 @@ export default function AdminPage() {
                               type="button"
                               onClick={() => setEditItem({
                                 ...editItem,
-                                agenda: editItem.agenda.filter((_: EventEditorAgendaDay, index: number) => index !== dayIndex),
+                                agenda: editItem.agenda?.filter((_: EventEditorAgendaDay, index: number) => index !== dayIndex),
                               })}
                               className="rounded border border-rose-400/30 px-3 text-xs text-rose-300"
                             >
@@ -1506,7 +1570,7 @@ export default function AdminPage() {
                                 value={agendaItem.time || ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                  agenda: editItem.agenda?.map((row: EventEditorAgendaDay, index: number) =>
                                     index === dayIndex
                                       ? { ...row, items: row.items.map((entry: EventEditorAgendaItem, entryIndex: number) => entryIndex === itemIndex ? { ...entry, time: e.target.value } : entry) }
                                       : row
@@ -1520,7 +1584,7 @@ export default function AdminPage() {
                                 value={agendaItem.title || ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                  agenda: editItem.agenda?.map((row: EventEditorAgendaDay, index: number) =>
                                     index === dayIndex
                                       ? { ...row, items: row.items.map((entry: EventEditorAgendaItem, entryIndex: number) => entryIndex === itemIndex ? { ...entry, title: e.target.value } : entry) }
                                       : row
@@ -1534,7 +1598,7 @@ export default function AdminPage() {
                                 value={agendaItem.speaker || ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                  agenda: editItem.agenda?.map((row: EventEditorAgendaDay, index: number) =>
                                     index === dayIndex
                                       ? { ...row, items: row.items.map((entry: EventEditorAgendaItem, entryIndex: number) => entryIndex === itemIndex ? { ...entry, speaker: e.target.value } : entry) }
                                       : row
@@ -1546,7 +1610,7 @@ export default function AdminPage() {
                                 aria-label="Remove agenda item"
                                 onClick={() => setEditItem({
                                   ...editItem,
-                                  agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                                  agenda: editItem.agenda?.map((row: EventEditorAgendaDay, index: number) =>
                                     index === dayIndex ? { ...row, items: row.items.filter((_: EventEditorAgendaItem, entryIndex: number) => entryIndex !== itemIndex) } : row
                                   ),
                                 })}
@@ -1560,7 +1624,7 @@ export default function AdminPage() {
                             type="button"
                             onClick={() => setEditItem({
                               ...editItem,
-                              agenda: editItem.agenda.map((row: EventEditorAgendaDay, index: number) =>
+                              agenda: editItem.agenda?.map((row: EventEditorAgendaDay, index: number) =>
                                 index === dayIndex ? { ...row, items: [...(row.items ?? []), { time: "09:00", title: "" }] } : row
                               ),
                             })}
@@ -1604,7 +1668,7 @@ export default function AdminPage() {
                                 value={speaker[field] || ""}
                                 onChange={(e) => setEditItem({
                                   ...editItem,
-                                  speakers: editItem.speakers.map((row: EventEditorSpeaker, index: number) =>
+                                  speakers: editItem.speakers?.map((row: EventEditorSpeaker, index: number) =>
                                     index === speakerIndex ? { ...row, [field]: e.target.value } : row
                                   ),
                                 })}
@@ -1619,7 +1683,7 @@ export default function AdminPage() {
                               value={speaker.bio || ""}
                               onChange={(e) => setEditItem({
                                 ...editItem,
-                                speakers: editItem.speakers.map((row: EventEditorSpeaker, index: number) =>
+                                speakers: editItem.speakers?.map((row: EventEditorSpeaker, index: number) =>
                                   index === speakerIndex ? { ...row, bio: e.target.value } : row
                                 ),
                               })}
@@ -1629,7 +1693,7 @@ export default function AdminPage() {
                             type="button"
                             onClick={() => setEditItem({
                               ...editItem,
-                              speakers: editItem.speakers.filter((_: EventEditorSpeaker, index: number) => index !== speakerIndex),
+                              speakers: editItem.speakers?.filter((_: EventEditorSpeaker, index: number) => index !== speakerIndex),
                             })}
                             className="justify-self-start rounded border border-rose-400/30 px-3 py-2 text-xs text-rose-300"
                           >
@@ -1660,13 +1724,13 @@ export default function AdminPage() {
                         ) || new Set(tierIds).size !== tierIds.length;
                         const deadlines = editItem.registrationDeadlines;
                         const invalidDeadlines = deadlines && (
-                          !Number.isFinite(Date.parse(deadlines.earlyBirdEnds)) ||
-                          !Number.isFinite(Date.parse(deadlines.normalEnds)) ||
-                          Date.parse(deadlines.earlyBirdEnds) > Date.parse(deadlines.normalEnds) ||
-                          deadlines.earlyBirdDiscount < 0 ||
-                          deadlines.earlyBirdDiscount >= 1 ||
-                          deadlines.lateFeeSurcharge < 0 ||
-                          deadlines.lateFeeSurcharge > 1
+                          !Number.isFinite(Date.parse(deadlines.earlyBirdEnds ?? "")) ||
+                          !Number.isFinite(Date.parse(deadlines.normalEnds ?? "")) ||
+                          Date.parse(deadlines.earlyBirdEnds ?? "") > Date.parse(deadlines.normalEnds ?? "") ||
+                          (deadlines.earlyBirdDiscount ?? 0) < 0 ||
+                          (deadlines.earlyBirdDiscount ?? 0) >= 1 ||
+                          (deadlines.lateFeeSurcharge ?? 0) < 0 ||
+                          (deadlines.lateFeeSurcharge ?? 0) > 1
                         );
                         if (!String(editItem.title ?? "").trim() || invalidTiers || invalidDeadlines) {
                           setStatus({
@@ -1746,7 +1810,7 @@ export default function AdminPage() {
                   className="group relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-4 shadow-lg flex flex-col justify-between"
                 >
                   <div className="relative h-36 w-full overflow-hidden rounded-lg bg-slate-950">
-                    <img src={course.image || "/co-generic.jpg"} alt={course.title} className="h-full w-full object-cover" />
+                    <Image src={course.image || "/co-generic.jpg"} alt={course.title || "Course"} fill unoptimized className="object-cover" />
                     <span className="absolute top-2 right-2 rounded bg-navy/80 px-2 py-0.5 text-[10px] font-bold text-gold border border-gold/30">
                       £{course.price}
                     </span>
@@ -1797,7 +1861,7 @@ export default function AdminPage() {
                     <div>
                       <label className="text-xs font-semibold text-slate-300">Cover Picture</label>
                       <div className="mt-2 flex items-center gap-4">
-                        <img src={editItem.image || "/co-generic.jpg"} alt="Preview" className="h-16 w-24 rounded object-cover border border-white/20" />
+                        <Image src={editItem.image || "/co-generic.jpg"} alt="Preview" width={96} height={64} unoptimized className="h-16 w-24 rounded object-cover border border-white/20" />
                         <div className="flex-1 flex gap-2">
                           <input
                             type="text"
@@ -2419,7 +2483,7 @@ export default function AdminPage() {
               <div className="py-12 text-center text-slate-400">Loading media library...</div>
             ) : mediaList.length === 0 ? (
               <div className="rounded-xl border border-white/10 bg-white/5 py-16 text-center text-slate-400">
-                No uploaded pictures found in /public/uploads/. Click "Upload New Picture" above to add some!
+                No uploaded pictures found in /public/uploads/. Click &ldquo;Upload New Picture&rdquo; above to add some!
               </div>
             ) : (
               <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -2429,7 +2493,7 @@ export default function AdminPage() {
                     className="group relative overflow-hidden rounded-xl border border-white/10 bg-slate-950 p-2 shadow-md flex flex-col justify-between"
                   >
                     <div className="relative h-28 w-full overflow-hidden rounded-lg bg-slate-900">
-                      <img src={m.path} alt={m.name} className="h-full w-full object-cover" />
+                      <Image src={m.path} alt={m.name} fill unoptimized className="object-cover" />
                     </div>
 
                     <div className="mt-2">

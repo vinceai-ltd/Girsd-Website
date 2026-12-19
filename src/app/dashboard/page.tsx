@@ -88,7 +88,6 @@ export default function DashboardPage() {
   const [jobApplications, setJobApplications] = useState<JobApplication[]>([]);
   const [submissionError, setSubmissionError] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [cancelError, setCancelError] = useState("");
   const [toastMessage, setToastMessage] = useState("");
   
   // Profile State
@@ -282,9 +281,8 @@ export default function DashboardPage() {
 
   async function onCancelMembership() {
     if (!window.confirm("Cancel your membership? Your discounts stop immediately and the annual fee is not refunded automatically.")) return;
-    setCancelError("");
     const res = await cancelMembership();
-    if (res.error) setCancelError(res.error);
+    if (res.error) showToast(res.error);
     else showToast("Membership successfully cancelled.");
   }
 
@@ -866,14 +864,16 @@ export default function DashboardPage() {
                 
                 {/* Horizontal Section Tabs */}
                 <div className="flex items-center gap-3 border-b border-slate-200 pb-2 text-xs font-bold">
-                  {[
-                    { id: "profile", label: "Curriculum Vitae" },
-                    { id: "research", label: "Research & Disciplines" },
-                    { id: "statistics", label: "Activity & Stats" },
-                  ].map((sub) => (
+                  {(
+                    [
+                      { id: "profile", label: "Curriculum Vitae" },
+                      { id: "research", label: "Research & Disciplines" },
+                      { id: "statistics", label: "Activity & Stats" },
+                    ] as const
+                  ).map((sub) => (
                     <button
                       key={sub.id}
-                      onClick={() => setProfileSubTab(sub.id as any)}
+                      onClick={() => setProfileSubTab(sub.id)}
                       className={`pb-2 transition ${
                         profileSubTab === sub.id
                           ? "border-b-2 border-navy text-navy"
@@ -1181,7 +1181,7 @@ export default function DashboardPage() {
             {activeTab === "courses" && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="font-display text-xl font-bold text-navy">CPD Certified Training Programmes</h2>
+                  <h2 className="font-display text-xl font-bold text-navy">Executive Training Programmes</h2>
                   <p className="text-xs text-slate-500 mt-0.5">Continuing professional development modules and certification credentials.</p>
                 </div>
 
@@ -1239,7 +1239,7 @@ export default function DashboardPage() {
               <div className="space-y-6">
                 <div>
                   <h2 className="font-display text-xl font-bold text-navy">Institutional Membership</h2>
-                  <p className="text-xs text-slate-500 mt-0.5">Global Institute of Research &amp; Skills Development accreditation credentials.</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Global Innovation for Research and Skills Development (GIRSD) credentials.</p>
                 </div>
 
                 <div className="grid gap-6 md:grid-cols-2">
@@ -1267,7 +1267,7 @@ export default function DashboardPage() {
                         </dl>
 
                         <div className="rounded-xl bg-gold/10 p-3 text-xs text-navy leading-relaxed">
-                          ✨ <strong>Active Member Perk:</strong> 10% discount on conference passes and 5% on certified CPD courses is automatically deducted at checkout.
+                          ✨ <strong>Active Member Perk:</strong> 10% discount on conference passes and 20% on executive courses (Academic &amp; Industry tiers) is automatically deducted at checkout.
                         </div>
 
                         <div className="flex gap-3 pt-2">
@@ -1326,7 +1326,7 @@ export default function DashboardPage() {
                         {m ? "ACTIVE CREDENTIAL" : "LOCKED · AWAITING APPROVAL"}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-lg font-bold">Global Institute of Research &amp; Skills Development</h3>
+                    <h3 className="mt-2 font-display text-lg font-bold">Global Innovation for Research and Skills Development</h3>
                     <p className="text-xs text-slate-400 mt-0.5">London, United Kingdom · CPD Provider #788000</p>
                     
                     <div className="mt-5 rounded-xl bg-white/10 p-4 border border-white/10">

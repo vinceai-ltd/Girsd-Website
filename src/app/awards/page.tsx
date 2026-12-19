@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { awardCategories } from "@/lib/data/awards";
@@ -32,18 +33,18 @@ export default async function AwardsPage() {
 
       {/* Intro + quick actions */}
       <section className="mx-auto max-w-7xl px-4 py-16">
-        <Reveal>
-          <div className="img-zoom mb-12 h-72 rounded-md shadow-card">
-            <img
-              src="/awards.png"
-              alt="Awards ceremony trophies"
-              loading="lazy"
-              width={1200}
-              height={400}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </Reveal>
+        <div className="img-zoom relative mb-12 h-72 overflow-hidden rounded-md shadow-card">
+          <Image
+            src="/awards.png"
+            alt="Awards ceremony trophies"
+            fill
+            priority
+            fetchPriority="high"
+            quality={65}
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 92vw, 1200px"
+            className="object-cover"
+          />
+        </div>
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <h2 className="flourish font-display text-3xl font-bold">About the Awards</h2>
@@ -88,13 +89,11 @@ export default async function AwardsPage() {
               ["Evidence of impact", "Explain the measurable difference made for learners, research, an organisation or the wider community."],
               ["The right category", "Choose the category that most closely matches the nominee's contribution and professional context."],
               ["Complete supporting files", "Include a CV or relevant supporting document, plus public links where they strengthen the nomination."],
-            ].map(([title, body], i) => (
-              <Reveal key={title} delay={i * 80}>
-                <div className="card h-full p-6">
-                  <h3 className="font-display text-lg font-bold">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
-                </div>
-              </Reveal>
+            ].map(([title, body]) => (
+              <div key={title} className="card h-full p-6">
+                <h3 className="font-display text-lg font-bold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -115,15 +114,13 @@ export default async function AwardsPage() {
             <div key={group.category}>
               <h3 className="font-display text-xl font-bold text-navy">{group.category}</h3>
               <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {group.awards.map((award, i) => (
-                  <Reveal key={award.id} delay={(i % 3) * 90}>
-                    <div className="card h-full border-t-4 border-t-gold p-6">
-                      <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">{award.track}</p>
-                      <h4 className="mt-2 font-display text-lg font-bold">{award.name}</h4>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{award.description}</p>
-                      <a href="#nominate" className="mt-4 inline-block text-sm font-semibold text-navy hover:text-gold-dark">Nominate for this category</a>
-                    </div>
-                  </Reveal>
+                {group.awards.map((award) => (
+                  <div key={award.id} className="card h-full border-t-4 border-t-gold p-6">
+                    <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">{award.track}</p>
+                    <h4 className="mt-2 font-display text-lg font-bold">{award.name}</h4>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{award.description}</p>
+                    <a href="#nominate" className="mt-4 inline-block text-sm font-semibold text-navy hover:text-gold-dark">Nominate for this category</a>
+                  </div>
                 ))}
               </div>
             </div>

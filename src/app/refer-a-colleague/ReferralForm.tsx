@@ -41,7 +41,7 @@ export default function ReferralForm() {
   };
 
   const shareText = encodeURIComponent(
-    `I invite you to explore GlobalRSD's CPD-accredited Executive Certificates. Use my referral link for an exclusive £50 fee reduction on enrollment: ${generatedLink}`
+    `I invite you to explore GIRSD's Executive Certificates. Use my referral link for an exclusive £50 fee reduction on enrollment: ${generatedLink}`
   );
 
   return (
@@ -121,7 +121,7 @@ export default function ReferralForm() {
               LinkedIn
             </a>
             <a
-              href={`mailto:?subject=${encodeURIComponent("£50 Executive Programme Invitation — GlobalRSD")}&body=${shareText}`}
+              href={`mailto:?subject=${encodeURIComponent("£50 Executive Programme Invitation — GIRSD")}&body=${shareText}`}
               className="rounded bg-slate-700 hover:bg-slate-600 text-white px-2.5 py-1 text-[11px] font-medium transition"
             >
               Email Invitation

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
 
@@ -28,7 +28,7 @@ function ResetPasswordPageContent() {
         }
         
         // Check if we have a valid recovery session
-        const { data: { session } } = await supabase.auth.getSession();
+        await supabase.auth.getSession();
         
         // For password reset, we expect either:
         // 1. A valid session from the recovery link, or

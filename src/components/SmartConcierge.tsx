@@ -37,7 +37,7 @@ const SUGGESTIONS: Record<string, Suggestion> = {
   membership: {
     id: "membership",
     title: "GIRSD Membership",
-    reason: "Unlock 10% conference discounts, 5% course savings, and post-nominal credentials (MGIRSD / FGIRSD).",
+    reason: "Unlock 10% conference discounts, up to 20% course savings, and post-nominal credentials (MGIRSD / FGIRSD).",
     cta: "Join Membership",
     href: "https://membership.globalrsd.co.uk",
   },
@@ -70,6 +70,7 @@ function inferFromPath(pathname: string): string {
 export default function SmartConcierge() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [selectedId, setSelectedId] = useState<string>("academy");
 
   useEffect(() => {
@@ -100,8 +101,10 @@ export default function SmartConcierge() {
     }
   };
 
+  if (dismissed) return null;
+
   return (
-    <div className="fixed bottom-5 left-5 z-40">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30">
       {open ? (
         <div className="w-80 rounded-2xl border border-gold/40 bg-navy p-5 text-white shadow-2xl">
           <div className="flex items-start justify-between gap-2">
@@ -147,15 +150,24 @@ export default function SmartConcierge() {
           </Link>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full border border-gold/50 bg-navy px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-navy-light"
-          aria-label="Open AI Programme Concierge"
-        >
-          <span className="h-2 w-2 rounded-full bg-gold" />
-          <span>AI Guide · {active.title.replace("GIRSD ", "")}</span>
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-gold/50 bg-navy text-xs font-semibold text-white shadow-lg transition hover:bg-navy-light sm:h-auto sm:w-auto sm:px-4 sm:py-2.5"
+          >
+            <span className="h-2 w-2 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">AI Guide · {active.title.replace("GIRSD ", "")}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            aria-label="Dismiss AI Guide"
+            className="hidden h-7 w-7 items-center justify-center rounded-full bg-navy/80 text-[11px] text-slate-200 hover:bg-navy sm:inline-flex"
+          >
+            ✕
+          </button>
+        </div>
       )}
     </div>
   );

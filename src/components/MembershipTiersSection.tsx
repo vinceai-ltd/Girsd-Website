@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import { membershipTiers, type MembershipTier } from "@/lib/data/memberships";
 import { useAuth } from "@/lib/auth";
 import MembershipVerificationModal from "@/components/MembershipVerificationModal";
+import MembershipCalculator from "@/components/MembershipCalculator";
 
 export default function MembershipTiersSection() {
   const { user } = useAuth();
@@ -38,7 +39,7 @@ export default function MembershipTiersSection() {
             Every tier includes a digital membership certificate, accredited credentials, and member pricing across conferences and courses. Applications undergo mandatory eligibility verification.
           </p>
           <p className="mt-3 inline-block rounded-full bg-gold/15 px-4 py-1.5 text-xs font-semibold text-navy">
-            Save 10% on international conferences and 5% on CPD-accredited executive certificates—plus post-nominal credentials (MGIRSD / FGIRSD). One registration often covers your entire annual membership.
+            Save 10% on international conferences and 20% on executive courses (Academic &amp; Industry tiers)—plus post-nominal credentials (MGIRSD / FGIRSD). One registration often covers your entire annual membership.
           </p>
         </Reveal>
 
@@ -56,10 +57,10 @@ export default function MembershipTiersSection() {
                   </span>
                 )}
                 <h3 className="font-display text-2xl font-bold">{tier.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{tier.audience}</p>
+                <p className="mt-1 text-sm text-slate-600">{tier.audience}</p>
                 <p className="mt-5 font-display text-5xl font-bold text-navy">
                   £{tier.price}
-                  <span className="text-base font-normal text-slate-500"> /year</span>
+                  <span className="text-base font-normal text-slate-600"> /year</span>
                 </p>
 
                 <ul className="mt-6 flex-1 space-y-2.5 text-sm text-slate-600">
@@ -89,7 +90,7 @@ export default function MembershipTiersSection() {
                     Sign in to apply
                   </a>
                 )}
-                <p className="mt-2 text-center text-[11px] text-slate-400">
+                <p className="mt-2 text-center text-[11px] text-slate-600">
                   Subject to institutional / academic review
                 </p>
               </article>
@@ -105,6 +106,8 @@ export default function MembershipTiersSection() {
             Per GIRSD Charter requirements, all membership applications require verified academic/institutional affiliation or document-based evidence. Payment alone does not bypass the approval gate; active credentials and member benefits are activated once verified by the Academic Board.
           </p>
         </div>
+
+        <MembershipCalculator />
       </section>
 
       {/* Verification Modal Dialog */}

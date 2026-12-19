@@ -35,7 +35,6 @@ export type Slideshow = {
 export function useSlideshow({ slideCount, intervalMs }: UseSlideshowOptions): Slideshow {
   const [activeIndex, setActiveIndex] = useState(0);
   const [timerKey, setTimerKey] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
   const [isUserPaused, setIsUserPaused] = useState(false);
   const [isDocumentHidden, setIsDocumentHidden] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -71,13 +70,11 @@ export function useSlideshow({ slideCount, intervalMs }: UseSlideshowOptions): S
 
   const togglePaused = useCallback(() => setIsUserPaused((paused) => !paused), []);
 
-  const pauseOnHover = useCallback(() => setIsHovered(true), []);
+  const pauseOnHover = useCallback(() => {}, []);
 
-  const resumeAfterHover = useCallback(() => setIsHovered(false), []);
+  const resumeAfterHover = useCallback(() => {}, []);
 
-  const handleBlur = useCallback((event: FocusEvent<HTMLElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsHovered(false);
-  }, []);
+  const handleBlur = useCallback(() => {}, []);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLElement>) => {

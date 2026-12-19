@@ -67,8 +67,8 @@ export default function FeedbackWidget() {
 
   return (
     <>
-      {/* Floating Vertical Tab - fixed on right edge */}
-      <aside aria-label="Feedback widget" className="fixed right-0 top-1/2 -translate-y-1/2 z-40 select-none">
+      {/* Floating Vertical Tab - desktop/tablet only to prevent mobile text overlap */}
+      <aside aria-label="Feedback widget" className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 select-none md:block">
         <button
           type="button"
           onClick={() => setIsOpen(true)}

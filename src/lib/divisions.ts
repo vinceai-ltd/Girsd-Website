@@ -33,7 +33,7 @@ export const DIVISIONS: Record<DivisionId, DivisionConfig> = {
   academy: {
     id: "academy",
     name: "GIRSD Academy",
-    tagline: "CPD-Accredited Executive Education",
+    tagline: "Executive Education & Professional Certificates",
     basePath: "/courses",
     ctaLabel: "Browse Courses",
     ctaHref: "/courses",

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getAdminClient } from "@/lib/server/supabase-admin";
-import { SITE } from "@/lib/site";
+import { getAllowedCheckoutOrigin } from "@/lib/checkout-origin";
 import { AWARDS_REGISTRATION_FEE_PENCE, AWARDS_REGISTRATION_FEE_GBP } from "@/lib/awards";
 import { enforceRateLimit } from "@/lib/server/rate-limit";
 
@@ -312,7 +312,10 @@ export async function POST(req: NextRequest) {
       registrationId = inserted.id;
     }
 
-    const origin = process.env.NEXT_PUBLIC_SITE_URL || SITE.domain;
+    const origin = getAllowedCheckoutOrigin(req);
+    if (!origin) {
+      return NextResponse.json({ error: "Checkout must be started from the official website." }, { status: 403 });
+    }
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -363,10 +366,10 @@ export async function POST(req: NextRequest) {
       url: session.url,
       registrationId,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Stripe checkout error for awards registration:", err);
     return NextResponse.json(
-      { error: err.message || "Failed to initialize Stripe checkout session." },
+      { error: err instanceof Error ? err.message : "Failed to initialize Stripe checkout session." },
       { status: 500 }
     );
   }

@@ -105,9 +105,9 @@ export default function EmailVerificationModal({
       
       // Refresh auth state if available
       if (user && typeof user === "object" && "refresh" in user && typeof user.refresh === "function") {
-        await (user as any).refresh();
+        await (user as { refresh: () => Promise<void> }).refresh();
       }
-    } catch (err) {
+    } catch {
       setError("Failed to verify code. Please try again.");
     } finally {
       setIsLoading(false);
@@ -138,7 +138,7 @@ export default function EmailVerificationModal({
 
       // Start 60-second cooldown
       setTimer(60);
-    } catch (err) {
+    } catch {
       setError("Failed to send verification code. Please try again.");
     } finally {
       setIsResending(false);

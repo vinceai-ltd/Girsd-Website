@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
     }
 
     let toStatus: MembershipStatus = app.status;
-    const updateFields: Record<string, any> = {
+    const updateFields: Record<string, unknown> = {
       reviewed_by: reviewerEmail || "GIRSD Academic Reviewer",
       reviewed_at: new Date().toISOString(),
       decision_email_sent_at: null,
@@ -203,7 +203,7 @@ export async function POST(req: NextRequest) {
       status: toStatus,
       membershipId: updateFields.membership_id || app.membership_id,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Admin membership action error:", err);
     return NextResponse.json({ error: "Internal processing error." }, { status: 500 });
   }

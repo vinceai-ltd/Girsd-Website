@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RefundsPage() {
   return (
-    <LegalPage title="Refund & Cancellation Policy" updated="25 July 2026">
+    <LegalPage title="Refund & Cancellation Policy" updated="19 December 2026">
       <h2>1. Overview</h2>
       <p>
         This policy explains when refunds are available for GIRSD event
@@ -37,24 +37,29 @@ export default function RefundsPage() {
         travel insurance for flights and accommodation.
       </p>
 
-      <h2>4. Online courses</h2>
+      <h2>4. Online courses &amp; digital content</h2>
       <ul>
-        <li><strong>10-day cooling-off:</strong> you may cancel within 10 days of enrolment for a full refund, provided you have not accessed more than the first module. If you have accessed the course, we may deduct a proportionate amount for the content consumed.</li>
-        <li>After 10 days, course fees are non-refundable, but you may defer once to the next course intake free of charge if you notify us before the halfway point of the course.</li>
+        <li><strong>14-day cooling-off period (UK Consumer Contracts Regulations 2013):</strong> you have 14 calendar days from the day after enrolment to cancel for a full refund, provided you have not accessed or downloaded the digital course content.</li>
+        <li><strong>Digital content waiver:</strong> where you request immediate access to digital course modules during or after enrolment, you explicitly consent to immediate supply and acknowledge that your 14-day right to cancel ends once streaming or downloading begins.</li>
+        <li><strong>Deferral:</strong> after the cooling-off period, course fees are non-refundable, but you may defer once to the next course intake free of charge if you notify us before the halfway point of the course.</li>
         <li>If we withdraw a course before completion, affected learners receive a pro-rata refund or free transfer.</li>
       </ul>
 
       <h2>5. Memberships</h2>
       <ul>
-        <li>New memberships may be cancelled within 7 days of purchase for a full refund, provided membership discounts have not been used. If a discount has been used, the discount amount is deducted from the refund.</li>
-        <li>After 7 days, membership fees are non-refundable for the current year. You may cancel auto-renewal at any time from your dashboard, and membership remains active until the end of the paid year.</li>
-        <li>Renewal payments may be refunded in full if you contact us within 7 days of the renewal date and no benefits have been used since renewal.</li>
+        <li>New memberships may be cancelled within 14 calendar days of purchase for a full refund, provided membership discounts or benefits have not been used. If a discount has been used, the discount amount is deducted from the refund.</li>
+        <li>After 14 days, membership fees are non-refundable for the current year. You may cancel auto-renewal at any time from your dashboard, and membership remains active until the end of the paid year.</li>
+        <li>Renewal payments may be refunded in full if you contact us within 14 days of the renewal date and no benefits have been used since renewal.</li>
       </ul>
 
       <h2>6. Awards</h2>
       <p>
-        Award nominations are free of charge, so no refunds apply. Ceremony
-        guest tickets follow the event ticket terms in section 2.
+        Award nominations are free of charge (£0), so no refunds apply.
+        Selected nominees who opt into formal Award Registration (£255 GBP) are
+        subject to the registration and no-refund consent terms accepted at
+        checkout (without affecting statutory rights). Optional physical items
+        and courier delivery are quoted separately. Ceremony guest tickets
+        follow the event ticket terms in section 2.
       </p>
 
       <h2>7. How refunds are paid</h2>

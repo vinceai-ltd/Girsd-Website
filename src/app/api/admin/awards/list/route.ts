@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
       nominations: nominations || [],
       registrations: registrations || [],
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Error in awards list API:", err);
     return NextResponse.json({ error: "Internal server error." }, { status: 500 });
   }

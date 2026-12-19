@@ -10,13 +10,13 @@
       "role": "Founder & Executive Director",
       "affiliation": "Q Tech Private Ltd, trading as GIRSD",
       "bio": "Dr Chandrakumar founded GIRSD with a conviction that rigorous research and practical skills development belong together. With a doctorate in engineering management and fifteen years spanning academia and industry consultancy, he has organised international conferences across three continents.",
-      "image": "/about-feature.jpg"
+      "image": "/hero.jpg"
     }
   },
   "membership": {
     "eyebrow": "GIRSD Membership",
     "title": "Join a Distinguished Worldwide Academic Community",
-    "intro": "Connect with scholars, educators and professionals across 50+ countries. Enjoy 10% savings on conference tickets and 5% on courses, post-nominal designations, and exclusive mentorship opportunities.",
+    "intro": "Connect with scholars, educators and professionals across 50+ countries. Enjoy 10% savings on conference tickets and 20% on courses (Academic & Industry tiers), post-nominal designations, and exclusive mentorship opportunities.",
     "tiers": [
       {
         "id": "fellow",
@@ -26,7 +26,7 @@
         "description": "For senior academics, professors, researchers with 10+ years experience, and institutional leaders.",
         "perks": [
           "Post-nominal letters FGIRSD",
-          "10% discount on conferences and 5% on courses",
+          "10% discount on conferences and 20% on courses (Academic & Industry tiers)",
           "Eligibility to chair conference sessions",
           "Direct research mentorship opportunities",
           "Exclusive quarterly research briefings"
@@ -54,7 +54,7 @@
         "perks": [
           "10% discount on conferences and workshops",
           "Career mentorship access",
-          "CPD accredited certificate pathways"
+          "Executive certificate pathways (CPD Provider #788000)"
         ]
       }
     ]
@@ -62,7 +62,7 @@
   "internships": {
     "eyebrow": "Early-Career Pathways",
     "title": "Global Research & Skills Internships",
-    "intro": "Gain real project experience, work alongside international mentors, and earn UK CPD accredited certificates.",
+    "intro": "Gain real project experience, work alongside international mentors, and earn GIRSD completion certificates (CPD Provider #788000).",
     "perks": [
       "Real-world research and industry projects",
       "One-to-one mentoring from experienced professionals",

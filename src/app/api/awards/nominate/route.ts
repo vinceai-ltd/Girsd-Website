@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
       nominationRef: result.nominationRef,
       message: "Nomination submitted successfully.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Nomination submission error:", err);
     return NextResponse.json({ error: "An unexpected error occurred. Please try again." }, { status: 500 });
   }

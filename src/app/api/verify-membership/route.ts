@@ -74,7 +74,15 @@ export async function GET(req: NextRequest) {
     }
 
     // 3. Check local members.json registry fallback
-    const local = (membersJson as any[]).find(
+    const local = (membersJson as Array<{
+      id?: string;
+      status?: string;
+      name?: string;
+      tier?: string;
+      email?: string;
+      institution?: string;
+      renewsAt?: string;
+    }>).find(
       (m) => m.id?.toUpperCase() === query
     );
     if (local) {

@@ -23,7 +23,7 @@ export function PreviousPartnersGrid() {
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-600">
             GIRSD collaborates with leading academic institutions and global education partners —
-            delivering internationally recognised conferences, research programmes, and CPD-accredited credentials.
+            delivering internationally recognised conferences, research programmes, and executive education.
           </p>
         </Reveal>
 

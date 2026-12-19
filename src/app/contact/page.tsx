@@ -84,7 +84,19 @@ const departments = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ enquiry?: string; programme?: string; context?: string }>;
+}) {
+  const params = await searchParams;
+  const isAdvisor = params.enquiry === "advisor";
+  const programme = params.programme?.trim() || "";
+  const defaultSubject = isAdvisor ? "Course enquiry" : "";
+  const defaultMessage = isAdvisor
+    ? `Executive Education Advisory Enquiry${programme ? ` — Programme: ${programme}` : ""}\nPlease advise on syllabus, study schedule, and enrolment options.`
+    : "";
+
   return (
     <>
       <PageHero
@@ -127,9 +139,17 @@ export default function ContactPage() {
         <Reveal>
           <div className="card p-8">
             <h2 className="font-display text-2xl font-bold">Send an Enquiry</h2>
+            {isAdvisor && (
+              <div className="mt-4 rounded-lg border border-[#D4AF57]/50 bg-[#FAF9F6] px-4 py-3 text-sm text-[#071B33]">
+                <p className="font-semibold">Executive Education Advisory Enquiry</p>
+                <p className="mt-0.5 text-xs text-slate-700">
+                  Your enquiry is pre-routed to our Executive Education Advisory team{programme ? ` for ${programme}` : ""}.
+                </p>
+              </div>
+            )}
             <div className="mt-6">
               <DemoForm
-                name="Contact enquiry form"
+                name={isAdvisor ? "Executive Education Advisory Enquiry" : "Contact enquiry form"}
                 submitLabel="Send enquiry"
                 successMessage="Your enquiry has been received. A member of the team will reply within two working days."
               >
@@ -141,6 +161,7 @@ export default function ContactPage() {
                   label="Subject"
                   id="subject"
                   as="select"
+                  defaultValue={defaultSubject}
                   options={[
                     "Conference / event enquiry",
                     "Course enquiry",
@@ -151,7 +172,7 @@ export default function ContactPage() {
                     "Other",
                   ]}
                 />
-                <Field label="Your message" id="message" as="textarea" />
+                <Field label="Your message" id="message" as="textarea" defaultValue={defaultMessage} />
               </DemoForm>
             </div>
           </div>

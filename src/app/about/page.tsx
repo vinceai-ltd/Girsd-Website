@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import TrustBadges from "@/components/TrustBadges";
 import { committees } from "@/lib/data/people";
 import { posts } from "@/lib/data/news";
 import { SITE } from "@/lib/site";
@@ -45,8 +47,8 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-4xl px-4 py-16">
         <Reveal>
           <h2 className="flourish font-display text-3xl font-bold">Who We Are</h2>
-          <div className="img-zoom mt-8 h-64 rounded-xl shadow-md">
-            <img src={IMAGES.aboutCampus} alt="Graduates celebrating at an academic ceremony" loading="lazy" width={800} height={400} className="w-full h-full object-cover" />
+          <div className="img-zoom relative mt-8 h-64 overflow-hidden rounded-xl shadow-md">
+            <Image src={IMAGES.aboutCampus} alt="Graduates celebrating at an academic ceremony" fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
           </div>
           <p className="mt-6 leading-relaxed">
             At the Global Innovation for Research and Skills Development, we
@@ -120,13 +122,13 @@ export default async function AboutPage() {
           <Reveal>
             <div className="card overflow-hidden md:flex items-center">
               <div className="md:w-1/3 bg-slate-100 flex items-center justify-center p-6 shrink-0">
-                <img
-                  src={about.founder.image || "/about-feature.jpg"}
+                <Image
+                  src={about.founder.image || "/hero.jpg"}
                   alt={about.founder.name || "Founder"}
                   className="w-48 h-48 md:w-full md:h-64 rounded-xl object-cover shadow-sm"
-                  loading="lazy"
                   width={300}
                   height={300}
+                  unoptimized={Boolean(about.founder.image?.startsWith("http"))}
                 />
               </div>
               <div className="p-8 md:w-2/3 flex flex-col justify-center">
@@ -147,7 +149,7 @@ export default async function AboutPage() {
             <Reveal className="text-center">
               <h2 className="font-display text-3xl font-bold text-white">Our Committees</h2>
               <p className="mx-auto mt-3 max-w-2xl text-slate-300">
-                GIRSD's programmes are governed by independent committees of senior
+                GIRSD&apos;s programmes are governed by independent committees of senior
                 academics and industry leaders.
               </p>
             </Reveal>
@@ -178,23 +180,26 @@ export default async function AboutPage() {
       {/* Accreditation */}
       <section className="mx-auto max-w-4xl px-4 py-16">
         <Reveal>
-          <div className="card flex flex-wrap items-center gap-6 border-l-4 border-l-gold p-8">
-            <span
-              aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-gold"
-            >
-              CPD
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-display text-2xl font-bold">Our Accreditation</h2>
-              <p className="mt-2 leading-relaxed">
-                We are proud to be an approved CPD (Continuing Professional Development)
-                Provider, delivering events and training programs that meet the highest standards
-                of professional education. We are also registered with the UK Register of Learning
-                Providers (UKRLP) and are ICO (Information Commissioner's Office) registered,
-                demonstrating our commitment to quality, compliance, and data protection.
-              </p>
+          <div id="registrations" className="card scroll-mt-28 border-l-4 border-l-gold p-8">
+            <h2 className="font-display text-2xl font-bold text-navy">Registrations and technology partner</h2>
+            <p className="mt-2 leading-relaxed text-slate-600">
+              Q Tech Private Ltd, trading as GIRSD, is registered in England and Wales under company number 15754767. Individual course accreditation is assessed separately.
+            </p>
+            <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50/70 p-6">
+              <TrustBadges variant="light" />
             </div>
+            <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+              <li>
+                <a href="https://find-and-update.company-information.service.gov.uk/company/15754767" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline hover:text-gold-dark">
+                  Companies House · 15754767 ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://www.vinceai.co.uk" target="_blank" rel="noopener noreferrer" className="font-semibold text-navy underline hover:text-gold-dark">
+                  Technology partner · Vince AI ↗
+                </a>
+              </li>
+            </ul>
           </div>
         </Reveal>
       </section>

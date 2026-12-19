@@ -246,7 +246,7 @@ export default function DiscountForm() {
                   >
                     <option value="" disabled>Select primary area of interest</option>
                     <option value="Membership">GIRSD Membership Credentials (MGIRSD / FGIRSD)</option>
-                    <option value="Courses">CPD Certified Online Courses (Data Science / AI)</option>
+                    <option value="Courses">Executive Online Courses (Data Science / AI)</option>
                     <option value="Masterclass">Academic Writing &amp; Publishing Masterclass (AWPM)</option>
                     <option value="Conferences">Research Conference Paper Presentation</option>
                     <option value="Awards">GIRSD Annual Global Awards Nomination (Free)</option>

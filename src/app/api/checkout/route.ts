@@ -6,43 +6,12 @@ import type { MembershipTier } from "@/lib/data/memberships";
 import { SITE } from "@/lib/site";
 import { getAdminClient, getUserFromRequest, hasActiveMembership } from "@/lib/server/supabase-admin";
 import { getSiteContent } from "@/lib/server/site-content";
+import { getAllowedCheckoutOrigin } from "@/lib/checkout-origin";
 
 export const runtime = "nodejs";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function getAllowedCheckoutOrigin(req: NextRequest): string | null {
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || SITE.domain;
-  let canonicalOrigin: string;
-  try {
-    canonicalOrigin = new URL(configuredOrigin).origin;
-  } catch {
-    console.error("NEXT_PUBLIC_SITE_URL is not a valid URL.");
-    return null;
-  }
-
-  const allowedOrigins = new Set([canonicalOrigin, new URL(SITE.domain).origin]);
-  const requestOrigin = req.headers.get("origin");
-  if (!requestOrigin) return canonicalOrigin;
-
-  try {
-    const parsedOrigin = new URL(requestOrigin);
-    if (parsedOrigin.origin === requestOrigin && allowedOrigins.has(parsedOrigin.origin)) {
-      return parsedOrigin.origin;
-    }
-    if (
-      process.env.NODE_ENV !== "production" &&
-      parsedOrigin.protocol === "http:" &&
-      ["localhost", "127.0.0.1"].includes(parsedOrigin.hostname)
-    ) {
-      return parsedOrigin.origin;
-    }
-  } catch {
-    return null;
-  }
-  return null;
 }
 
 /**
@@ -222,6 +191,19 @@ export async function POST(req: NextRequest) {
   if (!origin) {
     return NextResponse.json({ error: "Checkout must be started from the official website." }, { status: 403 });
   }
+  if (body.policyAccepted !== true) {
+    return NextResponse.json(
+      { error: "Please accept the Terms & Conditions and Refund & Cancellation Policy before checkout." },
+      { status: 400 }
+    );
+  }
+  if (type === "course" && body.digitalContentWaiver !== true) {
+    return NextResponse.json(
+      { error: "Please confirm the digital content access consent before checkout." },
+      { status: 400 }
+    );
+  }
+  const policyAcceptedAt = new Date().toISOString();
   const requestedReturnTo =
     typeof body.returnTo === "string" && body.returnTo.startsWith("/") && !body.returnTo.startsWith("//")
       ? body.returnTo
@@ -233,6 +215,7 @@ export async function POST(req: NextRequest) {
     const stripe = new Stripe(secretKey);
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      payment_method_types: ["card"],
       allow_promotion_codes: true,
       customer_email: user.email ?? undefined,
       line_items: [
@@ -254,6 +237,9 @@ export async function POST(req: NextRequest) {
         title,
         application_id: applicationId,
         attendee_count: type === "ticket" ? String(ticketAttendees.length) : "",
+        policy_version: typeof body.policyVersion === "string" ? body.policyVersion.slice(0, 32) : "2026-12-19",
+        policy_accepted_at: policyAcceptedAt,
+        digital_waiver_accepted: body.digitalContentWaiver === true ? "true" : "false",
       },
       success_url: `${origin}/checkout/confirmation?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: returnTo,
